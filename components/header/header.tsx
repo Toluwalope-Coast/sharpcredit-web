@@ -1,0 +1,110 @@
+"use client";
+
+import Link from "next/link";
+import Image from "next/image";
+import { ModeToggle } from "@/utils/modeToggler";
+import { Button } from "@/components/ui/button";
+import { headerData } from "@/lib/data";
+import { ArrowRight, Menu, X } from "lucide-react";
+import { disableNavWithFooter } from "@/utils/disableHeaderFooter";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { motion } from "framer-motion";
+
+// Header link component
+const HeaderLink = ({ href, label }: { href: string; label: string }) => (
+  <Link
+    href={href}
+    className="text-[20px] md:text-sm hover:font-extrabold text-[#e61a1a] border-b-2 border-transparent dark:text-white border-0 transition-all ease-in-out"
+  >
+    {label}
+  </Link>
+);
+
+const navVariants = {
+  open: { opacity: 1, x: 0 },
+  closed: { opacity: 0, x: "-100%" },
+};
+
+const overlayVariants = {
+  open: { opacity: 0.7, display: "block" },
+  closed: { opacity: 0, transitionEnd: { display: "none" } },
+};
+
+// Header component
+export default function Header() {
+  const { navLinks, applyNowLink } = headerData;
+  const path = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <>
+      {!disableNavWithFooter.includes(path) && (
+        <header className="container z-[990] fixed flex items-center justify-between h-16 px-8 shadow-sm w-screen bg-inherit">
+          <Link href="/" className="flex items-center">
+            <Image
+              src="/assets/sharp_credit.webp"
+              alt="sharp credit brand logo"
+              width={50}
+              height={50}
+            />
+            <span className="text-[22px] font-semibold leading-none">
+              SharpCredit
+            </span>
+          </Link>
+          <nav className="hidden space-x-4 md:flex text-[20px]">
+            {navLinks.map((link, index) => (
+              <HeaderLink key={index} {...link} />
+            ))}
+          </nav>
+          <div className="flex items-center gap-2">
+            <Link
+              href={applyNowLink}
+              className="hidden items-center h-9 px-4 py-2 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 md:inline-flex rounded-md"
+            >
+              Get Started <ArrowRight size={20} />
+            </Link>
+            <ModeToggle />
+            <Button
+              className="md:hidden border-0"
+              size="icon"
+              variant="outline"
+              onClick={() => setIsOpen((isOpen) => !isOpen)}
+            >
+              <span className="sr-only">Toggle navigation</span>
+              {isOpen ? (
+                <X size={24} className="relative z-[1002]" />
+              ) : (
+                <Menu size={24} />
+              )}
+            </Button>
+          </div>
+          <motion.div
+            initial={false}
+            animate={isOpen ? "open" : "closed"}
+            variants={overlayVariants}
+            className="fixed top-0 left-0 z-30 w-full h-full bg-black"
+          />
+          <motion.nav
+            initial={false}
+            animate={isOpen ? "open" : "closed"}
+            variants={navVariants}
+            className="fixed top-0 left-0 z-40 w-[80vw] h-full bg-white dark:bg-gray-800 md:hidden"
+          >
+            <div className="flex flex-col p-12 pr-32 h-full space-y-4">
+              {navLinks.map((link, index) => (
+                <HeaderLink key={index} {...link} />
+              ))}
+              <Link
+                href={applyNowLink}
+                className="flex items-center h-9 px-4 py-2 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 rounded-md"
+              >
+                Get Started <ArrowRight size={20} />
+              </Link>
+            </div>
+          </motion.nav>
+        </header>
+      )}
+    </>
+  );
+}
