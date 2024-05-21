@@ -13,7 +13,7 @@ const fira = Fira_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Sharp Credit",
+  title: "Sharp Credit - Get a loan in 24 hours",
   description: "A loan lending website application",
 };
 

@@ -40,7 +40,7 @@ export default function Header() {
   return (
     <>
       {!disableNavWithFooter.includes(path) && (
-        <header className="container z-[990] fixed flex items-center justify-between h-16 px-8 shadow-sm w-screen bg-inherit">
+        <header className="container z-[990] max-w-full fixed flex items-center justify-between h-16 px-8 shadow-sm w-screen bg-inherit">
           <Link href="/" className="flex items-center">
             <Image
               src="/assets/sharp_credit.webp"

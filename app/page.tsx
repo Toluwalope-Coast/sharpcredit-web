@@ -65,12 +65,12 @@ export default function Component() {
     <main className="flex flex-col">
       {/* Loan Application Section */}
       <section
-        className="container bg-[#ffe9e9] dark:bg-[#eafff6] w-full h-[100vh] grid sm:grid-cols-2 sm:gap-12 md:gap-32 items-center justify-between space-y-4 md:pt-16"
+        className="container w-full h-[100vh] grid sm:grid-cols-2 sm:gap-12 md:gap-32 items-center justify-between space-y-4 md:pt-16"
         style={{
-          backgroundImage: 'url("/assets/heroimg1.jpg")',
+          backgroundImage: 'url("/assets/watercolor-splash.jpg")',
           backgroundRepeat: "no-repeat",
-          backgroundSize: "680px",
-          backgroundPosition: "bottom right",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
         }}
       >
         <div className="space-y-2 pt-12">

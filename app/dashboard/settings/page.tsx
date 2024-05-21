@@ -1,7 +1,7 @@
 "use client";
 
-import { Profile } from "@/components/dashboard-ui/reusables/profile";
-import Security from "@/components/dashboard-ui/reusables/security";
+import { Profile } from "@/components/reusables/profile";
+import Security from "@/components/reusables/security";
 import React, { useState } from "react";
 
 const SettingsPage = () => {

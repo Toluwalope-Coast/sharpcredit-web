@@ -38,7 +38,7 @@ export function ModeToggle({ className }: { className?: string }) {
           variant="outline"
           size="icon"
           type="button"
-          className="focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:ring-transparent border-none relative z-[9999]"
+          className="focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:ring-transparent border-none relative z-[9999] w-10"
         >
           {getIcon()}
           <span className="sr-only">Toggle theme</span>
@@ -46,13 +46,13 @@ export function ModeToggle({ className }: { className?: string }) {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="center" className="z-[99998]">
         <DropdownMenuItem onClick={() => setTheme("light")}>
-          <Sun className="mr-2 h-4 w-4" /> Light
+          <Sun className="mr-2 h-4 w-4 hidden" /> Light
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme("dark")}>
-          <Moon className="mr-2 h-4 w-4" /> Dark
+          <Moon className="mr-2 h-4 w-4 hidden" /> Dark
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme("system")}>
-          <Monitor className="mr-2 h-4 w-4" /> System
+          <Monitor className="mr-2 h-4 w-4 hidden" /> System
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

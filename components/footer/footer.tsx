@@ -13,7 +13,7 @@ const Footer = () => {
     <>
       {!disableNavWithFooter.includes(path) && (
         <footer className="m-4 rounded-md bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90%">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16 py-8 md:py-16 px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 py-8 md:py-16 px-8">
             <div>
               <div className="flex items-center pb-4">
                 <Image
@@ -38,10 +38,13 @@ const Footer = () => {
                 Quick Links
               </p>
               <ul className="text-[13px] text-background">
-                <li className="cursor-pointer">
+                <li className="cursor-pointer hover:translate-x-2 transition-all duration-300 ease-in-out w-20">
                   <Link href="/about-us">About</Link>
                 </li>
-                <li className="cursor-pointer">
+                <li className="cursor-pointer hover:translate-x-2 transition-all duration-300 ease-in-out w-20">
+                  <Link href="/services">Services</Link>
+                </li>
+                <li className="cursor-pointer hover:translate-x-2 transition-all duration-300 ease-in-out w-20">
                   <Link href="/contact">Contact</Link>
                 </li>
               </ul>
@@ -51,8 +54,12 @@ const Footer = () => {
                 Products
               </p>
               <ul className="text-[13px] text-background">
-                <li className="cursor-pointer">Loans</li>
-                <li className="cursor-pointer">Financial Advisory</li>
+                <li className="cursor-pointer hover:translate-x-2 transition-all duration-300 ease-in-out w-20">
+                  Loans
+                </li>
+                <li className="cursor-pointer hover:translate-x-2 transition-all duration-300 ease-in-out w-32">
+                  Financial Advisory
+                </li>
               </ul>
             </div>
             <div>

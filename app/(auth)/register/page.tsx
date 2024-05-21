@@ -1,55 +1,80 @@
 "use client";
 
 import React, { useState } from "react";
-import { useForm, SubmitHandler } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { SignupFormSchema } from "@/lib/zodDefinition";
 import { Eye, EyeOff, Lock, Mail, Phone, User } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { ModeToggle } from "@/utils/modeToggler";
 
 const SignUpPage: React.FC = () => {
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phoneNumber: "",
+    password: "",
+    confirmPassword: "",
+  });
+  const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [errors, setErrors] = useState<{ [key: string]: string }>({});
+  const [pending, setPending] = useState(false);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm({
-    resolver: zodResolver(SignupFormSchema),
-  });
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { id, value } = e.target;
+    setFormData((prev) => ({ ...prev, [id]: value }));
+  };
 
-  const onSubmit: SubmitHandler<Record<string, any>> = async (data) => {
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPending(true);
+    setErrors({});
+
     try {
-      const response = await fetch("/api/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-
-      const result = await response.json();
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/register`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        }
+      );
 
       if (response.ok) {
-        console.log("Success:", result.message);
+        const data = await response.json();
+        // Save the token to cookies/local storage as per your requirements
+        console.log("Token:", data.token);
       } else {
-        console.error("Errors:", result.errors || result.message);
+        const errorData = await response.json();
+        if (errorData.errors) {
+          const newErrors: { [key: string]: string } = {};
+          errorData.errors.forEach((error: any) => {
+            newErrors[error.path[0]] = error.message;
+          });
+          setErrors(newErrors);
+        } else {
+          setErrors({ general: "An unexpected error occurred" });
+        }
       }
     } catch (error) {
-      console.error("Unexpected error:", error);
+      console.error("Signup error:", error);
+      setErrors({ general: "An unexpected error occurred" });
+    } finally {
+      setPending(false);
     }
   };
 
   return (
     <section className="h-[100vh] w-full flex justify-center items-center bg-background dark:bg-[#222222]">
       <form
+        onSubmit={handleSubmit}
         className="shadow-lg space-y-2 p-6 md:p-8 rounded-md flex flex-col justify-center m-auto min-w-[35vw] h-[100vh] sm:h-[92vh] dark:bg-[#272727]"
-        onSubmit={handleSubmit(onSubmit)}
       >
         <Link href="/">
           <div className="flex items-center justify-center p-4 rounded-md text-white font-bold text-2xl gap-2 bg-gradient-to-r from-orange-300 via-orange-400 to-red-600 dark:from-indigo-500 dark:via-sky-500 dark:to-emerald-500">
@@ -77,36 +102,42 @@ const SignUpPage: React.FC = () => {
           <div className="grid md:grid-cols-2 gap-8">
             {/* First Name */}
             <div className="text-foreground">
-              <Label htmlFor="first-name" className="text-[13px] font-bold">
+              <Label htmlFor="firstName" className="text-[13px] font-bold">
                 First Name
               </Label>
               <div className="border-b border-gray-300 flex items-center">
                 <User size={22} color="#bbb" />
                 <Input
-                  id="first-name"
+                  id="firstName"
                   placeholder="First Name"
                   className="border-b-0 border-gray-300 bg-transparent"
-                  {...register("firstName")}
+                  value={formData.firstName}
+                  onChange={handleInputChange}
                 />
-                {errors?.firstName && <p>{String(errors.firstName.message)}</p>}
               </div>
+              {errors.firstName && (
+                <p className="text-red-500">{errors.firstName}</p>
+              )}
             </div>
 
             {/* Last Name */}
             <div className="text-foreground">
-              <Label htmlFor="last-name" className="text-[13px] font-bold">
+              <Label htmlFor="lastName" className="text-[13px] font-bold">
                 Last Name
               </Label>
               <div className="border-b border-gray-300 flex items-center">
                 <User size={22} color="#bbb" />
                 <Input
-                  id="last-name"
+                  id="lastName"
                   placeholder="Last Name"
                   className="border-b-0 bg-transparent"
-                  {...register("lastName")}
+                  value={formData.lastName}
+                  onChange={handleInputChange}
                 />
-                {errors.lastName && <p>{String(errors.lastName.message)}</p>}
               </div>
+              {errors.lastName && (
+                <p className="text-red-500">{errors.lastName}</p>
+              )}
             </div>
           </div>
 
@@ -123,29 +154,32 @@ const SignUpPage: React.FC = () => {
                   placeholder="m@example.com"
                   className="border-b-0 border-gray-300 bg-transparent"
                   type="email"
-                  {...register("email")}
+                  value={formData.email}
+                  onChange={handleInputChange}
                 />
-                {errors.email && <p>{String(errors.email.message)}</p>}
               </div>
+              {errors.email && <p className="text-red-500">{errors.email}</p>}
             </div>
             {/* Phone Number */}
             <div className="text-foreground">
-              <Label htmlFor="phone" className="text-[13px] font-bold">
+              <Label htmlFor="phoneNumber" className="text-[13px] font-bold">
                 Phone Number
               </Label>
               <div className="border-b border-gray-300 flex items-center">
                 <Phone size={22} color="#bbb" />
                 <Input
-                  id="phone"
+                  id="phoneNumber"
+                  name="phoneNumber"
                   placeholder="080xxxxxxxx"
                   className="border-b-0 bg-transparent"
                   type="tel"
-                  {...register("phoneNumber", { valueAsNumber: true })}
+                  value={formData.phoneNumber}
+                  onChange={handleInputChange}
                 />
-                {errors.phoneNumber && (
-                  <p>{String(errors.phoneNumber.message)}</p>
-                )}
               </div>
+              {errors.phoneNumber && (
+                <p className="text-red-500">{errors.phoneNumber}</p>
+              )}
             </div>
           </div>
 
@@ -162,7 +196,8 @@ const SignUpPage: React.FC = () => {
                   type={showPassword ? "text" : "password"}
                   placeholder="Password"
                   className="border-b-0 border-gray-300 bg-transparent"
-                  {...register("password")}
+                  value={formData.password}
+                  onChange={handleInputChange}
                 />
                 {showPassword ? (
                   <EyeOff
@@ -177,23 +212,14 @@ const SignUpPage: React.FC = () => {
                 )}
               </div>
               {errors.password && (
-                <div>
-                  <p>Password must:</p>
-                  <ul>
-                    {String(errors.password.message)
-                      .split("\n")
-                      .map((error, index) => (
-                        <li key={index}>- {error}</li>
-                      ))}
-                  </ul>
-                </div>
+                <p className="text-red-500">{errors.password}</p>
               )}
             </div>
 
             {/* Confirm Password */}
             <div className="text-foreground">
               <Label
-                htmlFor="confirm-password"
+                htmlFor="confirmPassword"
                 className="text-[13px] font-bold"
               >
                 Confirm Password
@@ -201,11 +227,12 @@ const SignUpPage: React.FC = () => {
               <div className="border-b border-gray-300 flex items-center">
                 <Lock size={22} color="#bbb" />
                 <Input
-                  id="confirm-password"
+                  id="confirmPassword"
                   type={showConfirmPassword ? "text" : "password"}
                   placeholder="Confirm Password"
                   className="border-b-0 border-gray-300 bg-transparent"
-                  {...register("confirmPassword")}
+                  value={formData.confirmPassword}
+                  onChange={handleInputChange}
                 />
                 {showConfirmPassword ? (
                   <EyeOff
@@ -220,25 +247,24 @@ const SignUpPage: React.FC = () => {
                 )}
               </div>
               {errors.confirmPassword && (
-                <div>
-                  <p>Password must:</p>
-                  <ul>
-                    {String(errors.confirmPassword.message)
-                      .split("\n")
-                      .map((error, index) => (
-                        <li key={index}>- {error}</li>
-                      ))}
-                  </ul>
-                </div>
+                <p className="text-red-500">{errors.confirmPassword}</p>
               )}
             </div>
           </div>
 
-          <Button type="submit" className="w-full">
-            Sign Up
+          <Button
+            aria-disabled={pending}
+            type="submit"
+            className="w-full primary-button dark:bg-emerald-500 hover:dark:bg-emerald-300"
+          >
+            {pending ? "Submitting..." : "Sign up"}
           </Button>
+          {errors.general && <p className="text-red-500">{errors.general}</p>}
         </div>
       </form>
+      <div className="fixed right-8 bottom-8">
+        <ModeToggle />
+      </div>
     </section>
   );
 };

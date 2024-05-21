@@ -2,7 +2,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Building2Icon, HandCoinsIcon } from "lucide-react";
+import { ArrowBigRight, Building2Icon, HandCoinsIcon } from "lucide-react";
 import { BsBank } from "react-icons/bs";
 import { motion } from "framer-motion";
 
@@ -47,6 +47,16 @@ const AboutUsPage = () => {
                 Secure financing for your dream home with our competitive home
                 loan options.
               </p>
+              <ul className="space-y-2">
+                <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
+                  <ArrowBigRight className="text-[#6366F1] dark:text-[#8B5CF6]" />
+                  No collateral
+                </li>
+                <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
+                  <ArrowBigRight className="text-[#6366F1] dark:text-[#8B5CF6]" />
+                  Easy access to funds
+                </li>
+              </ul>
             </div>
             <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
               <div className="flex items-center gap-4">
@@ -58,6 +68,16 @@ const AboutUsPage = () => {
                 household appliances and equipment by spreading payments over a
                 period.
               </p>
+              <ul className="space-y-2">
+                <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
+                  <ArrowBigRight className="text-[#6366F1] dark:text-[#8B5CF6]" />
+                  Flexible payment options
+                </li>
+                <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
+                  <ArrowBigRight className="text-[#6366F1] dark:text-[#8B5CF6]" />
+                  Speed - quick turnaround time
+                </li>
+              </ul>
             </div>
             <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
               <div className="flex items-center gap-4">
@@ -69,6 +89,16 @@ const AboutUsPage = () => {
                 next level with minimum financial stress. Loans are based on
                 stability and volume of transactions.
               </p>
+              <ul className="space-y-2">
+                <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
+                  <ArrowBigRight className="text-[#6366F1] dark:text-[#8B5CF6]" />
+                  Competitive pricing
+                </li>
+                <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
+                  <ArrowBigRight className="text-[#6366F1] dark:text-[#8B5CF6]" />
+                  Easy and convenient
+                </li>
+              </ul>
             </div>
           </div>
         </div>
