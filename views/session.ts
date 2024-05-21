@@ -2,7 +2,7 @@ import { setCookie, destroyCookie, parseCookies } from "nookies";
 import jwt from "jsonwebtoken";
 
 // Define the secret key (use environment variable in production)
-const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
+const JWT_SECRET = process.env.JWT_SECRET || "";
 
 // Define the cookie name
 const COOKIE_NAME = "authToken";
