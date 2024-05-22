@@ -74,7 +74,7 @@ const SignUpPage: React.FC = () => {
     <section className="h-[100vh] w-full flex justify-center items-center bg-background dark:bg-[#222222]">
       <form
         onSubmit={handleSubmit}
-        className="shadow-lg space-y-2 p-6 md:p-8 rounded-md flex flex-col justify-center m-auto min-w-[35vw] h-[100vh] sm:h-[92vh] dark:bg-[#272727]"
+        className="shadow-lg space-y-2 p-6 md:p-8 rounded-md flex flex-col justify-center m-auto min-w-[90vw] md:min-w-[35vw] h-[100vh] sm:h-[92vh] dark:bg-[#272727]"
       >
         <Link href="/">
           <div className="flex items-center justify-center p-4 rounded-md text-white font-bold text-2xl gap-2 bg-gradient-to-r from-orange-300 via-orange-400 to-red-600 dark:from-indigo-500 dark:via-sky-500 dark:to-emerald-500">
@@ -262,7 +262,7 @@ const SignUpPage: React.FC = () => {
           {errors.general && <p className="text-red-500">{errors.general}</p>}
         </div>
       </form>
-      <div className="fixed right-8 bottom-8">
+      <div className="fixed right-8 top-8">
         <ModeToggle />
       </div>
     </section>

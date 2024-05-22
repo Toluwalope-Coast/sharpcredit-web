@@ -18,7 +18,7 @@ const LoginPage = () => {
 
   return (
     <section className="w-full h-[100vh] flex items-center justify-center bg-background dark:bg-[#222222]">
-      <form className="space-y-4 shadow-xl p-10h-[70vh] mx-auto min-w-[30vw] p-10 rounded-md dark:bg-[#272727]">
+      <form className="space-y-4 shadow-xl mx-auto min-w-[90vw] md:min-w-[35vw] p-10 rounded-md dark:bg-[#272727]">
         <Link href={"/"}>
           <div className="flex items-center justify-center p-4 rounded-md text-white font-bold text-2xl gap-2 bg-gradient-to-r from-orange-300 from-10% via-orange-400 via-20% to-red-600 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90%">
             <Image
@@ -92,7 +92,7 @@ const LoginPage = () => {
           © 2024 Sharp Credit. All rights reserved.
         </p>
       </form>
-      <div className="fixed right-8 bottom-8">
+      <div className="fixed right-8 top-8">
         <ModeToggle />
       </div>
     </section>
