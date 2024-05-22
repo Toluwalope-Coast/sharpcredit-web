@@ -85,14 +85,14 @@ export default function Form() {
 
   return (
     <main className="h-[100vh] w-full flex justify-center items-center">
-      <section className="absolute inset-0 mt-[3.5rem] shadow-lg rounded-md flex flex-col m-auto max-w-[78vw] sm:max-w-[50vw] h-[88vh] dark:bg-[#272727] p-8">
+      <section className="absolute inset-0 mt-[3.5rem] shadow-lg rounded-md flex flex-col m-auto max-w-[95vw] sm:max-w-[50vw] h-[88vh] dark:bg-[#272727] p-8">
         {/* steps */}
         <nav aria-label="Progress">
-          <ol role="list" className="flex space-x-8 space-y-0">
+          <ol role="list" className="flex space-x-2 sm:space-x-8 space-y-0">
             {steps.map((step, index) => (
               <li key={step.name} className="md:flex-1">
                 {currentStep > index ? (
-                  <div className="group flex w-full flex-col border-red-600 py-2 pl-4 transition-colors md:border-t-4 md:pb-0 md:pl-0 md:pt-4">
+                  <div className="group flex w-full flex-col border-red-600 py-2 sm:pl-4 transition-colors md:border-t-4 md:pb-0 md:pl-0 md:pt-4">
                     <span className="text-sm font-medium text-red-600 transition-colors ">
                       {step.id}
                     </span>
@@ -100,7 +100,7 @@ export default function Form() {
                   </div>
                 ) : currentStep === index ? (
                   <div
-                    className="flex w-full flex-col border-red-600 py-2 pl-4 md:border-t-4 md:pb-0 md:pl-0 md:pt-4"
+                    className="flex w-full flex-col border-red-600 py-2 sm:pl-4 md:border-t-4 md:pb-0 md:pl-0 md:pt-4"
                     aria-current="step"
                   >
                     <span className="text-sm font-medium text-red-600">
@@ -109,7 +109,7 @@ export default function Form() {
                     <span className="text-sm font-medium">{step.name}</span>
                   </div>
                 ) : (
-                  <div className="group flex w-full flex-col border-gray-200 py-2 pl-4 transition-colors md:border-t-4 md:pb-0 md:pl-0 md:pt-4">
+                  <div className="group flex w-full flex-col border-gray-200 py-2 sm:pl-4 transition-colors md:border-t-4 md:pb-0 md:pl-0 md:pt-4">
                     <span className="text-sm font-medium text-gray-500 transition-colors">
                       {step.id}
                     </span>
