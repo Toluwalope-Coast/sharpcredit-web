@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import SideBarMenuGroup from "./sidebar-menu-group";
 import { SideBarLogo } from "./sidebar-logo";
 import { useSideBarToggle } from "../hooks/use-sidebar-toggle";
-import { SIDENAV_ITEMS } from "../menu_constants";
+import { SIDENAV_ITEMS } from "./menu_constants";
 import { X } from "lucide-react";
 import Link from "next/link";
 
@@ -55,7 +55,7 @@ export const SideBar = () => {
             <X size={25} />
           </h3>
         </div>
-        <nav className="flex flex-col gap-2 transition-all duration-300 ease-in-out">
+        <nav className="flex flex-col gap-2 transition-all duration-700 ease-in-out">
           <div className="flex flex-col gap-2 px-4">
             {SIDENAV_ITEMS.map((item, idx) => (
               <SideBarMenuGroup key={idx} menuGroup={item} />

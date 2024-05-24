@@ -24,14 +24,15 @@ export const SideBarMenuItem = ({ item }: { item: SideNavItem }) => {
   );
 
   const activeLink = classNames(
-    " text-sidebar-muted-foreground bg-sidebar-muted"
+    " text-sidebar-muted-foreground bg-sidebar-muted bg-gray-400"
   );
 
   const navMenuDropdownItem =
     "text-red py-2 px-4 hover:text-sidebar-muted-foreground text-white transition duration-200 rounded-md";
 
   const dropdownMenuHeaderLink = classNames(inactiveLink, {
-    ["bg-sidebar-muted rounded-b-none"]: subMenuOpen,
+    ["bg-sidebar-muted rounded-b-none transition-all duration-700 ease-in-out"]:
+      subMenuOpen,
   });
   return (
     <>
@@ -59,7 +60,7 @@ export const SideBarMenuItem = ({ item }: { item: SideNavItem }) => {
           </a>
           {subMenuOpen && !toggleCollapse && (
             <div className="bg-sidebar-muted border-l-4">
-              <div className="grid gap-y-2 px-10 leading-5 py-3">
+              <div className="grid gap-y-2 leading-5 py-3">
                 {item.subMenuItems?.map((subItem, idx) => {
                   return (
                     <Link
@@ -67,7 +68,7 @@ export const SideBarMenuItem = ({ item }: { item: SideNavItem }) => {
                       href={subItem.path}
                       className={`${navMenuDropdownItem} ${
                         subItem.path === pathname
-                          ? " text-sidebar-muted-foreground font-medium "
+                          ? " text-sidebar-muted-foreground font-medium bg-gray-400"
                           : " text-sidebar-foreground"
                       }`}
                     >

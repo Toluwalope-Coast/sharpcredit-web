@@ -6,7 +6,7 @@ import {
   BsListUl,
   BsQuestionCircle,
 } from "react-icons/bs";
-import { SideNavItemGroup } from "./types/type";
+import { SideNavItemGroup } from "../types/type";
 
 export const SIDENAV_ITEMS: SideNavItemGroup[] = [
   {
@@ -35,12 +35,12 @@ export const SIDENAV_ITEMS: SideNavItemGroup[] = [
       },
       {
         title: "Savings",
-        path: "/savings",
+        path: "/dashboard/savings",
         icon: <BsListUl size={20} />,
       },
       {
         title: "Feedbacks",
-        path: "/feedbacks",
+        path: "/dashboard/feedbacks",
         icon: <BsEnvelope size={20} />,
       },
     ],
@@ -50,7 +50,7 @@ export const SIDENAV_ITEMS: SideNavItemGroup[] = [
     menuList: [
       {
         title: "Account",
-        path: "/account",
+        path: "/dashboard/account",
         icon: <BsGear size={20} />,
       },
       {

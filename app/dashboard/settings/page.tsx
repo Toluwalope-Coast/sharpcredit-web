@@ -1,52 +1,58 @@
-"use client";
+import { ResetPasswordPage } from "@/components/reusables/resetpassword";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
+import {
+  CardTitle,
+  CardDescription,
+  CardHeader,
+  CardContent,
+  Card,
+} from "@/components/ui/card";
+import { Switch } from "@/components/ui/switch";
+import { ModeToggle } from "@/utils/modeToggler";
 
-import { Profile } from "@/components/reusables/profile";
-import Security from "@/components/reusables/security";
-import React, { useState } from "react";
-
-const SettingsPage = () => {
-  const [selectedContent, setSelectedContent] = useState<
-    "Profile" | "Security" | "Preferences"
-  >("Profile");
-
-  const handleButtonClick = (
-    content: "Profile" | "Security" | "Preferences"
-  ) => {
-    setSelectedContent(content);
-  };
-
+const SettingsPage: React.FC = () => {
   return (
-    <section className="flex w-full h-[70vh] md:gap-10">
-      <div className="w-[20vw] bg-red-100 mt-4">
-        <div className="flex flex-col items-start p-2 justify-center gap-5">
-          {/* Buttons */}
-          {["Profile", "Security", "Preferences"].map((content) => (
-            <button
-              key={content}
-              className={`inline-block p-2 text-base ${
-                selectedContent === content ? "font-bold" : ""
-              } ${
-                selectedContent === content ? "border-r-3 border-red-500" : ""
-              }`}
-              onClick={() =>
-                handleButtonClick(
-                  content as "Profile" | "Security" | "Preferences"
-                )
-              }
-            >
-              <p>{content.charAt(0).toUpperCase() + content.slice(1)}</p>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="flex-1 mr-8 mt-4">
-        {/* Render content based on selectedContent */}
-        {selectedContent === "Profile" && <Profile />}
-        {selectedContent === "Security" && <Security />}
-        {selectedContent === "Preferences" && "Preferences"}
-      </div>
-    </section>
+    <main className="p-4 md:p-6">
+      <Card>
+        <CardHeader className="pb-4">
+          <CardTitle>Settings</CardTitle>
+          <CardDescription>
+            Manage your account security settings.
+          </CardDescription>
+        </CardHeader>
+        <Accordion type="single" collapsible className="w-full p-4 md:p-6">
+          <AccordionItem value="item-1">
+            <AccordionTrigger>Reset Password</AccordionTrigger>
+            <AccordionContent>
+              <ResetPasswordPage />
+            </AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="item-2">
+            <AccordionTrigger>Preferences</AccordionTrigger>
+            <AccordionContent className="flex items-center justify-between">
+              <h3>
+                Screen Appearance{" "}
+                <span className="text-sm">(dark or light mode)</span>
+              </h3>
+              <ModeToggle />
+            </AccordionContent>
+          </AccordionItem>
+          {/* <AccordionItem value="item-3" className="border-b-0">
+            <AccordionTrigger>Is it animated?</AccordionTrigger>
+            <AccordionContent>
+              Yes. It&apos;s animated by default, but you can disable it if you
+              prefer.
+            </AccordionContent>
+          </AccordionItem> */}
+        </Accordion>
+      </Card>
+    </main>
   );
 };
 

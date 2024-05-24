@@ -41,7 +41,7 @@ export function UserNav() {
               <DropdownMenuShortcut>⌘P</DropdownMenuShortcut>
             </DropdownMenuItem>
           </Link>
-          <Link href="#">
+          <Link href="/dashboard/settings">
             <DropdownMenuItem>
               Settings
               <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>

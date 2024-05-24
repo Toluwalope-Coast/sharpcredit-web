@@ -9,11 +9,14 @@ import { z } from "zod";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Mail, PhoneIcon } from "lucide-react";
+import { useState } from "react";
+import LoadingSpinner from "@/components/reusables/loadingSpinner";
+import { useRouter } from "next/navigation";
 
 // Zod schema for form validation
 const schema = z.object({
   phoneNumber: z.number().refine((val) => val.toString().length === 10, {
-    message: "Phone Number must be exactly 11 digits",
+    message: "Phone Number must be exactly 10 digits",
   }),
 });
 
@@ -22,7 +25,9 @@ interface FormData {
 }
 
 export default function Component() {
-  // Initialize useForm hook
+  const router = useRouter();
+  const [loading, setLoading] = useState(false); // Initialize loading state
+
   const {
     register,
     handleSubmit,
@@ -31,72 +36,90 @@ export default function Component() {
     resolver: zodResolver(schema),
   });
 
-  // Function to handle form submission
   const onSubmit: SubmitHandler<FormData> = (data) => {
+    setLoading(true); // Set loading state to true when submission starts
     console.log(data);
+    setTimeout(() => {
+      router.push("/apply-for-a-loan"); // Redirect
+      setLoading(false); // Reset loading state
+    }, 2000); // Simulating a delay of 2 seconds before redirecting
   };
 
   return (
     <main className="flex flex-col">
       {/* Loan Application Section */}
       <section
-        className="container w-full h-[100vh] gap-16 flex flex-col text-center items-center justify-center space-y-4 md:pt-16"
+        className="container w-full md:h-[100vh] bg-white gap-10 lg:gap-10 xl:gap-24 flex flex-col md:flex-row text-center md:text-left items-center justify-center space-y-4 md:pt-16 pt-28"
         style={{
           backgroundImage:
-            'radial-gradient(circle, rgba(0,0,0,0.1), rgba(0,0,0,0.5)), url("/assets/3d-cash-money.jpg")',
+            "radial-gradient(circle, rgba(0,0,0,0), rgb(0, 0, 0, 0.3))",
           backgroundRepeat: "no-repeat",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
+          backgroundSize: "contain",
+          backgroundPosition: "bottom right",
         }}
       >
         <div className="space-y-2 md:pt-20">
           <h1 className="tracking-tighter text-black text-3xl md:text-4xl lg:text-5xl/none">
             Get Instant Cash in <br />
-            <span className="font-extrabold text-7xl md:text-9xl">
+            <span className="font-extrabold text-4xl sm:text-5xl md:text-7xl lg:text-9xl">
               24 HOURS
             </span>
           </h1>
-          <p className="mx-auto max-w-[600px] text-black font-bold md:text-[16px] sm:pb-6">
+          <p className="mx-auto max-w-[600px] text-gray-800 font-semibold md:text-[16px] sm:pb-6">
             Get instant access to instant cash loans for emergency and personal
             loan within the next 24hrs. Service is available to federal and
             state civil servants under the remita payroll.
           </p>
         </div>
-        {/* Loan Application Form */}
-        <form
-          className="bg-background rounded-lg shadow-lg p-6 space-y-4 lg:w-[32vw] relative z-10"
-          onSubmit={handleSubmit(onSubmit)}
-        >
-          {/* Phone Number Field */}
-          <div className="space-y-2 text-left">
-            <Label htmlFor="phoneNumber">Phone Number attached to Remita</Label>
-            <Input
-              id="phoneNumber"
-              placeholder="Enter your phone number attached to Remita"
-              type="number"
-              className="pl-0 rounded-none"
-              {...register("phoneNumber", { valueAsNumber: true })} // Register the input for validation
-            />
 
-            {/* Display error message if exists */}
-            {errors.phoneNumber && (
-              <span className="text-red-500 text-[12px] font-bold">
-                {errors.phoneNumber.message}
-              </span>
-            )}
-          </div>
-
-          {/* Submit Button */}
-          <Button
-            className="w-full bg-red-500 hover:bg-red-400 text-background dark:bg-[#68eda4] font-bold"
-            type="submit"
+        <div className="relative md:w-[300px] h-[600px] w-full">
+          <Image
+            src="/assets/happy-woman.jpg"
+            alt="happy young woman"
+            layout="fill"
+            objectFit="cover"
+            className="rounded-lg"
+          />
+          {/* Loan Application Form */}
+          <form
+            className="absolute bottom-0 m-auto bg-background rounded-lg shadow-lg p-6 space-y-4 w-[100%] h-[40%] flex flex-col justify-center"
+            onSubmit={handleSubmit(onSubmit)}
           >
-            Apply Now
-          </Button>
-        </form>
+            {/* Phone Number Field */}
+            <div className="space-y-2 text-left">
+              <Label htmlFor="phoneNumber">
+                Phone Number attached to Remita
+              </Label>
+              <Input
+                id="phoneNumber"
+                placeholder="Enter your phone number attached to Remita"
+                type="number"
+                className="pl-0 rounded-none"
+                {...register("phoneNumber", { valueAsNumber: true })} // Register the input for validation
+              />
+
+              {/* Display error message if exists */}
+              {errors.phoneNumber && (
+                <span className="text-red-500 text-[12px] font-bold">
+                  {errors.phoneNumber.message}
+                </span>
+              )}
+            </div>
+
+            {/* Submit Button */}
+            <Button
+              className="w-full bg-red-500 hover:bg-red-400 text-background dark:bg-[#68eda4] font-bold"
+              type="submit"
+              disabled={loading} // Disable button while loading
+            >
+              {loading ? <LoadingSpinner /> : "Apply Now"}{" "}
+              {/* Show loading text */}
+            </Button>
+          </form>
+        </div>
       </section>
 
-      <section className="container w-full py-12 md:py-0 md:h-full md:py-20 flex justify-center items-center">
+      <section className="container w-full py-12 md:h-full md:py-28 flex justify-center items-center">
         <div className="flex flex-col md:flex-row items-center justify-between gap-10 w-full">
           <div className="space-y-4 md:w-[60vw] text-center md:text-start w-full">
             <div className="inline-block rounded-lg bg-gray-100 px-3 py-1 text-sm dark:bg-gray-800">
@@ -152,7 +175,7 @@ export default function Component() {
               </h2>
               <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed dark:text-gray-400">
                 Hear from real customers who have experienced the benefits of
-                SharpCredit’s loan services firsthand.
+                SharpCredit{"'"}s loan services firsthand.
               </p>
             </div>
           </div>
@@ -221,7 +244,7 @@ export default function Component() {
                     size={35}
                     className="text-red-500 p-2 hover:bg-emerald-500 hover:text-white hover:rounded-md cursor-pointer"
                   />
-                  <p className="text-gray-800 dark:text-gray-300 text-[20px]">
+                  <p className="text-gray-800 dark:text-gray-400 text-[20px]">
                     0903-7978-735
                   </p>
                 </div>
