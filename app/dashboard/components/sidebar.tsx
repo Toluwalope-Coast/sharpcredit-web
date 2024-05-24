@@ -30,6 +30,16 @@ export const SideBar = () => {
     }
   );
 
+  const navVariants = {
+    open: { opacity: 1, x: 0 },
+    closed: { opacity: 0, x: "-100%" },
+  };
+
+  const overlayVariants = {
+    open: { opacity: 0.7, display: "block" },
+    closed: { opacity: 0, transitionEnd: { display: "none" } },
+  };
+
   return (
     <>
       <aside className={asideStyle}>

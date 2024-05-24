@@ -72,11 +72,7 @@ export default function Header() {
               onClick={() => setIsOpen((isOpen) => !isOpen)}
             >
               <span className="sr-only">Toggle navigation</span>
-              {isOpen ? (
-                <X size={24} className="relative z-[1002]" />
-              ) : (
-                <Menu size={24} />
-              )}
+              <Menu size={24} />
             </Button>
           </div>
           <motion.div
@@ -102,6 +98,13 @@ export default function Header() {
                 Get Started <ArrowRight size={20} />
               </Link>
             </div>
+            {isOpen && (
+              <X
+                size={28}
+                className="absolute z-[10005] top-10 right-8"
+                onClick={() => setIsOpen(false)}
+              />
+            )}
           </motion.nav>
         </header>
       )}

@@ -2,7 +2,7 @@ export const headerData: iHeaderData = {
   navLinks: [
     { href: "/", label: "Home" },
     { href: "/about-us", label: "About" },
-    { href: "/loans", label: "Loans" },
+    // { href: "/loans", label: "Loans" },
     { href: "/services", label: "Services" },
     { href: "/faq", label: "FAQs" },
     { href: "/contact", label: "Contact" },

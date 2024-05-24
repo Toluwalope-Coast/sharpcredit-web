@@ -4,6 +4,7 @@ import { BsList } from "react-icons/bs";
 import { UserNav } from "./usernav";
 import { ThemeSwitcher } from "../../../utils/theme-switcher";
 import { useSideBarToggle } from "../hooks/use-sidebar-toggle";
+import { ModeToggle } from "@/utils/modeToggler";
 
 export default function Header() {
   const { toggleCollapse, invokeToggleCollapse } = useSideBarToggle();
@@ -26,7 +27,7 @@ export default function Header() {
 
         <div className="flex items-center justify-between sm:order-2 order-1">
           <div className="p-2">
-            <ThemeSwitcher></ThemeSwitcher>
+            <ModeToggle />
           </div>
           <div className="h-10 w-10 rounded-full bg-sidebar-muted flex items-center justify-center text-center">
             <UserNav />

@@ -262,7 +262,7 @@ const SignUpPage: React.FC = () => {
           {errors.general && <p className="text-red-500">{errors.general}</p>}
         </div>
         <Link href="#">
-          <p>
+          <p className="text-[12px]">
             By signing up you agree to our{" "}
             <span className="text-red-500 dark:text-emerald-500 font-bold underline">
               terms and condition.

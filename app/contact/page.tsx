@@ -6,11 +6,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { LocateIcon, Mail, MailboxIcon, PhoneIcon } from "lucide-react";
 
-export default function Component() {
+export default function ContactUsPage() {
   return (
     <main className="flex flex-col min-h-[100vh]">
       <section
-        className="relative w-full h-[80vh] py-12 md:py-24 lg:py-32"
+        className="relative w-full h-[60vh] md:h-[100vh] py-12 md:py-24 lg:py-32"
         style={{
           backgroundImage: 'url("/assets/contact-us.webp")',
           backgroundRepeat: "no-repeat",
@@ -35,7 +35,7 @@ export default function Component() {
       </section>
 
       <section className="w-full py-12 md:py-12 lg:py-16 bg-gray-100 dark:bg-gray-800">
-        <div>
+        <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 pb-12 text-center">
             <div className="inline-block rounded-lg bg-gray-100 px-3 py-1 text-sm dark:bg-gray-800">
               Contact Info
@@ -48,7 +48,7 @@ export default function Component() {
               may have.
             </p>
           </div>
-          <div className="grid grid-cols-1 gap-6 sm:gap-12 md:gap-20 sm:grid-cols-2 items-center bg-foreground w-full h-[78vh] pt-12">
+          <div className="grid grid-cols-1 gap-6 sm:gap-12 md:gap-20 md:grid-cols-2 items-center bg-foreground w-full h-full md:h-[78vh] pt-12 pb-8">
             <Image
               src="/assets/contact.png"
               alt="clip art for contacting support"
@@ -58,13 +58,13 @@ export default function Component() {
             />
 
             <div className="w-full max-w-md space-y-2">
-              <form className="bg-white shadow-lg p-6 space-y-4">
+              <form className="bg-white shadow-lg p-6 space-y-4 relative z-50">
                 <div className="space-y-2">
                   <Label htmlFor="name">Name</Label>
                   <Input
                     id="name"
                     placeholder="Enter your name"
-                    className="border-b-2"
+                    className="border-b-2 pl-0"
                   />
                 </div>
                 <div className="space-y-2">
@@ -73,7 +73,7 @@ export default function Component() {
                     id="email"
                     placeholder="Enter your email"
                     type="email"
-                    className="border-b-2"
+                    className="border-b-2 pl-0"
                   />
                 </div>
                 <div className="space-y-2">
@@ -82,7 +82,7 @@ export default function Component() {
                     id="phone"
                     placeholder="Enter your phone number"
                     type="phone"
-                    className="border-b-2"
+                    className="border-b-2 pl-0"
                   />
                 </div>
                 <div className="space-y-2">
@@ -102,7 +102,7 @@ export default function Component() {
         </div>
       </section>
 
-      <section className="text-[16px] font-semibold pt-28 pb-12 flex w-[80vw] justify-between item-center mx-auto">
+      <section className="text-[16px] font-semibold md:pt-28 py-12 flex flex-col md:flex-row w-[80vw] justify-between item-center mx-auto">
         <div className="flex items-center gap-3 pb-3">
           <PhoneIcon
             size={50}
@@ -129,6 +129,7 @@ export default function Component() {
           </div>
         </div>
       </section>
+
       <section className="w-full py-12 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-800">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
