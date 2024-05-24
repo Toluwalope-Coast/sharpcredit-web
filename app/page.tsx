@@ -197,7 +197,7 @@ export default function Component() {
               <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
                 Get In Touch With SharpCredit
               </h2>
-              <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed dark:text-gray-400">
+              <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed dark:text-gray-300">
                 Have questions or need assistance? Our friendly customer support
                 team is here to help. Contact us today to learn more about our
                 loan products and services.
@@ -209,7 +209,7 @@ export default function Component() {
               <h3 className="text-2xl font-bold leading-snug lg:text-3xl lg:leading-normal xl:text-4xl">
                 Customer Support
               </h3>
-              <p className="text-sm leading-snug lg:text-md lg:leading-normal xl:text-xl text-gray-600">
+              <p className="text-sm leading-snug lg:text-md lg:leading-normal xl:text-xl text-gray-600 dark:text-gray-300">
                 Our customer support team is available to answer your questions
                 and assist you with your loan application. Contact us via phone,
                 email, or live chat for quick and efficient service.
