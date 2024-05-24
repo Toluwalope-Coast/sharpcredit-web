@@ -221,7 +221,7 @@ export default function Component() {
                     size={35}
                     className="text-red-500 p-2 hover:bg-emerald-500 hover:text-white hover:rounded-md cursor-pointer"
                   />
-                  <p className="text-gray-800 dark:text-gray-350 text-[20px]">
+                  <p className="text-gray-800 dark:text-gray-300 text-[20px]">
                     0903-7978-735
                   </p>
                 </div>
