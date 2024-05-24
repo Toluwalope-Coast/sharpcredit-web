@@ -8,6 +8,7 @@ import Image from "next/image";
 import { z } from "zod";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Mail, PhoneIcon } from "lucide-react";
 
 // Zod schema for form validation
 const schema = z.object({
@@ -49,9 +50,9 @@ export default function Component() {
         }}
       >
         <div className="space-y-2 md:pt-20">
-          <h1 className="tracking-tighter text-black text-4xl md:text-5xl lg:text-5xl/none">
+          <h1 className="tracking-tighter text-black text-3xl md:text-4xl lg:text-5xl/none">
             Get Instant Cash in <br />
-            <span className="font-extrabold text-6xl md:text-8xl">
+            <span className="font-extrabold text-7xl md:text-9xl">
               24 HOURS
             </span>
           </h1>
@@ -73,7 +74,7 @@ export default function Component() {
               id="phoneNumber"
               placeholder="Enter your phone number attached to Remita"
               type="number"
-              className="pl-0"
+              className="pl-0 rounded-none"
               {...register("phoneNumber", { valueAsNumber: true })} // Register the input for validation
             />
 
@@ -95,27 +96,27 @@ export default function Component() {
         </form>
       </section>
 
-      <section className="container w-full py-12 md:py-0 md:h-[95vh] flex justify-center items-center">
+      <section className="container w-full py-12 md:py-0 md:h-full md:py-20 flex justify-center items-center">
         <div className="flex flex-col md:flex-row items-center justify-between gap-10 w-full">
-          <div className="space-y-4 md:w-[60vw]">
+          <div className="space-y-4 md:w-[60vw] text-center md:text-start w-full">
             <div className="inline-block rounded-lg bg-gray-100 px-3 py-1 text-sm dark:bg-gray-800">
               Why Choose SharpCredit?
             </div>
             <h2 className="text-3xl font-bold tracking-tighter sm:text-[2rem] md:text-5xl pt-8 pb-4">
               Fast and Easy Loan Application Process
             </h2>
-            <p className="max-w-[500px] text-gray-500 text-[14px]/relaxed dark:text-gray-400">
+            <p className="text-gray-500 text-[14px]/relaxed dark:text-gray-400">
               SharpCredit offers a user-friendly platform that makes applying
               for a loan quick and easy. Enjoy competitive rates, flexible
               terms, and a fast approval process to get the funds you need
               promptly.
             </p>
-            <p className="max-w-[500px] text-gray-500 text-[14px]/relaxed dark:text-gray-400">
+            <p className="text-gray-500 text-[14px]/relaxed dark:text-gray-400">
               SharpCredit is here to help. Our streamlined application process
               ensures you can access the funds you need without unnecessary
               delays.
             </p>
-            <div className="flex flex-col gap-2 min-[400px]:flex-row">
+            <div className="flex flex-col gap-2 min-[400px]:flex-row items-center justify-center md:justify-start">
               <Link
                 className="inline-flex primary-button h-10 items-center justify-center rounded-md px-8 text-sm font-medium text-gray-50 shadow transition-colors disabled:pointer-events-none disabled:opacity-50 dark:bg-[#296049] dark:hover:bg-[#296049]/70 dark:focus-visible:ring-[#296049]"
                 href="#"
@@ -185,49 +186,7 @@ export default function Component() {
           </div>
         </div>
       </section>
-      <section className="w-full py-12 md:py-24 lg:py-32 bg-white dark:bg-gray-900">
-        <div className="container px-4 md:px-6">
-          <div className="flex flex-col items-center justify-center space-y-4 text-center">
-            <div className="space-y-2">
-              <div className="inline-block rounded-lg bg-gray-100 px-3 py-1 text-sm dark:bg-gray-800">
-                Our Services
-              </div>
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                Comprehensive Loan Solutions
-              </h2>
-              <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed dark:text-gray-400">
-                SharpCredit offers a variety of loan products to meet your
-                needs, including personal loans, business loans, and emergency
-                loans. Our dedicated team works with you to find the best
-                solution that fits your financial situation.
-              </p>
-            </div>
-          </div>
-          <div className="mx-auto grid max-w-5xl items-center gap-6 py-12 lg:grid-cols-2 lg:gap-12">
-            <div className="flex flex-col justify-center space-y-4">
-              <h3 className="text-2xl font-bold leading-snug lg:text-3xl lg:leading-normal xl:text-4xl">
-                Personal Loans
-              </h3>
-              <p className="text-lg font-medium leading-snug lg:text-xl lg:leading-normal xl:text-2xl">
-                Our personal loans are designed to provide you with the
-                financial flexibility you need. Use the funds for home
-                improvements, medical expenses, or any other personal need.
-              </p>
-            </div>
-            <div className="flex flex-col justify-center space-y-4">
-              <h3 className="text-2xl font-bold leading-snug lg:text-3xl lg:leading-normal xl:text-4xl">
-                Business Loans
-              </h3>
-              <p className="text-lg font-medium leading-snug lg:text-xl lg:leading-normal xl:text-2xl">
-                SharpCredit{"'"}s business loans help you take your business to
-                the next level. Whether you need to purchase new equipment,
-                expand your operations, or manage cash flow, we have the right
-                solution for you.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+
       <section className="w-full py-12 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-800">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
@@ -245,27 +204,48 @@ export default function Component() {
               </p>
             </div>
           </div>
-          <div className="mx-auto grid max-w-5xl items-center gap-6 py-12 lg:grid-cols-2 lg:gap-12">
+          <div className="mx-auto grid max-w-5xl items-center text-center gap-6 py-12">
             <div className="flex flex-col justify-center space-y-4">
               <h3 className="text-2xl font-bold leading-snug lg:text-3xl lg:leading-normal xl:text-4xl">
                 Customer Support
               </h3>
-              <p className="text-lg font-medium leading-snug lg:text-xl lg:leading-normal xl:text-2xl">
+              <p className="text-sm leading-snug lg:text-md lg:leading-normal xl:text-xl text-gray-600">
                 Our customer support team is available to answer your questions
                 and assist you with your loan application. Contact us via phone,
                 email, or live chat for quick and efficient service.
               </p>
+
+              <div className="flex flex-col md:flex-row items-center justify-center md:gap-16">
+                <div className="flex items-center gap-2 pb-3">
+                  <PhoneIcon
+                    size={35}
+                    className="text-red-500 p-2 hover:bg-emerald-500 hover:text-white hover:rounded-md cursor-pointer"
+                  />
+                  <p className="text-gray-800 dark:text-gray-350 text-[20px]">
+                    0903-7978-735
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 pb-3">
+                  <Mail
+                    size={35}
+                    className="text-emerald-500 p-2 hover:bg-red-500 hover:text-white hover:rounded-md cursor-pointer"
+                  />
+                  <p className="text-gray-800 dark:text-gray-400 text-[20px]">
+                    info@sharpcreditng.com
+                  </p>
+                </div>
+              </div>
             </div>
-            <div className="flex flex-col justify-center space-y-4">
+            {/* <div className="flex flex-col justify-center space-y-4">
               <h3 className="text-2xl font-bold leading-snug lg:text-3xl lg:leading-normal xl:text-4xl">
                 Office Locations
               </h3>
-              <p className="text-lg font-medium leading-snug lg:text-xl lg:leading-normal xl:text-2xl">
+              <p className="text-sm font-medium leading-snug lg:text-md lg:leading-normal xl:text-xl">
                 Visit our offices to speak with our loan specialists in person.
                 We have multiple locations to serve you better. Find the nearest
                 SharpCredit office and schedule a consultation today.
               </p>
-            </div>
+            </div> */}
           </div>
         </div>
       </section>
