@@ -4,6 +4,7 @@ export const disableNavWithFooter = [
   "/apply-for-a-loan",
   "/apply-for-loan",
   "/dashboard",
+  "/dashboard/account",
   "/dashboard/loan-requests",
   "/dashboard/settings",
   "/dashboard/help",

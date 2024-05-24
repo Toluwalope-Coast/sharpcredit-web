@@ -73,10 +73,8 @@ export default function ProfilePage() {
 
   return (
     <main className="flex items-center justify-start max-h-[100vh] py-2 w-full">
-      <section className="container flex flex-col w-full dark:bg-gray-900 rounded-lg shadow-md">
-        <h1 className="text-2xl font-bold text-center mb-6 text-foreground">
-          Profile Page
-        </h1>
+      <section className="container flex flex-col w-full dark:bg-gray-900 rounded-lg shadow-md py-8">
+        <h1 className="text-2xl font-bold mb-6 text-foreground">Profile</h1>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           {/* Name Field */}
           <div className="space-y-2">
