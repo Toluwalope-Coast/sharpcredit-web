@@ -10,7 +10,7 @@ export const ResetPasswordPage: React.FC<ResetPasswordProps> = ({}) => {
   const [oldPassword, setOldPassword] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [error, setError] = useState("");
+  const [error, setError] = useState<string>("");
   const [showOldPassword, setShowOldPassword] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -52,11 +52,16 @@ export const ResetPasswordPage: React.FC<ResetPasswordProps> = ({}) => {
       // Add your API call here
 
       setResetPassword(true);
-    } catch (error) {
-      // Check if error is a Zod validation error and extract the message
-      const errorMessage =
-        error.errors?.[0]?.message || "Failed to reset password";
-      setError(errorMessage);
+    } catch (err: unknown) {
+      if (err instanceof z.ZodError) {
+        const errorMessage =
+          err.errors[0]?.message || "Failed to reset password";
+        setError(errorMessage);
+      } else if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError("An unexpected error occurred");
+      }
     } finally {
       setLoading(false);
     }
