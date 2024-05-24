@@ -13,7 +13,7 @@ export default function Home() {
     <>
       <h2 className="text-3xl font-bold tracking-tight my-4 ml-8">Dashboard</h2>
 
-      <div className="flex-1 space-y-4 pl-4 md:pl-6">
+      <div className="flex-1 space-y-4 md:pl-6">
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -116,7 +116,7 @@ export default function Home() {
             </CardContent>
           </Card>
         </div>
-        <div className="grid gap-4 sm:grid-cols-1 lg:grid-cols-7">
+        <div className="grid gap-4 grid-cols-1 lg:grid-cols-7">
           <Card className="lg:col-span-4">
             <CardHeader>
               <CardTitle>Overview</CardTitle>
