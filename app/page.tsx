@@ -12,6 +12,7 @@ import { Mail, PhoneIcon } from "lucide-react";
 import { useState } from "react";
 import LoadingSpinner from "@/components/reusables/loadingSpinner";
 import { useRouter } from "next/navigation";
+import HorizontalCarousel from "@/components/reusables/carousel";
 
 // Zod schema for form validation
 const schema = z.object({
@@ -46,43 +47,36 @@ export default function Component() {
   };
 
   return (
-    <main className="flex flex-col">
+    <main>
       {/* Loan Application Section */}
       <section
-        className="container w-full md:h-[100vh] bg-white gap-10 lg:gap-10 xl:gap-24 flex flex-col md:flex-row text-center md:text-left items-center justify-center space-y-4 md:pt-16 pt-28"
+        className="container w-full lg:h-[100vh] bg-white gap-16 md:gap-24 xl:gap-32 flex flex-col lg:flex-row text-center lg:text-left items-center justify-center space-y-4 md:pt-16 pt-28"
         style={{
           backgroundImage:
-            "radial-gradient(circle, rgba(0,0,0,0), rgb(0, 0, 0, 0.3))",
+            "radial-gradient(circle, rgba(0,0,0,0), rgba(0,0,0,0.3)), url('/assets/coins.jpg')",
           backgroundRepeat: "no-repeat",
-          backgroundSize: "contain",
+          backgroundSize: "cover",
           backgroundPosition: "bottom right",
         }}
       >
         <div className="space-y-2 md:pt-20">
-          <h1 className="tracking-tighter text-black text-3xl md:text-4xl lg:text-5xl/none">
+          <h1 className="tracking-tighter text-gray-300 text-3xl md:text-4xl lg:text-5xl/none">
             Get Instant Cash in <br />
-            <span className="font-extrabold text-4xl sm:text-5xl md:text-7xl lg:text-9xl">
+            <span className="font-extrabold text-4xl sm:text-5xl md:text-7xl lg:text-9xl text-white">
               24 HOURS
             </span>
           </h1>
-          <p className="mx-auto max-w-[600px] text-gray-800 font-semibold md:text-[16px] sm:pb-6">
+          <p className="mx-auto max-w-[600px] text-gray-300 font-semibold md:text-[16px] sm:pb-6">
             Get instant access to instant cash loans for emergency and personal
             loan within the next 24hrs. Service is available to federal and
             state civil servants under the remita payroll.
           </p>
         </div>
 
-        <div className="relative md:w-[300px] h-[600px] w-full">
-          <Image
-            src="/assets/happy-woman.jpg"
-            alt="happy young woman"
-            layout="fill"
-            objectFit="cover"
-            className="rounded-lg"
-          />
+        <div className="md:w-[300px] w-full">
           {/* Loan Application Form */}
           <form
-            className="absolute bottom-0 m-auto bg-background rounded-lg shadow-lg p-6 space-y-4 w-[100%] h-[40%] flex flex-col justify-center"
+            className="m-auto bg-background rounded-lg shadow-lg p-6 space-y-4 w-full h-[40%] md:h-[100%] flex flex-col justify-center"
             onSubmit={handleSubmit(onSubmit)}
           >
             {/* Phone Number Field */}
@@ -120,12 +114,12 @@ export default function Component() {
       </section>
 
       <section className="container w-full py-12 md:h-full md:py-28 flex justify-center items-center">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-10 w-full">
-          <div className="space-y-4 md:w-[60vw] text-center md:text-start w-full">
+        <div className="grid lg:grid-cols-2 gap-12 md:gap-28 lg:gap-40 w-full">
+          <div className="space-y-4 text-center lg:text-start w-full">
             <div className="inline-block rounded-lg bg-gray-100 px-3 py-1 text-sm dark:bg-gray-800">
               Why Choose SharpCredit?
             </div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-[2rem] md:text-5xl pt-8 pb-4">
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-[2rem] md:text-5xl md:pt-8 pb-4">
               Fast and Easy Loan Application Process
             </h2>
             <p className="text-gray-500 text-[14px]/relaxed dark:text-gray-400">
@@ -139,16 +133,16 @@ export default function Component() {
               ensures you can access the funds you need without unnecessary
               delays.
             </p>
-            <div className="flex flex-col gap-2 min-[400px]:flex-row items-center justify-center md:justify-start">
+            <div className="flex flex-col gap-2 min-[400px]:flex-row items-center justify-center lg:justify-start">
               <Link
                 className="inline-flex primary-button h-10 items-center justify-center rounded-md px-8 text-sm font-medium text-gray-50 shadow transition-colors disabled:pointer-events-none disabled:opacity-50 dark:bg-[#296049] dark:hover:bg-[#296049]/70 dark:focus-visible:ring-[#296049]"
-                href="#"
+                href="/about-us"
               >
                 Learn More
               </Link>
               <Link
                 className="inline-flex h-10 items-center justify-center rounded-md border border-[#FA0400] bg-white px-8 text-sm font-medium shadow-sm transition-colors hover:bg-gray-100 hover:text-[#FA0400] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#FA0400] disabled:pointer-events-none disabled:opacity-50 dark:border-[#296049] dark:bg-transparent dark:hover:bg-[#296049]/90 dark:hover:text-gray-50 dark:focus-visible:ring-[#296049]"
-                href="#"
+                href="/apply-for-loan"
               >
                 Apply Now
               </Link>
@@ -210,6 +204,8 @@ export default function Component() {
         </div>
       </section>
 
+      <HorizontalCarousel />
+
       <section className="w-full py-12 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-800">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
@@ -242,7 +238,7 @@ export default function Component() {
                 <div className="flex items-center gap-2 pb-3">
                   <PhoneIcon
                     size={35}
-                    className="text-red-500 p-2 hover:bg-emerald-500 hover:text-white hover:rounded-md cursor-pointer"
+                    className="p-2 bg-emerald-500 text-white rounded-md cursor-pointer"
                   />
                   <p className="text-gray-800 dark:text-gray-400 text-[20px]">
                     0903-7978-735
@@ -251,7 +247,7 @@ export default function Component() {
                 <div className="flex items-center gap-2 pb-3">
                   <Mail
                     size={35}
-                    className="text-emerald-500 p-2 hover:bg-red-500 hover:text-white hover:rounded-md cursor-pointer"
+                    className="p-2 bg-red-500 text-white rounded-md cursor-pointer"
                   />
                   <p className="text-gray-800 dark:text-gray-400 text-[20px]">
                     info@sharpcreditng.com

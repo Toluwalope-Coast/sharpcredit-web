@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Eye, EyeOff, Lock, Mail, Phone, User } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,6 +8,8 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ModeToggle } from "@/utils/modeToggler";
+import { z } from "zod";
+import { signUpSchema } from "@/lib/zodDefinition";
 
 const SignUpPage: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -24,6 +26,22 @@ const SignUpPage: React.FC = () => {
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [pending, setPending] = useState(false);
 
+  // useEffect to validate form data whenever it changes
+  useEffect(() => {
+    const validationResult = signUpSchema.safeParse(formData);
+    if (!validationResult.success) {
+      const newErrors: { [key: string]: string } = {};
+      validationResult.error.errors.forEach((error) => {
+        if (error.path.length > 0) {
+          newErrors[error.path[0] as string] = error.message;
+        }
+      });
+      setErrors(newErrors);
+    } else {
+      setErrors({});
+    }
+  }, [formData]);
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { id, value } = e.target;
     setFormData((prev) => ({ ...prev, [id]: value }));
@@ -33,6 +51,20 @@ const SignUpPage: React.FC = () => {
     e.preventDefault();
     setPending(true);
     setErrors({});
+
+    // Validate the entire form
+    const validationResult = signUpSchema.safeParse(formData);
+    if (!validationResult.success) {
+      const newErrors: { [key: string]: string } = {};
+      validationResult.error.errors.forEach((error) => {
+        if (error.path.length > 0) {
+          newErrors[error.path[0] as string] = error.message;
+        }
+      });
+      setErrors(newErrors);
+      setPending(false);
+      return;
+    }
 
     try {
       const response = await fetch(

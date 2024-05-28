@@ -1,3 +1,5 @@
+import { getTokenFromCookies } from "@/views/cookies";
+
 interface ApiResponse<T> {
   data: T;
   message: string;
@@ -17,7 +19,9 @@ export const postApiRequest = async <T>(
     // Add token to headers if provided
     if (isToken) {
       const token = getTokenFromCookies("Token");
-      headers["Authorization"] = `Bearer ${token}`;
+      if (token) {
+        headers["Authorization"] = `Bearer ${token}`;
+      }
     }
 
     const response = await fetch(endpoint, {
@@ -141,18 +145,4 @@ export const deleteApiRequest = async (
     console.error("DELETE Request failed", error);
     throw error;
   }
-};
-
-// utils/auth.ts
-export const getTokenFromCookies = (cookieName: string): string | null => {
-  // Implement the logic to retrieve the token from cookies
-  // This is just a placeholder function
-  const cookies = document.cookie.split(";");
-  for (let cookie of cookies) {
-    const [name, value] = cookie.split("=").map((c) => c.trim());
-    if (name === cookieName) {
-      return value;
-    }
-  }
-  return null;
 };

@@ -33,7 +33,7 @@ const SettingsPage: React.FC = () => {
               <ResetPasswordPage />
             </AccordionContent>
           </AccordionItem>
-          <AccordionItem value="item-2">
+          <AccordionItem value="item-2" className="border-b-0">
             <AccordionTrigger>Preferences</AccordionTrigger>
             <AccordionContent className="flex items-center justify-between">
               <h3>

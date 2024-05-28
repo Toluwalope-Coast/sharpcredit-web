@@ -10,7 +10,7 @@ const AboutUsPage = () => {
   return (
     <main className="flex flex-col min-h-[100vh]">
       <section
-        className="relative w-full h-[60vh] md:h-[100vh] py-12 md:py-24 lg:py-32"
+        className="relative w-full h-[60vh] md:h-[80vh] py-12 md:py-24 lg:py-32"
         style={{
           backgroundImage: 'url("/assets/contact-us.webp")',
           backgroundRepeat: "no-repeat",
@@ -49,48 +49,39 @@ const AboutUsPage = () => {
         </div>
       </section>
 
-      <section className="w-full py-12 md:py-24 lg:py-32 bg-white dark:bg-gray-900">
-        <div className="container px-4 md:px-6">
-          <div className="flex flex-col items-center justify-center space-y-4 text-center">
-            <div className="space-y-2">
-              <div className="inline-block rounded-lg bg-gray-100 px-3 py-1 text-sm dark:bg-gray-800">
-                Our Mission
-              </div>
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                Mission Statement
-              </h2>
-              <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400">
-                Our mission is to provide accessible and affordable financial
-                solutions to individuals and businesses, empowering them to
-                achieve their financial goals and improve their quality of life.
-              </p>
+      <section className="container w-full py-12 md:py-24 bg-white dark:bg-gray-900">
+        <div className="grid grid-cols-2 gap-20  px-4 md:px-6">
+          <div className="shadow-lg rounded-md p-6 space-y-2">
+            <div className="inline-block rounded-lg bg-gray-100 px-3 py-1 text-sm dark:bg-gray-800">
+              Our Mission
             </div>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
+              Mission Statement
+            </h2>
+            <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400">
+              Our mission is to provide accessible and affordable financial
+              solutions to individuals and businesses, empowering them to
+              achieve their financial goals and improve their quality of life.
+            </p>
+          </div>
+          <div className="shadow-lg rounded-md p-6 space-y-2">
+            <div className="inline-block rounded-lg bg-gray-100 px-3 py-1 text-sm dark:bg-gray-800">
+              Our Values
+            </div>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
+              Core Values
+            </h2>
+            <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400">
+              At SharpCredit, we uphold the highest standards of integrity,
+              transparency, and customer-centricity. Our values guide our
+              actions and decisions, ensuring we provide the best possible
+              service to our customers.
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="w-full py-12 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-800">
-        <div className="container px-4 md:px-6">
-          <div className="flex flex-col items-center justify-center space-y-4 text-center">
-            <div className="space-y-2">
-              <div className="inline-block rounded-lg bg-gray-100 px-3 py-1 text-sm dark:bg-gray-800">
-                Our Values
-              </div>
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                Core Values
-              </h2>
-              <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400">
-                At SharpCredit, we uphold the highest standards of integrity,
-                transparency, and customer-centricity. Our values guide our
-                actions and decisions, ensuring we provide the best possible
-                service to our customers.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="w-full py-12 md:py-24 lg:py-32 bg-white dark:bg-gray-900">
+      {/* <section className="w-full py-12 md:py-24 bg-white dark:bg-gray-900">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">
@@ -108,27 +99,31 @@ const AboutUsPage = () => {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       <section className="w-full py-12 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-800">
-        <div className="container px-4 md:px-6">
-          <div className="flex flex-col items-center justify-center space-y-4 text-center">
-            <div className="space-y-2">
-              <div className="inline-block rounded-lg bg-gray-100 px-3 py-1 text-sm dark:bg-gray-800">
-                Why Choose Us
-              </div>
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                Why Choose SharpCredit?
-              </h2>
-              <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400">
-                SharpCredit stands out for its customer-first approach,
-                competitive interest rates, and flexible repayment options. Our
-                streamlined loan application process and dedicated customer
-                support team ensure you have a seamless experience from start to
-                finish.
-              </p>
+        <div className="container grid grid-cols-2 items-center md:gap-32 px-4 md:px-6">
+          <div className="space-y-2">
+            <div className="inline-block rounded-lg bg-white px-3 pb-1 text-sm dark:bg-gray-800">
+              Why Choose Us
             </div>
+            <h2 className="text-3xl font-bold tracking-tighter md:py-8 sm:text-4xl md:text-5xl">
+              Why Choose SharpCredit?
+            </h2>
+            <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-300">
+              SharpCredit stands out for its customer-first approach,
+              competitive interest rates, and flexible repayment options. Our
+              streamlined loan application process and dedicated customer
+              support team ensure you have a seamless experience from start to
+              finish.
+            </p>
           </div>
+          <Image
+            src="/assets/feature-1.jpg"
+            alt="hands on contract agreement form"
+            width={500}
+            height={500}
+          />
         </div>
       </section>
 

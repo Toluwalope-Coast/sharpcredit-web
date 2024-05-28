@@ -7,50 +7,58 @@ const defaultErrorHandler: ErrorHandler = (error) => {
   console.error("Cookie operation error:", error);
 };
 
-// Function to save token into browser cookies
+/**
+ * Save token into browser cookies.
+ *
+ * @param cookieName - Name of the cookie to set.
+ * @param cookieValue - Value of the cookie to set.
+ * @param errorHandler - Optional custom error handler.
+ * @returns A boolean indicating if the cookie was set successfully.
+ */
 export const saveTokenToCookies = (
   cookieName: string,
   cookieValue: string,
   errorHandler: ErrorHandler = defaultErrorHandler
 ): boolean => {
   try {
-    // Set the token in cookies
     setCookie(null, cookieName, cookieValue, {
-      maxAge: 30 * 24 * 60 * 60, // Cookie expiration time (30 days)
-      path: "/", // Cookie path
-      secure: process.env.NODE_ENV === "production", // Use secure cookies in production
+      maxAge: 30 * 24 * 60 * 60, // 30 days
+      path: "/",
+      secure: process.env.NODE_ENV === "production", // Secure in production
       sameSite: "lax", // CSRF protection
     });
-
-    return true; // Return true indicating successful saving of token
+    return true;
   } catch (error) {
     errorHandler(error);
-    return false; // Return false if an error occurs
+    return false;
   }
 };
 
-// Arrow function to retrieve token from browser cookies
+/**
+ * Retrieve token from browser cookies.
+ *
+ * @param cookieName - Name of the cookie to retrieve.
+ * @returns The cookie value or null if not found.
+ */
 export const getTokenFromCookies = (cookieName: string): string | null => {
-  // Get cookies from the browser
   const cookies = parseCookies();
-
-  // Extract the token from cookies based on the specified cookie name
-  const token = cookies[cookieName];
-
-  // Return the auth token or null if not found
-  return token || null;
+  return cookies[cookieName] || null;
 };
 
-// Function to delete authentication-related cookies
+/**
+ * Delete authentication-related cookies.
+ *
+ * @param cookieNames - Array of cookie names to delete.
+ * @param errorHandler - Optional custom error handler.
+ * @returns A boolean indicating if the cookies were deleted successfully.
+ */
 export const deleteTokensFromCookies = (
   cookieNames: string[],
   errorHandler: ErrorHandler = defaultErrorHandler
 ): boolean => {
   try {
     cookieNames.forEach((cookieName) => {
-      destroyCookie(null, cookieName, {
-        path: "/",
-      });
+      destroyCookie(null, cookieName, { path: "/" });
     });
     return true;
   } catch (error) {

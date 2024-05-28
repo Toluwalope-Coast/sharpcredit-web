@@ -10,7 +10,7 @@ export default function ContactUsPage() {
   return (
     <main className="flex flex-col min-h-[100vh]">
       <section
-        className="relative w-full h-[60vh] md:h-[100vh] py-12 md:py-24 lg:py-32"
+        className="relative w-full h-[60vh] md:h-[80vh] py-12 md:py-24 lg:py-32"
         style={{
           backgroundImage: 'url("/assets/contact-us.webp")',
           backgroundRepeat: "no-repeat",

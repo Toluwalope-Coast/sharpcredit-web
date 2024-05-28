@@ -36,10 +36,11 @@ const ServicesPage = () => {
 
       <section className="w-full px-4 py-8 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-900">
         <div className="container px-4 md:px-6">
+          <h1 className="text-center pb-4 md:pb-8 font-bold">We Provide</h1>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
               <div className="flex items-center gap-4">
-                <HandCoinsIcon className="h-8 w-8 text-[#6366F1] dark:text-[#8B5CF6]" />
+                <HandCoinsIcon className="h-8 w-8 text-[#ec4949] dark:text-emerald-500" />
                 <h3 className="text-xl font-semibold">
                   Payday/Emergency Loans
                 </h3>
@@ -51,15 +52,15 @@ const ServicesPage = () => {
               </p>
               <ul className="space-y-2">
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
-                  <ArrowBigRight className="text-[#6366F1] dark:text-[#8B5CF6]" />
+                  <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
                   No collateral
                 </li>
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
-                  <ArrowBigRight className="text-[#6366F1] dark:text-[#8B5CF6]" />
+                  <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
                   Easy access to funds
                 </li>
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
-                  <ArrowBigRight className="text-[#6366F1] dark:text-[#8B5CF6]" />
+                  <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
                   Quick approval process
                 </li>
               </ul>
@@ -67,7 +68,7 @@ const ServicesPage = () => {
 
             <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
               <div className="flex items-center gap-4">
-                <Building2Icon className="h-8 w-8 text-[#6366F1] dark:text-[#8B5CF6]" />
+                <Building2Icon className="h-8 w-8 text-[#ec4949] dark:text-emerald-500" />
                 <h3 className="text-xl font-semibold">Asset Finance Loans</h3>
               </div>
               <p className="text-gray-500 dark:text-gray-400">
@@ -78,15 +79,15 @@ const ServicesPage = () => {
               </p>
               <ul className="space-y-2">
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
-                  <ArrowBigRight className="text-[#6366F1] dark:text-[#8B5CF6]" />
+                  <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
                   Flexible payment options
                 </li>
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
-                  <ArrowBigRight className="text-[#6366F1] dark:text-[#8B5CF6]" />
+                  <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
                   Quick turnaround time
                 </li>
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
-                  <ArrowBigRight className="text-[#6366F1] dark:text-[#8B5CF6]" />
+                  <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
                   No hidden charges
                 </li>
               </ul>
@@ -94,7 +95,7 @@ const ServicesPage = () => {
 
             <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
               <div className="flex items-center gap-4">
-                <BsBank className="h-8 w-8 text-[#6366F1] dark:text-[#8B5CF6]" />
+                <BsBank className="h-8 w-8 text-[#ec4949] dark:text-emerald-500" />
                 <h3 className="text-xl font-semibold">SME Loans</h3>
               </div>
               <p className="text-gray-500 dark:text-gray-400">
@@ -105,15 +106,15 @@ const ServicesPage = () => {
               </p>
               <ul className="space-y-2">
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
-                  <ArrowBigRight className="text-[#6366F1] dark:text-[#8B5CF6]" />
+                  <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
                   Competitive pricing
                 </li>
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
-                  <ArrowBigRight className="text-[#6366F1] dark:text-[#8B5CF6]" />
+                  <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
                   Easy and convenient
                 </li>
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
-                  <ArrowBigRight className="text-[#6366F1] dark:text-[#8B5CF6]" />
+                  <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
                   Tailored to your business needs
                 </li>
               </ul>
@@ -125,10 +126,10 @@ const ServicesPage = () => {
       <section className="w-full px-4 py-12 md:py-24 lg:py-32 bg-white dark:bg-gray-900">
         <div className="container px-4 md:px-6">
           <div className="text-center space-y-4">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-xl md:text-3xl">
               Why Choose SharpCredit?
             </h2>
-            <p className="max-w-[900px] mx-auto text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400">
+            <p className="max-w-[900px] mx-auto text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400 md:pb-8">
               SharpCredit is committed to providing exceptional loan services
               with a focus on customer satisfaction. Here{"'"}s why you should
               choose us for your financial needs:

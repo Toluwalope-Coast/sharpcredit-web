@@ -24,7 +24,7 @@ export const SideBarMenuItem = ({ item }: { item: SideNavItem }) => {
   );
 
   const activeLink = classNames(
-    " text-sidebar-muted-foreground bg-sidebar-muted bg-gray-400"
+    " text-sidebar-muted-foreground bg-sidebar-muted bg-gradient-to-r from-orange-300 from-10% via-orange-400 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90%"
   );
 
   const navMenuDropdownItem =
@@ -68,7 +68,7 @@ export const SideBarMenuItem = ({ item }: { item: SideNavItem }) => {
                       href={subItem.path}
                       className={`${navMenuDropdownItem} ${
                         subItem.path === pathname
-                          ? " text-sidebar-muted-foreground font-medium bg-gray-400"
+                          ? " text-sidebar-muted-foreground font-medium bg-gradient-to-r from-orange-300 from-10% via-orange-400 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90%"
                           : " text-sidebar-foreground"
                       }`}
                     >

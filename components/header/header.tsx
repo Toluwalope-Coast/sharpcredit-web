@@ -8,14 +8,24 @@ import { headerData } from "@/lib/data";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { disableNavWithFooter } from "@/utils/disableHeaderFooter";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
 // Header link component
-const HeaderLink = ({ href, label }: { href: string; label: string }) => (
+const HeaderLink = ({
+  href,
+  label,
+  isActive,
+}: {
+  href: string;
+  label: string;
+  isActive: boolean;
+}) => (
   <Link
     href={href}
-    className="text-[20px] md:text-sm hover:font-extrabold text-[#e61a1a] border-b-2 border-transparent dark:text-white border-0 transition-all ease-in-out"
+    className={`text-[20px] md:text-sm hover:font-extrabold text-white border-b-2 border-transparent dark:text-white border-0 transition-all ease-in-out ${
+      isActive ? "font-bold" : ""
+    }`}
   >
     {label}
   </Link>
@@ -36,11 +46,34 @@ export default function Header() {
   const { navLinks, applyNowLink } = headerData;
   const path = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 60) {
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   return (
     <>
       {!disableNavWithFooter.includes(path) && (
-        <header className="container z-[990] max-w-full fixed flex items-center justify-between h-16 px-8 shadow-sm w-screen bg-inherit">
+        <header
+          className={`container z-[990] max-w-full fixed flex items-center justify-between h-16 px-8 w-screen transition-all duration-300 ${
+            scrolled
+              ? "bg-white bg-opacity-50 backdrop-blur-md"
+              : "bg-transparent"
+          }`}
+        >
           <Link href="/" className="flex items-center">
             <Image
               src="/assets/sharp_credit.webp"
@@ -48,13 +81,13 @@ export default function Header() {
               width={50}
               height={50}
             />
-            <span className="text-[22px] font-semibold leading-none">
+            <span className="text-[22px] font-semibold leading-none text-white">
               SharpCredit
             </span>
           </Link>
           <nav className="hidden space-x-4 md:flex text-[20px]">
             {navLinks.map((link, index) => (
-              <HeaderLink key={index} {...link} />
+              <HeaderLink key={index} {...link} isActive={path === link.href} />
             ))}
           </nav>
           <div className="flex items-center gap-2">
@@ -85,15 +118,20 @@ export default function Header() {
             initial={false}
             animate={isOpen ? "open" : "closed"}
             variants={navVariants}
-            className="fixed top-0 left-0 z-40 w-[80vw] h-full bg-white dark:bg-gray-800 md:hidden"
+            className="fixed top-0 left-0 z-40 w-[80vw] h-full bg-gray-300 dark:bg-gray-700 dark:bg-opacity-20 dark:backdrop-blur-md bg-opacity-20 backdrop-blur-md md:hidden"
           >
             <div className="flex flex-col p-12 pr-32 h-full space-y-4">
               {navLinks.map((link, index) => (
-                <HeaderLink key={index} {...link} />
+                <HeaderLink
+                  key={index}
+                  {...link}
+                  isActive={path === link.href}
+                />
               ))}
+
               <Link
                 href={applyNowLink}
-                className="flex items-center h-9 px-4 py-2 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 rounded-md"
+                className="flex items-center w-32 px-4 py-3 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 rounded-md"
               >
                 Get Started <ArrowRight size={20} />
               </Link>
@@ -101,7 +139,7 @@ export default function Header() {
             {isOpen && (
               <X
                 size={28}
-                className="absolute z-[10005] top-10 right-8"
+                className="absolute z-[10005] top-10 right-8 text-white"
                 onClick={() => setIsOpen(false)}
               />
             )}

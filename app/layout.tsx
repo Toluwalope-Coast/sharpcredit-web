@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Fira_Sans } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import InternetCheck from "@/utils/internetCheck";
 import { ThemeProvider } from "@/utils/theme-provider";
@@ -7,7 +7,7 @@ import "react-toastify/dist/ReactToastify.css";
 import Header from "@/components/header/header";
 import Footer from "@/components/footer/footer";
 
-const fira = Fira_Sans({
+const poppins = Poppins({
   subsets: ["latin"],
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
@@ -24,7 +24,7 @@ interface RootLayoutProps {
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={fira.className}>
+      <body className={poppins.className}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
