@@ -50,7 +50,7 @@ const AboutUsPage = () => {
       </section>
 
       <section className="container w-full py-12 md:py-24 bg-white dark:bg-gray-900">
-        <div className="grid grid-cols-2 gap-20  px-4 md:px-6">
+        <div className="grid md:grid-cols-2 gap-20  px-4 md:px-6">
           <div className="shadow-lg rounded-md p-6 space-y-2">
             <div className="inline-block rounded-lg bg-gray-100 px-3 py-1 text-sm dark:bg-gray-800">
               Our Mission
@@ -102,7 +102,7 @@ const AboutUsPage = () => {
       </section> */}
 
       <section className="w-full py-12 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-800">
-        <div className="container grid grid-cols-2 items-center md:gap-32 px-4 md:px-6">
+        <div className="container grid md:grid-cols-2 items-center md:gap-32 px-4 md:px-6">
           <div className="space-y-2">
             <div className="inline-block rounded-lg bg-white px-3 pb-1 text-sm dark:bg-gray-800">
               Why Choose Us

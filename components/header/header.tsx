@@ -70,7 +70,7 @@ export default function Header() {
         <header
           className={`container z-[990] max-w-full fixed flex items-center justify-between h-16 px-8 w-screen transition-all duration-300 ${
             scrolled
-              ? "bg-white bg-opacity-50 backdrop-blur-md"
+              ? "bg-white bg-opacity-50 backdrop-blur-3xl"
               : "bg-transparent"
           }`}
         >
@@ -118,7 +118,7 @@ export default function Header() {
             initial={false}
             animate={isOpen ? "open" : "closed"}
             variants={navVariants}
-            className="fixed top-0 left-0 z-40 w-[80vw] h-full bg-gray-300 dark:bg-gray-700 dark:bg-opacity-20 dark:backdrop-blur-md bg-opacity-20 backdrop-blur-md md:hidden"
+            className="fixed top-0 left-0 z-40 w-[80vw] h-full bg-gray-300 dark:bg-gray-700 dark:bg-opacity-20 dark:backdrop-blur-md bg-opacity-20 backdrop-blur-3xl md:hidden"
           >
             <div className="flex flex-col p-12 pr-32 h-full space-y-4">
               {navLinks.map((link, index) => (
