@@ -39,7 +39,7 @@ const AboutUsPage = () => {
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
               Do You Know?
             </h2>
-            <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400">
+            <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400 px-8">
               SharpCredit is a consumer lending and asset finance service
               specifically designed for salary earners to meet urgent financial
               needs through a secured and reliable platform. It is quick,

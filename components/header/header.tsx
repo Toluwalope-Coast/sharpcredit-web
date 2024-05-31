@@ -118,9 +118,9 @@ export default function Header() {
             initial={false}
             animate={isOpen ? "open" : "closed"}
             variants={navVariants}
-            className="fixed top-0 left-0 z-40 w-[80vw] h-full bg-gray-300 dark:bg-gray-700 dark:bg-opacity-20 dark:backdrop-blur-md bg-opacity-80 backdrop-blur-3xl md:hidden"
+            className="fixed top-0 left-0 z-40 w-[80vw] h-full bg-gray-300 dark:bg-gray-700 dark:bg-opacity-20 dark:backdrop-blur-md bg-opacity-[0.95] backdrop-blur-3xl md:hidden"
           >
-            <div className="flex flex-col p-12 pr-32 h-full space-y-4">
+            <div className="flex flex-col p-12 pr-32 h-full w-48 space-y-4">
               {navLinks.map((link, index) => (
                 <HeaderLink
                   key={index}
