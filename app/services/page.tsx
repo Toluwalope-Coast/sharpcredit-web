@@ -36,7 +36,10 @@ const ServicesPage = () => {
 
       <section className="w-full px-4 py-8 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-900">
         <div className="container px-4 md:px-6">
-          <h1 className="text-center pb-4 md:pb-8 font-bold">We Provide</h1>
+          <div className="flex flex-col items-center justify-center md:pb-12">
+            <h1 className="text-center pb-4 font-bold">We Provide</h1>
+            <div className="inline-block h-[2px] w-40 bg-foreground"></div>
+          </div>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
               <div className="flex items-center gap-4">

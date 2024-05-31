@@ -12,7 +12,6 @@ import { Mail, PhoneIcon } from "lucide-react";
 import { useState } from "react";
 import LoadingSpinner from "@/components/reusables/loadingSpinner";
 import { useRouter } from "next/navigation";
-import HorizontalCarousel from "@/components/reusables/carousel";
 
 // Zod schema for form validation
 const schema = z.object({
@@ -66,7 +65,7 @@ export default function Component() {
               24 HOURS
             </span>
           </h1>
-          <p className="mx-auto max-w-[600px] text-gray-300 font-semibold md:text-[16px] sm:pb-6">
+          <p className="max-w-[600px] text-gray-300 font-semibold md:text-[16px] sm:pb-6">
             Get instant access to instant cash loans for emergency and personal
             loan within the next 24hrs. Service is available to federal and
             state civil servants under the remita payroll.
@@ -203,8 +202,6 @@ export default function Component() {
           </div>
         </div>
       </section>
-
-      <HorizontalCarousel />
 
       <section className="w-full py-12 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-800">
         <div className="container px-4 md:px-6">

@@ -23,8 +23,8 @@ const HeaderLink = ({
 }) => (
   <Link
     href={href}
-    className={`text-[20px] md:text-sm hover:font-extrabold text-white border-b-2 border-transparent dark:text-white border-0 transition-all ease-in-out ${
-      isActive ? "font-bold" : ""
+    className={`text-[20px] md:text-sm hover:font-extrabold text-white border-0 pb-3 dark:text-white transition-all ease-in-out ${
+      isActive ? "font-extrabold border-b-2 border-white" : ""
     }`}
   >
     {label}
@@ -85,7 +85,7 @@ export default function Header() {
               SharpCredit
             </span>
           </Link>
-          <nav className="hidden space-x-4 md:flex text-[20px]">
+          <nav className="hidden space-x-4 md:flex text-[20px] font-medium">
             {navLinks.map((link, index) => (
               <HeaderLink key={index} {...link} isActive={path === link.href} />
             ))}

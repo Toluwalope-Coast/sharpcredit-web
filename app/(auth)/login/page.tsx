@@ -8,7 +8,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { Eye, EyeOff, Lock, Phone } from "lucide-react";
 import { ModeToggle } from "@/utils/modeToggler";
-import { gotoReplace } from "@/lib/utilities";
 import { useRouter } from "next/navigation";
 import { saveTokenToCookies } from "@/views/cookies";
 import { postApiRequest } from "@/lib/actions";
@@ -56,7 +55,7 @@ const LoginPage: React.FC = () => {
 
       // Save the token to cookies if the response is successful
       if (saveTokenToCookies("Token", response.data.access)) {
-        gotoReplace("/dashboard", router); // Navigate to the dashboard
+        router.replace("/dashboard"); // Navigate to the dashboard
       } else {
         console.error("Token could not be saved");
       }

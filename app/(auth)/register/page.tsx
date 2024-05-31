@@ -8,8 +8,8 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ModeToggle } from "@/utils/modeToggler";
-import { z } from "zod";
 import { signUpSchema } from "@/lib/zodDefinition";
+import { postApiRequest } from "@/lib/actions";
 
 const SignUpPage: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -67,36 +67,24 @@ const SignUpPage: React.FC = () => {
     }
 
     try {
-      const response = await fetch(
+      const response = await postApiRequest<{ token: string }>(
         `${process.env.NEXT_PUBLIC_API_URL}/api/register`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
-        }
+        false,
+        formData
       );
 
-      if (response.ok) {
-        const data = await response.json();
+      if (response.data) {
         // Save the token to cookies/local storage as per your requirements
-        console.log("Token:", data.token);
+        console.log("Token:", response.data.token);
       } else {
-        const errorData = await response.json();
-        if (errorData.errors) {
-          const newErrors: { [key: string]: string } = {};
-          errorData.errors.forEach((error: any) => {
-            newErrors[error.path[0]] = error.message;
-          });
-          setErrors(newErrors);
-        } else {
-          setErrors({ general: "An unexpected error occurred" });
-        }
+        setErrors({ general: "An unexpected error occurred" });
       }
     } catch (error) {
-      console.error("Signup error:", error);
-      setErrors({ general: "An unexpected error occurred" });
+      if (error instanceof Error) {
+        setErrors({ general: error.message });
+      } else {
+        setErrors({ general: "An unexpected error occurred" });
+      }
     } finally {
       setPending(false);
     }
