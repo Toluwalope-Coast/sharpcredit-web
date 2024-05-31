@@ -70,7 +70,7 @@ export default function Header() {
         <header
           className={`container z-[990] max-w-full fixed flex items-center justify-between h-16 px-8 w-screen transition-all duration-300 ${
             scrolled
-              ? "bg-white bg-opacity-50 backdrop-blur-3xl"
+              ? "bg-white bg-opacity-90 backdrop-blur-3xl"
               : "bg-transparent"
           }`}
         >
