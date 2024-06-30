@@ -10,8 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ModeToggle } from "@/utils/modeToggler";
 import { signUpSchema } from "@/lib/zodDefinition";
-import { postApiRequest } from "@/lib/actions";
-import { resendActivationLink } from "@/lib/actions"; // import the resend function
+import { postApiRequest, resendActivationLink } from "@/lib/actions"; // combine import
 
 const SignUpPage: React.FC = () => {
   const router = useRouter();
@@ -80,7 +79,8 @@ const SignUpPage: React.FC = () => {
       );
 
       if (response.data) {
-        router.push("/login");
+        setShowResend(true); // Show the resend button after form submission
+        setCountdown(360); // Start the countdown
       } else {
         const errorMessage =
           response.message === "Invalid request method"
@@ -94,7 +94,6 @@ const SignUpPage: React.FC = () => {
       setErrors({ general: errorMessage });
     } finally {
       setPending(false);
-      setShowResend(true); // Show the resend button after form submission
     }
   };
 
@@ -252,35 +251,26 @@ const SignUpPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Submit Button */}
+          {/* Submit / Resend Button */}
           <Button
             disabled={pending}
             type="submit"
             className="w-full primary-button dark:bg-emerald-500 hover:dark:bg-emerald-300"
+            onClick={showResend ? handleResendActivationLink : undefined}
           >
-            {pending ? "Submitting..." : "Sign up"}
+            {pending
+              ? "Submitting..."
+              : showResend
+              ? countdown > 0
+                ? `Resend Activation Link (${Math.floor(countdown / 60)}:${(
+                    "0" +
+                    (countdown % 60)
+                  ).slice(-2)})`
+                : "Resend Activation Link"
+              : "Sign up"}
           </Button>
           {errors.general && <p className="text-red-500">{errors.general}</p>}
         </form>
-
-        {/* Countdown Timer and Resend Button */}
-        {showResend && (
-          <div className="mt-4 text-center">
-            {countdown > 0 ? (
-              <p>
-                Resend Activation Link in: {Math.floor(countdown / 60)}:
-                {("0" + (countdown % 60)).slice(-2)}
-              </p>
-            ) : (
-              <Button
-                onClick={handleResendActivationLink}
-                className="w-full primary-button dark:bg-emerald-500 hover:dark:bg-emerald-300"
-              >
-                Resend Activation Link
-              </Button>
-            )}
-          </div>
-        )}
 
         <Link href="#">
           <p className="text-[12px]">
