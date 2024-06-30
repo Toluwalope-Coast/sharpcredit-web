@@ -10,7 +10,7 @@ import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Mail, PhoneIcon } from "lucide-react";
 import { useState } from "react";
-import LoadingSpinner from "@/components/reusables/loadingSpinner";
+import LoadingSpinner from "@/components/reuseables/loadingSpinner";
 import { useRouter } from "next/navigation";
 
 // Zod schema for form validation
@@ -59,35 +59,54 @@ export default function Component() {
         }}
       >
         <div className="space-y-2 md:pt-20">
-          <h1 className="tracking-tighter text-gray-300 text-3xl md:text-4xl lg:text-5xl/none">
-            Get Instant Cash in <br />
-            <span className="font-extrabold text-4xl sm:text-5xl md:text-7xl lg:text-9xl text-white">
-              24 HOURS
-            </span>
-          </h1>
-          <p className="max-w-[600px] text-gray-300 font-semibold md:text-[16px] sm:pb-6">
-            Get instant access to instant cash loans for emergency and personal
-            loan within the next 24hrs. Service is available to federal and
-            state civil servants under the remita payroll.
-          </p>
+          <div className="relative z-10">
+            <h1>
+              <span className="backdrop-blur-xl bg-white/30 px-6 text-gray-800 text-2xl md:text-3xl lg:text-4xl/none rounded-full">
+                Get Instant Cash in{" "}
+              </span>{" "}
+              <br />
+              <span className="font-extrabold text-4xl sm:text-5xl md:text-7xl lg:text-9xl text-white">
+                24 HOURS
+              </span>
+            </h1>
+            <p className="max-w-[600px] text-gray-300 font-semibold md:text-[16px] sm:pb-6">
+              Get instant access to instant cash loans for emergency and
+              personal loan within the next 24hrs. Service is available to
+              federal and state civil servants under the remita payroll.
+            </p>
+          </div>
+          <Image
+            src="/assets/cash-and-coin.png"
+            alt="cash and coin"
+            width={150}
+            height={150}
+            className="absolute top-8 right-[18rem] md:right-[20rem] md:h-[200px] md:w-[200px]"
+          />
+          <Image
+            src="/assets/stack-money-gold-coins-3d-cartoon-style-icon-coins-with-dollar-sign-wad-cash-currency-flat-vector-illustration-wealth-investment-success-savings-economy-profit-concept.png"
+            alt="cash and coin"
+            width={100}
+            height={100}
+            className="absolute top-[8rem] left-[18rem] md:right-[20rem] md:h-[200px] md:w-[200px]"
+          />
         </div>
 
         <div className="md:w-[300px] w-full">
           {/* Loan Application Form */}
           <form
-            className="m-auto bg-background rounded-lg shadow-lg p-6 space-y-4 w-full h-[40%] md:h-[100%] flex flex-col justify-center"
+            className="m-auto bg-background dark:bg-foreground rounded-lg shadow-lg p-6 space-y-4 w-full h-[40%] md:h-[100%] flex flex-col justify-center"
             onSubmit={handleSubmit(onSubmit)}
           >
             {/* Phone Number Field */}
             <div className="space-y-2 text-left">
-              <Label htmlFor="phoneNumber">
+              <Label htmlFor="phoneNumber" className="dark:text-background">
                 Phone Number attached to Remita
               </Label>
               <Input
                 id="phoneNumber"
                 placeholder="Enter your phone number attached to Remita"
                 type="number"
-                className="pl-0 rounded-none"
+                className="pl-0 rounded-none dark:bg-foreground"
                 {...register("phoneNumber", { valueAsNumber: true })} // Register the input for validation
               />
 

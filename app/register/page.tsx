@@ -1,32 +1,35 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Eye, EyeOff, Lock, Mail, Phone, User } from "lucide-react";
+import { Eye, EyeOff, Lock, Mail, Phone } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ModeToggle } from "@/utils/modeToggler";
 import { signUpSchema } from "@/lib/zodDefinition";
 import { postApiRequest } from "@/lib/actions";
+import { resendActivationLink } from "@/lib/actions"; // import the resend function
 
 const SignUpPage: React.FC = () => {
+  const router = useRouter();
+
   const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
     email: "",
     phoneNumber: "",
     password: "",
     confirmPassword: "",
   });
-  const [loading, setLoading] = useState(false);
+
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [pending, setPending] = useState(false);
+  const [countdown, setCountdown] = useState(360); // 6 minutes countdown
+  const [showResend, setShowResend] = useState(false);
 
-  // useEffect to validate form data whenever it changes
   useEffect(() => {
     const validationResult = signUpSchema.safeParse(formData);
     if (!validationResult.success) {
@@ -52,7 +55,6 @@ const SignUpPage: React.FC = () => {
     setPending(true);
     setErrors({});
 
-    // Validate the entire form
     const validationResult = signUpSchema.safeParse(formData);
     if (!validationResult.success) {
       const newErrors: { [key: string]: string } = {};
@@ -68,34 +70,54 @@ const SignUpPage: React.FC = () => {
 
     try {
       const response = await postApiRequest<{ token: string }>(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/register`,
+        "/api/signup/",
         false,
-        formData
+        {
+          email: formData.email,
+          phone_number: formData.phoneNumber,
+          password: formData.password,
+        }
       );
 
       if (response.data) {
-        // Save the token to cookies/local storage as per your requirements
-        console.log("Token:", response.data.token);
+        router.push("/login");
       } else {
-        setErrors({ general: "An unexpected error occurred" });
+        const errorMessage =
+          response.message === "Invalid request method"
+            ? "Invalid request method"
+            : "An unexpected error occurred";
+        setErrors({ general: errorMessage });
       }
     } catch (error) {
-      if (error instanceof Error) {
-        setErrors({ general: error.message });
-      } else {
-        setErrors({ general: "An unexpected error occurred" });
-      }
+      const errorMessage =
+        error instanceof Error ? error.message : "An unexpected error occurred";
+      setErrors({ general: errorMessage });
     } finally {
       setPending(false);
+      setShowResend(true); // Show the resend button after form submission
+    }
+  };
+
+  useEffect(() => {
+    if (countdown > 0) {
+      const timer = setInterval(() => setCountdown((prev) => prev - 1), 1000);
+      return () => clearInterval(timer);
+    }
+  }, [countdown]);
+
+  const handleResendActivationLink = async () => {
+    try {
+      await resendActivationLink(formData.email);
+      setCountdown(360); // Reset the countdown
+      setShowResend(false); // Hide the resend button
+    } catch (error) {
+      setErrors({ general: "Failed to resend activation link" });
     }
   };
 
   return (
     <section className="h-[100vh] w-full flex justify-center items-center bg-background dark:bg-[#222222]">
-      <form
-        onSubmit={handleSubmit}
-        className="shadow-lg space-y-2 p-6 md:p-8 rounded-md flex flex-col justify-center m-auto min-w-[90vw] md:min-w-[35vw] h-[100vh] sm:h-[92vh] dark:bg-[#272727]"
-      >
+      <div className="shadow-lg space-y-2 p-6 md:p-8 rounded-md flex flex-col justify-center m-auto min-w-[90vw] md:min-w-[35vw] h-[100vh] sm:h-[92vh] dark:bg-[#272727]">
         <Link href="/">
           <div className="flex items-center justify-center p-4 rounded-md text-white font-bold text-2xl gap-2 bg-gradient-to-r from-orange-300 via-orange-400 to-red-600 dark:from-indigo-500 dark:via-sky-500 dark:to-emerald-500">
             <Image
@@ -118,49 +140,7 @@ const SignUpPage: React.FC = () => {
             </span>
           </p>
         </div>
-        <div className="space-y-4">
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* First Name */}
-            <div className="text-foreground">
-              <Label htmlFor="firstName" className="text-[13px] font-bold">
-                First Name
-              </Label>
-              <div className="border-b border-gray-300 flex items-center">
-                <User size={22} color="#bbb" />
-                <Input
-                  id="firstName"
-                  placeholder="First Name"
-                  className="border-b-0 border-gray-300 bg-transparent"
-                  value={formData.firstName}
-                  onChange={handleInputChange}
-                />
-              </div>
-              {errors.firstName && (
-                <p className="text-red-500">{errors.firstName}</p>
-              )}
-            </div>
-
-            {/* Last Name */}
-            <div className="text-foreground">
-              <Label htmlFor="lastName" className="text-[13px] font-bold">
-                Last Name
-              </Label>
-              <div className="border-b border-gray-300 flex items-center">
-                <User size={22} color="#bbb" />
-                <Input
-                  id="lastName"
-                  placeholder="Last Name"
-                  className="border-b-0 bg-transparent"
-                  value={formData.lastName}
-                  onChange={handleInputChange}
-                />
-              </div>
-              {errors.lastName && (
-                <p className="text-red-500">{errors.lastName}</p>
-              )}
-            </div>
-          </div>
-
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid md:grid-cols-2 items-center gap-4">
             {/* Email */}
             <div className="text-foreground">
@@ -272,15 +252,36 @@ const SignUpPage: React.FC = () => {
             </div>
           </div>
 
+          {/* Submit Button */}
           <Button
-            aria-disabled={pending}
+            disabled={pending}
             type="submit"
             className="w-full primary-button dark:bg-emerald-500 hover:dark:bg-emerald-300"
           >
             {pending ? "Submitting..." : "Sign up"}
           </Button>
           {errors.general && <p className="text-red-500">{errors.general}</p>}
-        </div>
+        </form>
+
+        {/* Countdown Timer and Resend Button */}
+        {showResend && (
+          <div className="mt-4 text-center">
+            {countdown > 0 ? (
+              <p>
+                Resend Activation Link in: {Math.floor(countdown / 60)}:
+                {("0" + (countdown % 60)).slice(-2)}
+              </p>
+            ) : (
+              <Button
+                onClick={handleResendActivationLink}
+                className="w-full primary-button dark:bg-emerald-500 hover:dark:bg-emerald-300"
+              >
+                Resend Activation Link
+              </Button>
+            )}
+          </div>
+        )}
+
         <Link href="#">
           <p className="text-[12px]">
             By signing up you agree to our{" "}
@@ -289,7 +290,7 @@ const SignUpPage: React.FC = () => {
             </span>
           </p>
         </Link>
-      </form>
+      </div>
       <div className="fixed right-8 top-8">
         <ModeToggle />
       </div>

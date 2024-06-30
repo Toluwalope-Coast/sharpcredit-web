@@ -68,7 +68,7 @@ const FaqsPage = () => {
           <AccordionItem value="item-5">
             <AccordionTrigger>How do I apply?</AccordionTrigger>
             <AccordionContent>
-              Apply on the website or *347*780*50#
+              Apply on the website or *347*43#
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="item-6">

@@ -7,7 +7,7 @@ import { z } from "zod";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState, useEffect } from "react";
-import LoadingSpinner from "@/components/reusables/loadingSpinner";
+import LoadingSpinner from "@/components/reuseables/loadingSpinner";
 import { useRouter } from "next/navigation";
 
 // Zod schema for form validation

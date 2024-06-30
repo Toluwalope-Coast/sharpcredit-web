@@ -1,6 +1,7 @@
 "use client";
 
 import { disableNavWithFooter } from "@/utils/disableHeaderFooter";
+import { Mail, PhoneIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -13,7 +14,7 @@ const Footer = () => {
     <>
       {!disableNavWithFooter.includes(path) && (
         <footer className="m-4 rounded-md bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90%">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 py-8 md:py-16 px-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 py-8 md:py-16 px-8">
             <div>
               <div className="flex items-center pb-4">
                 <Image
@@ -27,14 +28,13 @@ const Footer = () => {
                   Credit
                 </p>
               </div>
-              <p className="text-background text-[14px]">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolor
-                dolores velit atque aliquam quibusdam impedit consectetur
-                reiciendis, iusto consequatur maiores.
-              </p>
+              <div className="flex flex-col text-background text-[14px]">
+                <p>0903-7978-735</p>
+                <p>info@sharpcreditng.com</p>
+              </div>
             </div>
             <div>
-              <p className="text-[16px] text-background font-bold pb-4">
+              <p className="text-[16px] text-background font-bold pb-2">
                 Quick Links
               </p>
               <ul className="text-[13px] text-background">
@@ -50,7 +50,7 @@ const Footer = () => {
               </ul>
             </div>
             <div>
-              <p className="text-[16px] text-background font-bold pb-4">
+              <p className="text-[16px] text-background font-bold pb-2">
                 Products
               </p>
               <ul className="text-[13px] text-background">
@@ -63,10 +63,10 @@ const Footer = () => {
               </ul>
             </div>
             <div>
-              <p className="text-[16px] text-background font-bold pb-4">
+              <p className="text-[16px] text-background font-bold pb-2">
                 NEWSLETTER
               </p>
-              <div className="p-2 bg-background dark:bg-foreground rounded-sm md:w-[25vw]">
+              <div className="p-2 bg-background dark:bg-foreground rounded-sm md:w-[23vw]">
                 <input
                   type="text"
                   placeholder="enter email..."

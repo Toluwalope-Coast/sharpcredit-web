@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
 import { LocateIcon, Mail, MailboxIcon, PhoneIcon } from "lucide-react";
+import { url } from "inspector";
 
 const AboutUsPage = () => {
   return (
@@ -50,7 +51,7 @@ const AboutUsPage = () => {
       </section>
 
       <section className="container w-full py-12 md:py-24 bg-white dark:bg-gray-900">
-        <div className="grid md:grid-cols-2 gap-20  px-4 md:px-6">
+        <div className="grid md:grid-cols-2 gap-20 px-4 md:px-6">
           <div className="shadow-lg rounded-md p-6 space-y-2">
             <div className="inline-block rounded-lg bg-gray-100 px-3 py-1 text-sm dark:bg-gray-800">
               Our Mission
@@ -81,30 +82,115 @@ const AboutUsPage = () => {
         </div>
       </section>
 
-      {/* <section className="w-full py-12 md:py-24 bg-white dark:bg-gray-900">
+      <section className="w-full py-12 md:py-24 bg-white dark:bg-gray-900">
         <div className="container px-4 md:px-6">
-          <div className="flex flex-col items-center justify-center space-y-4 text-center">
-            <div className="space-y-2">
+          <div className="flex flex-col md:flex-row md:gap-24 items-center justify-center space-y-4 text-center">
+            <div className="space-y-2 md:space-y-10 md:text-left">
               <div className="inline-block rounded-lg bg-gray-100 px-3 py-1 text-sm dark:bg-gray-800">
-                Our Team
+                Company History
               </div>
               <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                Meet Our Team
+                Our History
               </h2>
               <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400">
-                Our team comprises experienced professionals dedicated to
-                providing top-notch financial services. We are committed to
-                helping you achieve your financial goals.
+                Founded in 2010, SharpCredit has grown from a small startup to a
+                leading player in the lending industry. Over the years, we have
+                expanded our services and built a strong reputation for
+                reliability and customer satisfaction.
+              </p>
+            </div>
+            <Image
+              src="/assets/about-us.avif"
+              alt="SharpCredit's first office"
+              width={500}
+              height={300}
+              className="rounded-xl mt-4"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="w-full py-12 md:py-24 bg-gray-100 dark:bg-gray-800">
+        <div className="container px-4 md:px-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-12 md:gap-20 items-center justify-center space-y-4 text-left">
+            <Image
+              src="/assets/exchange.png"
+              alt="Variety of financial services offered by SharpCredit"
+              width={500}
+              height={300}
+              className="rounded-xl mt-4"
+            />
+            <div className="space-y-2">
+              <div className="inline-block rounded-lg bg-white px-3 py-1 text-sm dark:bg-gray-900">
+                Our Services
+              </div>
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
+                Services We Offer
+              </h2>
+              <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-300">
+                SharpCredit offers a range of financial services including
+                personal loans, asset financing, and credit consultancy. Our
+                services are tailored to meet the diverse needs of our clients,
+                ensuring they have access to the financial support they require.
               </p>
             </div>
           </div>
         </div>
-      </section> */}
+      </section>
+
+      <section className="w-full py-12 md:py-24 bg-white dark:bg-gray-900">
+        <div className="container px-4 md:px-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-12 md:gap-20 lg:gap-28 items-center justify-center space-y-4 text-center md:text-left">
+            <div className="space-y-2">
+              <div className="inline-block rounded-lg bg-gray-100 px-3 py-1 text-sm dark:bg-gray-800">
+                Customer Support
+              </div>
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
+                Exceptional Customer Support
+              </h2>
+              <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400">
+                Our dedicated customer support team is available around the
+                clock to assist with any queries or concerns. We pride ourselves
+                on delivering exceptional service and ensuring our customers
+                have a smooth and positive experience.
+              </p>
+            </div>
+            <Image
+              src="/assets/contact-us.webp"
+              alt="SharpCredit customer support team"
+              width={500}
+              height={300}
+              className="rounded-xl mt-4"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="w-full py-12 md:py-24 bg-gray-100 dark:bg-gray-800">
+        <div className="container px-4 md:px-6">
+          <div className="flex flex-col items-center justify-center space-y-4 text-center">
+            <div className="space-y-2">
+              <div className="inline-block rounded-lg bg-white px-3 py-1 text-sm dark:bg-gray-900">
+                Partnerships and Affiliations
+              </div>
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
+                Our Partners
+              </h2>
+              <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-300">
+                We collaborate with a wide range of partners to provide
+                comprehensive financial solutions. Our affiliations with leading
+                banks and financial institutions enhance our ability to serve
+                our clients effectively.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="w-full py-12 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-800">
         <div className="container grid md:grid-cols-2 items-center md:gap-32 px-4 md:px-6">
           <div className="space-y-2">
-            <div className="inline-block rounded-lg bg-white px-3 pb-1 text-sm dark:bg-gray-800">
+            <div className="inline-block rounded-lg bg-white px-3 py-1 text-sm dark:bg-gray-900">
               Why Choose Us
             </div>
             <h2 className="text-3xl font-bold tracking-tighter md:py-8 sm:text-4xl md:text-5xl">
@@ -123,11 +209,24 @@ const AboutUsPage = () => {
             alt="hands on contract agreement form"
             width={500}
             height={500}
+            className="rounded-xl mt-4"
           />
         </div>
       </section>
 
-      <section className="w-full py-12 md:py-24 lg:py-32 bg-white dark:bg-gray-900">
+      <section className="relative w-full py-12 md:py-24 lg:py-32 bg-white dark:bg-gray-900">
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              'url("/assets/vector-speech-bubble-dialog-box-icon-message-template-blue-clouds-text-lettering_195968-935.png")',
+            backgroundPosition: "right bottom",
+            backgroundSize: "contain",
+            backgroundRepeat: "no-repeat",
+            opacity: 0.1,
+            zIndex: 1,
+          }}
+        ></div>
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">

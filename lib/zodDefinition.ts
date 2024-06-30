@@ -3,8 +3,6 @@ import { z } from "zod";
 // Define the Sign Up Zod schema
 export const signUpSchema = z
   .object({
-    firstName: z.string().min(2, "First name is required"),
-    lastName: z.string().min(2, "Last name is required"),
     email: z.string().email("Invalid email address"),
     phoneNumber: z
       .string()
@@ -32,8 +30,6 @@ export const LoginFormSchema = z.object({
 export type FormState =
   | {
       errors?: {
-        firstName?: string[];
-        lastName?: string[];
         email?: string[];
         password?: string[];
         confirmPassword?: string[];

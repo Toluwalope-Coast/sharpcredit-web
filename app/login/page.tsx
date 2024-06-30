@@ -3,18 +3,17 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import React, { useState, useEffect, FormEvent, useCallback } from "react";
+import React, { useState, FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Eye, EyeOff, Lock, Phone } from "lucide-react";
 import { ModeToggle } from "@/utils/modeToggler";
 import { useRouter } from "next/navigation";
-import { saveTokenToCookies } from "@/views/cookies";
+import { saveTokenToCookies } from "@/lib/cookies";
 import { postApiRequest } from "@/lib/actions";
 import { LoginFormSchema } from "@/lib/zodDefinition";
 
 const LoginPage: React.FC = () => {
-  // State variables to manage form data and loading status
   const [showPassword, setShowPassword] = useState(false);
   const [phone, setPhone] = useState<string>("");
   const [password, setPassword] = useState<string>("");
@@ -22,16 +21,14 @@ const LoginPage: React.FC = () => {
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const router = useRouter();
 
-  // Toggle the visibility of the password input field
   const togglePasswordVisibility = () => {
     setShowPassword((prev) => !prev);
   };
 
   const handleLogin = async (e: FormEvent) => {
     e.preventDefault();
-    setLoading(true); // Set loading to true when login process starts
+    setLoading(true);
 
-    // Validate the entire form before submission
     const validationResult = LoginFormSchema.safeParse({ phone, password });
     if (!validationResult.success) {
       const newErrors: { [key: string]: string } = {};
@@ -46,37 +43,36 @@ const LoginPage: React.FC = () => {
     }
 
     try {
-      // Make the API request for login
       const response = await postApiRequest<{ access: string }>(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/login`,
+        `/api/login`,
         false,
         { phone, password }
       );
 
-      // Save the token to cookies if the response is successful
       if (saveTokenToCookies("Token", response.data.access)) {
-        router.replace("/dashboard"); // Navigate to the dashboard
+        router.replace("/dashboard");
       } else {
         console.error("Token could not be saved");
       }
     } catch (error) {
-      // Handle any errors during the API request
       if (error instanceof Error) {
         setErrors({ general: error.message });
       } else {
         setErrors({ general: "An unexpected error occurred" });
       }
     } finally {
-      setLoading(false); // Set loading to false when login process ends
+      setLoading(false);
     }
   };
+
   return (
     <section className="w-full h-[100vh] flex items-center justify-center bg-background dark:bg-[#222222] overflow-hidden">
       <form
         onSubmit={handleLogin}
         className="space-y-4 shadow-xl mx-auto min-w-[90vw] md:min-w-[35vw] p-10 rounded-md dark:bg-[#272727]"
+        aria-label="login-form"
       >
-        <Link href={"/"}>
+        <Link href="/" aria-label="homepage">
           <div className="flex items-center justify-center p-4 rounded-md text-white font-bold text-2xl gap-2 bg-gradient-to-r from-orange-300 from-10% via-orange-400 via-20% to-red-600 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90%">
             <Image
               src="/assets/sharp_credit.webp"

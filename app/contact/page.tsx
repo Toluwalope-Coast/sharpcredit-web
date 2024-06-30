@@ -48,85 +48,89 @@ export default function ContactUsPage() {
               may have.
             </p>
           </div>
-          <div className="grid grid-cols-1 gap-6 sm:gap-12 md:gap-20 md:grid-cols-2 items-center bg-foreground w-full h-full md:h-[78vh] pt-12 pb-8">
-            <Image
-              src="/assets/contact.png"
-              alt="clip art for contacting support"
-              width={600}
-              height={1000}
-              className="relative md:pl-12"
-            />
-
-            <div className="w-full max-w-md space-y-2">
-              <form className="bg-white shadow-lg p-6 space-y-4 relative z-50">
-                <div className="space-y-2">
-                  <Label htmlFor="name">Name</Label>
-                  <Input
-                    id="name"
-                    placeholder="Enter your name"
-                    className="border-b-2 pl-0"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input
-                    id="email"
-                    placeholder="Enter your email"
-                    type="email"
-                    className="border-b-2 pl-0"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="phone">Phone</Label>
-                  <Input
-                    id="phone"
-                    placeholder="Enter your phone number"
-                    type="phone"
-                    className="border-b-2 pl-0"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="message">Message</Label>
-                  <Textarea
-                    className="min-h-[100px] border-b-2 bg-gray-200"
-                    id="message"
-                    placeholder="Enter your message"
-                  />
-                </div>
-                <Button className="w-full" type="submit">
-                  Submit
-                </Button>
-              </form>
-            </div>
-          </div>
         </div>
       </section>
 
-      <section className="text-[16px] font-semibold md:pt-28 py-12 flex flex-col md:flex-row w-[80vw] justify-between item-center mx-auto">
-        <div className="flex items-center gap-3 pb-3">
-          <PhoneIcon
-            size={50}
-            className="text-red-500 p-2 hover:bg-emerald-500 hover:p-4 hover:text-white hover:rounded-md cursor-pointer"
+      <section className="flex flex-col md:flex-row items-center justify-center gap-8 sm:gap-16 md:gap-28 bg-foreground w-full h-full py-12 px-8 md:px-12">
+        <div className="flex flex-col">
+          <Image
+            src="/assets/contact.png"
+            alt="clip art for contacting support"
+            width={400}
+            height={800}
+            className="relative rounded-lg"
           />
-          <p className="text-gray-500 dark:text-gray-400">0903-7978-735</p>
-        </div>
-        <div className="flex items-center gap-3 pb-3">
-          <Mail
-            size={50}
-            className="text-emerald-500 p-2 hover:bg-red-500 hover:p-4 hover:text-white hover:rounded-md cursor-pointer"
-          />
-          <p className="text-gray-500 dark:text-gray-400">
-            info@sharpcreditng.com
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
-          <LocateIcon
-            size={50}
-            className="text-red-500 p-2 hover:bg-emerald-500 hover:p-4 hover:text-white hover:rounded-md cursor-pointer"
-          />
-          <div className="text-gray-500 dark:text-gray-400">
-            123 Main Street, Anytown USA
+          <div className="text-[16px] font-semibold flex flex-col justify-between gap-2 shadow-lg bg-gray-100 p-4 rounded-lg">
+            <div className="flex items-center gap-3 bg-background rounded-lg">
+              <PhoneIcon
+                size={35}
+                className="text-red-500 p-2 hover:bg-emerald-500 hover:p-4 hover:text-white hover:rounded-md cursor-pointer"
+              />
+              <p className="text-gray-500 dark:text-gray-400 text-sm">
+                0903-7978-735
+              </p>
+            </div>
+            <div className="flex items-center gap-3 bg-background rounded-lg">
+              <Mail
+                size={35}
+                className="text-emerald-500 p-2 hover:bg-red-500 hover:p-4 hover:text-white hover:rounded-md cursor-pointer"
+              />
+              <p className="text-gray-500 dark:text-gray-400 text-sm">
+                info@sharpcreditng.com
+              </p>
+            </div>
+            <div className="flex items-center gap-3 bg-background rounded-lg">
+              <LocateIcon
+                size={35}
+                className="text-red-500 p-2 hover:bg-emerald-500 hover:p-4 hover:text-white hover:rounded-md cursor-pointer"
+              />
+              <div className="text-gray-500 dark:text-gray-400 text-sm">
+                123 Main Street, Anytown USA
+              </div>
+            </div>
           </div>
+        </div>
+
+        <div className="w-full max-w-[24rem] space-y-2">
+          <form className="bg-white shadow-lg p-6 space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="name">Full Name</Label>
+              <Input
+                id="name"
+                placeholder="Enter your name"
+                className="border-b-2 pl-0"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="email">Email</Label>
+              <Input
+                id="email"
+                placeholder="Enter your email"
+                type="email"
+                className="border-b-2 pl-0"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="phone">Phone</Label>
+              <Input
+                id="phone"
+                placeholder="Enter your phone number"
+                type="phone"
+                className="border-b-2 pl-0"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="message">Message</Label>
+              <Textarea
+                className="min-h-[100px] border-b-2 bg-gray-50"
+                id="message"
+                placeholder="Enter your message"
+              />
+            </div>
+            <Button className="w-full" type="submit">
+              Submit
+            </Button>
+          </form>
         </div>
       </section>
 
