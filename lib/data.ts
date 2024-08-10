@@ -24,14 +24,6 @@ export interface ISidebarMenuItemProps {
   item: ISidebarNavItem;
 }
 
-import {
-  Banknote,
-  CircleHelp,
-  HandCoins,
-  Home,
-  MessageSquareMore,
-  UsersRound,
-} from "lucide-react";
 import { iHeaderData, iStep } from "./types";
 
 export const steps: iStep[] = [

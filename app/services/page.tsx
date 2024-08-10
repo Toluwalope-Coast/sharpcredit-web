@@ -1,10 +1,27 @@
+"use client";
+
 import { ArrowBigRight, Building2Icon, HandCoinsIcon } from "lucide-react";
 import { BsBank } from "react-icons/bs";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { useEffect } from "react";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 const ServicesPage = () => {
+  useEffect(() => {
+    AOS.init({
+      offset: 50, // offset (in px) from the original trigger point
+      delay: 0, // values from 0 to 3000, with step 50ms
+      duration: 500, // values from 0 to 3000, with step 50ms
+      easing: "ease", // default easing for AOS animations
+      once: true, // whether animation should happen only once - while scrolling down
+      mirror: false, // whether elements should animate out while scrolling past them
+      anchorPlacement: "top-bottom", // defines which position of the element regarding to window should trigger the animation
+    });
+  }, []);
+
   return (
     <main className="flex flex-col min-h-[100vh]">
       <section
@@ -34,11 +51,17 @@ const ServicesPage = () => {
 
       <section className="w-full px-4 py-8 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-900">
         <div className="container px-4 md:px-6">
-          <div className="flex flex-col items-center justify-center md:pb-12">
+          <div
+            className="flex flex-col items-center justify-center md:pb-12"
+            data-aos="fade-up"
+          >
             <h1 className="text-center pb-4 font-bold">We Provide</h1>
             <div className="inline-block h-[2px] w-40 bg-foreground"></div>
           </div>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div
+            className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+            data-aos="fade-up"
+          >
             <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
               <div className="flex items-center gap-4">
                 <HandCoinsIcon className="h-8 w-8 text-[#ec4949] dark:text-emerald-500" />
@@ -148,15 +171,24 @@ const ServicesPage = () => {
       <section className="w-full px-4 py-12 md:py-24 lg:py-32 bg-white dark:bg-gray-900">
         <div className="container px-4 md:px-6">
           <div className="text-center space-y-4">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-xl md:text-3xl">
+            <h2
+              className="text-3xl font-bold tracking-tighter sm:text-xl md:text-3xl"
+              data-aos="fade-up"
+            >
               Why Choose SharpCredit?
             </h2>
-            <p className="max-w-[900px] mx-auto text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400 md:pb-8">
+            <p
+              className="max-w-[900px] mx-auto text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400 md:pb-8"
+              data-aos="fade-up"
+            >
               SharpCredit is committed to providing exceptional loan services
               with a focus on customer satisfaction. Here{"'"}s why you should
               choose us for your financial needs:
             </p>
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-8">
+            <div
+              className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-8"
+              data-aos="fade-up"
+            >
               <div className="bg-gray-100 rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
                 <h3 className="text-xl font-semibold">
                   Fast and Easy Application
@@ -210,16 +242,27 @@ const ServicesPage = () => {
       <section className="w-full px-4 py-12 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-900">
         <div className="container px-4 md:px-6">
           <div className="text-center space-y-4">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-xl md:text-3xl">
+            <h2
+              className="text-3xl font-bold tracking-tighter sm:text-xl md:text-3xl"
+              data-aos="fade-up"
+            >
               Our Process
             </h2>
-            <p className="max-w-[900px] mx-auto text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400 md:pb-8">
+            <p
+              className="max-w-[900px] mx-auto text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400 md:pb-8"
+              data-aos="fade-up"
+            >
               Our simple and straightforward process ensures that you get the
               financial assistance you need without any hassle.
             </p>
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4 mt-8">
+            <div
+              className="grid gap-8 md:grid-cols-2 lg:grid-cols-4 mt-8"
+              data-aos="fade-up"
+            >
               <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
-                <h3 className="text-xl font-semibold">Step 1: Apply Online</h3>
+                <h3 className="text-xl font-semibold">
+                  Step 1: Apply Online or USSD *347*43#
+                </h3>
                 <Image
                   src="/assets/apply-online.jpg"
                   alt="Apply online"
@@ -281,14 +324,23 @@ const ServicesPage = () => {
       <section className="w-full px-4 py-12 md:py-24 lg:py-32 bg-white dark:bg-gray-900">
         <div className="container px-4 md:px-6">
           <div className="text-center space-y-4">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-xl md:text-3xl">
+            <h2
+              className="text-3xl font-bold tracking-tighter sm:text-xl md:text-3xl"
+              data-aos="fade-up"
+            >
               Customer Support
             </h2>
-            <p className="max-w-[900px] mx-auto text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400 md:pb-8">
+            <p
+              className="max-w-[900px] mx-auto text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400 md:pb-8"
+              data-aos="fade-up"
+            >
               Our dedicated customer support team is here to assist you with any
               queries or issues you may have.
             </p>
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-8">
+            <div
+              className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-8"
+              data-aos="fade-up"
+            >
               <div className="bg-gray-100 rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
                 <h3 className="text-xl font-semibold">24/7 Support</h3>
                 <Image
@@ -339,13 +391,22 @@ const ServicesPage = () => {
       <section className="w-full px-4 py-12 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-900">
         <div className="container px-4 md:px-6">
           <div className="text-center space-y-4">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-xl md:text-3xl">
+            <h2
+              className="text-3xl font-bold tracking-tighter sm:text-xl md:text-3xl"
+              data-aos="fade-up"
+            >
               Frequently Asked Questions (FAQs)
             </h2>
-            <p className="max-w-[900px] mx-auto text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400 md:pb-8">
+            <p
+              className="max-w-[900px] mx-auto text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400 md:pb-8"
+              data-aos="fade-up"
+            >
               Find answers to common questions about our loan services.
             </p>
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-8 pb-8">
+            <div
+              className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-8 pb-8"
+              data-aos="fade-up"
+            >
               <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
                 <h3 className="text-xl font-semibold">How does it work?</h3>
                 <p className="text-gray-500 dark:text-gray-400">
@@ -395,7 +456,10 @@ const ServicesPage = () => {
                 </p>
               </div>
             </div>
-            <Button className="bg bg-red-600 hover:bg-red-500 dark:bg-green-600 dark:hover:bg-green-500 text-white">
+            <Button
+              className="bg bg-red-600 hover:bg-red-500 dark:bg-green-600 dark:hover:bg-green-500 text-white"
+              data-aos="fade-up"
+            >
               <Link href="/faq">More FAQs</Link>
             </Button>
           </div>

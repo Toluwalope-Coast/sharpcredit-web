@@ -7,11 +7,13 @@ import { BsChevronRight } from "react-icons/bs";
 import { SideNavItem } from "../types/type";
 import { useSideBarToggle } from "../hooks/use-sidebar-toggle";
 
-export const SideBarMenuItem = ({ item }: { item: SideNavItem }) => {
+interface SideBarMenuItemProps {
+  item: SideNavItem;
+}
+
+export const SideBarMenuItem: React.FC<SideBarMenuItemProps> = ({ item }) => {
   const { toggleCollapse } = useSideBarToggle();
-
   const pathname = usePathname();
-
   const [subMenuOpen, setSubMenuOpen] = useState(false);
 
   const toggleSubMenu = () => {
@@ -24,7 +26,7 @@ export const SideBarMenuItem = ({ item }: { item: SideNavItem }) => {
   );
 
   const activeLink = classNames(
-    " text-sidebar-muted-foreground bg-sidebar-muted bg-gradient-to-r from-orange-300 from-10% via-orange-400 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90%"
+    "text-sidebar-muted-foreground bg-sidebar-muted bg-gradient-to-r from-orange-300 from-10% via-orange-400 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90%"
   );
 
   const navMenuDropdownItem =
@@ -34,11 +36,13 @@ export const SideBarMenuItem = ({ item }: { item: SideNavItem }) => {
     ["bg-sidebar-muted rounded-b-none transition-all duration-700 ease-in-out"]:
       subMenuOpen,
   });
+
   return (
     <>
       {item.submenu ? (
         <div className="min-w-[18px]">
-          <a
+          <Link
+            href={item.path}
             className={`${dropdownMenuHeaderLink} ${
               pathname.includes(item.path) ? activeLink : ""
             }`}
@@ -57,25 +61,23 @@ export const SideBarMenuItem = ({ item }: { item: SideNavItem }) => {
                 />
               </>
             )}
-          </a>
+          </Link>
           {subMenuOpen && !toggleCollapse && (
             <div className="bg-sidebar-muted border-l-4">
               <div className="grid gap-y-2 leading-5 py-3">
-                {item.subMenuItems?.map((subItem, idx) => {
-                  return (
-                    <Link
-                      key={idx}
-                      href={subItem.path}
-                      className={`${navMenuDropdownItem} ${
-                        subItem.path === pathname
-                          ? " text-sidebar-muted-foreground font-medium bg-gradient-to-r from-orange-300 from-10% via-orange-400 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90%"
-                          : " text-sidebar-foreground"
-                      }`}
-                    >
-                      <span>{subItem.title}</span>
-                    </Link>
-                  );
-                })}
+                {item.subMenuItems?.map((subItem, idx) => (
+                  <Link
+                    key={idx}
+                    href={subItem.path}
+                    className={`${navMenuDropdownItem} ${
+                      subItem.path === pathname
+                        ? "text-sidebar-muted-foreground font-medium bg-gradient-to-r from-orange-300 from-10% via-orange-400 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90%"
+                        : "text-sidebar-foreground"
+                    }`}
+                  >
+                    <span>{subItem.title}</span>
+                  </Link>
+                ))}
               </div>
             </div>
           )}

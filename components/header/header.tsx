@@ -16,16 +16,18 @@ const HeaderLink = ({
   href,
   label,
   isActive,
+  scrolled,
 }: {
   href: string;
   label: string;
   isActive: boolean;
+  scrolled: boolean;
 }) => (
   <Link
     href={href}
-    className={`text-[20px] md:text-sm hover:font-extrabold text-white border-0 pb-3 dark:text-white transition-all ease-in-out ${
-      isActive ? "font-extrabold border-b-2 border-white" : ""
-    }`}
+    className={`text-[16px] md:text-sm hover:font-extrabold border-0 pb-2 transition-all ease-in-out ${
+      isActive ? "border-b-2 border-white" : ""
+    } ${scrolled ? "text-red-500" : "text-white"} dark:text-white`}
   >
     {label}
   </Link>
@@ -70,7 +72,7 @@ export default function Header() {
         <header
           className={`container z-[990] max-w-full fixed flex items-center justify-between h-16 px-8 w-screen transition-all duration-300 ${
             scrolled
-              ? "bg-gray-500 bg-opacity-90 backdrop-blur-3xl"
+              ? "morphism rounded-none bg-opacity-90 backdrop-blur-3xl"
               : "bg-transparent"
           }`}
         >
@@ -85,9 +87,14 @@ export default function Header() {
               SharpCredit
             </span>
           </Link>
-          <nav className="hidden space-x-4 md:flex text-[20px] font-medium">
+          <nav className="hidden space-x-7 md:flex text-[18px]">
             {navLinks.map((link, index) => (
-              <HeaderLink key={index} {...link} isActive={path === link.href} />
+              <HeaderLink
+                key={index}
+                {...link}
+                isActive={path === link.href}
+                scrolled={scrolled}
+              />
             ))}
           </nav>
           <div className="flex items-center gap-2">
@@ -126,6 +133,7 @@ export default function Header() {
                   key={index}
                   {...link}
                   isActive={path === link.href}
+                  scrolled={scrolled}
                 />
               ))}
 

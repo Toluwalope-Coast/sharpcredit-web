@@ -1,3 +1,5 @@
+"use client";
+
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -5,8 +7,22 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
 import { LocateIcon, Mail, MailboxIcon, PhoneIcon } from "lucide-react";
+import { useEffect } from "react";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 export default function ContactUsPage() {
+  useEffect(() => {
+    AOS.init({
+      offset: 50, // offset (in px) from the original trigger point
+      delay: 0, // values from 0 to 3000, with step 50ms
+      duration: 500, // values from 0 to 3000, with step 50ms
+      easing: "ease", // default easing for AOS animations
+      once: true, // whether animation should happen only once - while scrolling down
+      mirror: false, // whether elements should animate out while scrolling past them
+      anchorPlacement: "top-bottom", // defines which position of the element regarding to window should trigger the animation
+    });
+  }, []);
   return (
     <main className="flex flex-col min-h-[100vh]">
       <section
@@ -37,13 +53,22 @@ export default function ContactUsPage() {
       <section className="w-full py-12 md:py-12 lg:py-16 bg-gray-100 dark:bg-gray-800">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 pb-12 text-center">
-            <div className="inline-block rounded-lg bg-gray-100 px-3 py-1 text-sm dark:bg-gray-800">
+            <div
+              className="inline-block rounded-lg bg-gray-100 px-3 py-1 text-sm dark:bg-gray-800"
+              data-aos="fade-up"
+            >
               Contact Info
             </div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
+            <h2
+              className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl"
+              data-aos="fade-up"
+            >
               Get in Touch
             </h2>
-            <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400">
+            <p
+              className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400"
+              data-aos="fade-up"
+            >
               Our team is here to assist you with any questions or concerns you
               may have.
             </p>
@@ -59,8 +84,12 @@ export default function ContactUsPage() {
             width={400}
             height={800}
             className="relative rounded-lg"
+            data-aos="fade-right"
           />
-          <div className="text-[16px] font-semibold flex flex-col justify-between gap-2 shadow-lg bg-gray-100 p-4 rounded-lg">
+          <div
+            className="text-[16px] font-semibold flex flex-col justify-between gap-2 shadow-lg bg-gray-100 p-4 rounded-lg"
+            data-aos="fade-right"
+          >
             <div className="flex items-center gap-3 bg-background rounded-lg">
               <PhoneIcon
                 size={35}
@@ -91,7 +120,7 @@ export default function ContactUsPage() {
           </div>
         </div>
 
-        <div className="w-full max-w-[24rem] space-y-2">
+        <div className="w-full max-w-[24rem] space-y-2" data-aos="fade-left">
           <form className="bg-white shadow-lg p-6 space-y-4">
             <div className="space-y-2">
               <Label htmlFor="name">Full Name</Label>
@@ -138,13 +167,22 @@ export default function ContactUsPage() {
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">
-              <div className="inline-block rounded-lg bg-gray-100 px-3 py-1 text-sm dark:bg-gray-800">
+              <div
+                className="inline-block rounded-lg bg-gray-100 px-3 py-1 text-sm dark:bg-gray-800"
+                data-aos="fade-up"
+              >
                 Our Location
               </div>
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
+              <h2
+                className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl"
+                data-aos="fade-up"
+              >
                 Visit Our Office
               </h2>
-              <p className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400">
+              <p
+                className="max-w-[900px] text-gray-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed dark:text-gray-400"
+                data-aos="fade-up"
+              >
                 Our headquarters is located in the heart of the city, with easy
                 access to public transportation and ample parking.
               </p>

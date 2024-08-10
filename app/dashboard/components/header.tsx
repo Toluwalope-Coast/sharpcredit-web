@@ -6,7 +6,7 @@ import { UserNav } from "./usernav";
 import { ThemeSwitcher } from "../../../utils/theme-switcher";
 import { useSideBarToggle } from "../hooks/use-sidebar-toggle";
 import { ModeToggle } from "@/utils/modeToggler";
-import { getSingleApiRequest } from "@/lib/actions"; // Importing the getSingleApiRequest function
+import { getSingleApiRequest } from "@/lib/apiRequest";
 
 export default function Header() {
   const { toggleCollapse, invokeToggleCollapse } = useSideBarToggle();
@@ -20,11 +20,6 @@ export default function Header() {
   useEffect(() => {
     const fetchBorrowerData = async () => {
       try {
-        const response = await getSingleApiRequest<{
-          first_name: string;
-          last_name: string;
-        }>(`${process.env.NEXT_PUBLIC_API_URL}/api/borrowers_me/`);
-        setBorrower(response.data);
       } catch (err) {
         setError("Failed to fetch borrower data");
       } finally {
@@ -65,7 +60,7 @@ export default function Header() {
             </div>
           ) : (
             <div className="h-10 w-10 rounded-full bg-sidebar-muted flex items-center justify-center text-center">
-              {borrower && `${borrower.first_name} ${borrower.last_name}`}
+              {borrower && `SharpCredit Borrower`}
               <UserNav />
             </div>
           )}

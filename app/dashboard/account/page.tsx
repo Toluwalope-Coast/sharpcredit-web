@@ -1,4 +1,3 @@
-import { ResetPasswordPage } from "@/components/reuseables/resetpassword";
 import {
   Accordion,
   AccordionContent,
@@ -16,19 +15,23 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { ModeToggle } from "@/utils/modeToggler";
 import ProfilePage from "../profile/page";
+import ResetPasswordPage from "@/app/(auth)/resetpassword";
 
 const AccountPage: React.FC = () => {
   return (
     <main>
       <section className="p-4 md:p-6">
         <Card>
-          <CardHeader className="pb-4">
-            <CardTitle>Profile</CardTitle>
-            <CardDescription>Manage your profile settings.</CardDescription>
-          </CardHeader>
           <Accordion type="single" collapsible className="w-full p-4 md:p-6">
             <AccordionItem value="item-1" className="border-b-0">
-              <AccordionTrigger>Profile</AccordionTrigger>
+              <AccordionTrigger>
+                <div className="flex flex-col">
+                  <h4>Profile</h4>
+                  <AccordionContent className="text-sm pt-[-10px] font-normal">
+                    Manage your profile settings.
+                  </AccordionContent>
+                </div>
+              </AccordionTrigger>
               <AccordionContent>
                 <ProfilePage />
               </AccordionContent>

@@ -1,4 +1,4 @@
-import { ResetPasswordPage } from "@/components/reuseables/resetpassword";
+import ResetPasswordPage from "@/app/(auth)/resetpassword";
 import {
   Accordion,
   AccordionContent,

@@ -1,0 +1,282 @@
+import { toast } from "react-toastify";
+
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
+
+/**
+ * Makes a POST request to the specified API endpoint with the provided body and optional headers.
+ * @param endpoint - The API endpoint to send the request to.
+ * @param body - The data to be sent in the request body.
+ * @param headers - Additional headers to include in the request (default is an empty object).
+ * @returns A Promise that resolves to the response data from the API.
+ */
+export const postApiRequest = async (
+  endpoint: string,
+  body: any,
+  headers: object = {}
+): Promise<any> => {
+  try {
+    const response = await fetch(`${BASE_URL}${endpoint}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...headers,
+      },
+      body: JSON.stringify(body),
+    });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      try {
+        const errorData = JSON.parse(errorText);
+
+        // Handle 409 Conflict specifically
+        if (response.status === 409) {
+          throw new Error("Email or phone number already exists.");
+        }
+
+        throw new Error(errorData.detail || "Failed to fetch data");
+      } catch {
+        throw new Error(errorText || "Failed to fetch data");
+      }
+    }
+
+    const responseText = await response.text();
+    const data = responseText ? JSON.parse(responseText) : {};
+    return data;
+  } catch (error: any) {
+    console.error("API Request Error:", error.message);
+    throw error;
+  }
+};
+
+/**
+ * Makes a GET request to a single API endpoint with authorization token.
+ * @param {string} endpoint - The API endpoint to fetch data from.
+ * @param {string} token - The authorization token for the request.
+ * @returns {Promise<any>} A promise that resolves to the fetched data.
+ */
+export const getSingleApiRequest = async (
+  endpoint: string,
+  token: string
+): Promise<any> => {
+  try {
+    const response = await fetch(`${BASE_URL}${endpoint}`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+    });
+    if (!response.ok) {
+      throw new Error("Failed to fetch data");
+    }
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
+};
+
+/**
+ * Asynchronously fetches data from a specified API endpoint.
+ *
+ * @param {string} endpoint - The API endpoint to fetch data from.
+ * @param {string} token - The Bearer token for authorization.
+ * @returns {Promise<any>} - A promise that resolves to the fetched data.
+ * @throws {Error} - Throws an error if the fetch operation fails.
+ *
+ * This function constructs a GET request to the provided endpoint, using the
+ * base URL defined by `BASE_URL`. The request includes an Authorization header
+ * with a Bearer token and sets the `Content-Type` to `application/json`. If the
+ * response is not ok (status code outside the range 200-299), an error is thrown.
+ * If the request is successful, the response is parsed as JSON and returned.
+ * Any errors encountered during the fetch operation are caught, logged to the
+ * console, and rethrown for further handling.
+ */
+export const getAllApiRequest = async (
+  endpoint: string,
+  token: string
+): Promise<any> => {
+  try {
+    const response = await fetch(`${BASE_URL}${endpoint}`, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+    });
+    if (!response.ok) {
+      throw new Error("Failed to fetch data");
+    }
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
+};
+
+/**
+ * Makes an API request with pagination support and optional search query.
+ * @param {string} endpoint - The API endpoint to send the request to.
+ * @param {number} pageSize - Number of items per page.
+ * @param {number} pageNo - Page number to fetch.
+ * @param {string} token - Authorization token for the request.
+ * @param {string} [searchQuery=""] - Optional search query parameter.
+ * @returns {Promise<any>} A promise that resolves with the parsed response data.
+ */
+export const getAllApiRequestWithPagination = async (
+  endpoint: string,
+  pageSize: number,
+  pageNo: number,
+  token: string,
+  searchQuery: string = ""
+): Promise<any> => {
+  try {
+    const query = searchQuery ? `&q=${searchQuery}` : "";
+
+    const response = await fetch(
+      `${BASE_URL}${endpoint}?page_size=${pageSize}&page=${pageNo}${query}`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch data");
+    }
+
+    const data = await response.json();
+
+    return data;
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
+};
+
+/**
+ * Updates data on the API server using a PUT request.
+ * @param {string} endpoint - The API endpoint to send the request to.
+ * @param {string} token - The authorization token for the request.
+ * @param {object} data - The data to be updated on the server.
+ * @returns {Promise<any>} A promise that resolves to the JSON response from the server.
+ * @throws {Error} If the request fails or the response is not successful.
+ */
+export const updateApiRequest = async (
+  endpoint: string,
+  token: string,
+  data: any
+): Promise<any> => {
+  const url = `${BASE_URL}${endpoint}`;
+
+  const myHeaders = new Headers();
+  myHeaders.append("Authorization", `Bearer ${token}`);
+  myHeaders.append("Content-Type", "application/json");
+
+  const requestOptions: RequestInit = {
+    method: "PUT",
+    headers: myHeaders,
+    body: JSON.stringify(data),
+    redirect: "follow",
+  };
+
+  const response = await fetch(url, requestOptions);
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.message || "Failed to update data");
+  }
+  return response.json();
+};
+
+/**
+ * Adds a new user by making a POST request to the specified endpoint with the provided form data.
+ * @param {Object} formData - The data of the user to be added.
+ * @returns {Promise<any>} A promise that resolves with the response data if the user is added successfully.
+ * @throws {Error} If there is an error adding the user.
+ */
+export const addUser = async (formData: object): Promise<any> => {
+  const endpoint = "/auth/users/"; // Adjust the endpoint as needed
+  try {
+    const response = await postApiRequest(endpoint, formData);
+    toast.success("User added successfully");
+    return response;
+  } catch (error) {
+    console.error("Failed to add user:", error);
+    throw error;
+  }
+};
+
+/**
+ * Updates user information on the server.
+ * @param {string} userId - The ID of the user to be updated.
+ * @param {object} formData - The data to be updated for the user.
+ * @param {string} token - The authentication token for the user.
+ * @param {function} setUser - The function to update the user context after successful update.
+ * @returns {Promise<any>} A promise that resolves to the updated user data.
+ */
+export const updateUser = async (
+  userId: string,
+  formData: object,
+  token: string,
+  setUser: (user: any) => void
+): Promise<any> => {
+  const endpoint = `/auth/users/${userId}/`;
+  try {
+    const response = await updateApiRequest(endpoint, token, formData);
+    setUser(response); // Update user context
+    toast.success("User updated successfully");
+    return response;
+  } catch (error) {
+    console.error("Failed to update user:", error);
+    throw error;
+  }
+};
+
+/**
+ * Sends a password reset link to the specified email address.
+ * @param {string} email - The email address to send the password reset link to.
+ * @returns {Promise<any>} A promise that resolves when the email is sent successfully.
+ */
+export const sendPasswordResetLink = async (email: string): Promise<any> => {
+  const endpoint = "/resend_activation_email/";
+  try {
+    const response = await postApiRequest(endpoint, { email });
+    toast.success("Password reset link sent to email");
+    return response;
+  } catch (error) {
+    console.error("Failed to send password reset link:", error);
+    throw error;
+  }
+};
+
+// Define the type for the response
+interface VerifyBorrowerResponse {
+  success: boolean;
+  message?: string;
+}
+
+// Define the verifyBorrower function
+export const verifyBorrower = async (
+  email: string,
+  otp: string
+): Promise<boolean> => {
+  try {
+    const endpoint = "/api/verify_email/";
+    const body = { email, otp };
+    const response: VerifyBorrowerResponse = await postApiRequest(
+      endpoint,
+      body
+    );
+
+    return response.success;
+  } catch (error) {
+    console.error("Verification error:", error);
+    return false;
+  }
+};

@@ -298,6 +298,14 @@ button:hover {
   animation: spin 1s linear infinite;
 }
 
+.morphism {
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(12.4px);
+  -webkit-backdrop-filter: blur(12.4px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
 @keyframes spin {
   0% {
     transform: rotate(0deg);
@@ -420,5 +428,5 @@ input[type="number"] {
 
 *::-webkit-scrollbar-thumb {
   background: #8d8d8d;
-  border-radius: 5px;
+  border-radius: 10px;
 }

@@ -26,11 +26,11 @@ const PageNotFound: React.FC = () => {
             Back
           </Button>
           <Link href="/">
-            <a className="no-underline">
+            <p className="no-underline">
               <Button className="bg-primary0 text-white shadow-sm px-7 py-5 rounded-sm tracking-wider text-lg flex items-center dark:bg-primary-800">
                 Home
               </Button>
-            </a>
+            </p>
           </Link>
         </div>
       </div>
