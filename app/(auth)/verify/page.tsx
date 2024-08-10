@@ -10,6 +10,7 @@ const VerifyPage: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
+  // Grabbing email and otp from the URL search parameters
   const email = searchParams.get("email");
   const otp = searchParams.get("otp");
 
