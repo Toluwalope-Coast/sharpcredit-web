@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Eye, EyeOff, Lock, Mail, Phone } from "lucide-react";
+import { FaArrowCircleLeft } from "react-icons/fa";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -139,6 +140,9 @@ const SignUpPage: React.FC = () => {
           backgroundPosition: "bottom right",
         }}
       >
+        <Link href="/" className="flex gap-2 items-center text-white">
+          <FaArrowCircleLeft /> <p>Go to Home</p>
+        </Link>
         <div className="flex items-center gap-1">
           <Image
             src="/assets/sharp_credit.webp"

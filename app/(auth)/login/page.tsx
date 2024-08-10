@@ -13,6 +13,7 @@ import Image from "next/image";
 import { Eye, EyeOff, Lock, Phone } from "lucide-react";
 import "react-toastify/dist/ReactToastify.css";
 import { ModeToggle } from "@/utils/modeToggler";
+import { FaArrowCircleLeft } from "react-icons/fa";
 
 interface LoginFormErrors {
   phone_number?: string;
@@ -85,6 +86,9 @@ const LoginPage: React.FC = () => {
           backgroundPosition: "bottom right",
         }}
       >
+        <Link href="/" className="flex gap-2 items-center text-white">
+          <FaArrowCircleLeft /> <p>Go to Home</p>
+        </Link>
         <div className="flex items-center gap-1">
           <Image
             src="/assets/sharp_credit.webp"
