@@ -9,21 +9,29 @@ const VerifyPage: React.FC = () => {
   const searchParams = useSearchParams();
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-
-  // Grabbing email and otp from the URL search parameters
-  const email = searchParams.get("email");
-  const otp = searchParams.get("otp");
+  const [email, setEmail] = useState<string | null>(null);
+  const [otp, setOtp] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!email || !otp) {
+    // Only run this effect on the client side
+    const clientEmail = searchParams.get("email");
+    const clientOtp = searchParams.get("otp");
+
+    if (!clientEmail || !clientOtp) {
       setError("Email or OTP is missing.");
       setLoading(false);
       return;
     }
 
+    setEmail(clientEmail);
+    setOtp(clientOtp);
+
     const verify = async () => {
       try {
-        const isVerified: boolean = await verifyBorrower(email, otp);
+        const isVerified: boolean = await verifyBorrower(
+          clientEmail,
+          clientOtp
+        );
 
         setLoading(false);
 
@@ -39,7 +47,7 @@ const VerifyPage: React.FC = () => {
     };
 
     verify();
-  }, [email, otp, router]);
+  }, [searchParams, router]);
 
   return (
     <div className="flex justify-center items-center min-h-screen">
