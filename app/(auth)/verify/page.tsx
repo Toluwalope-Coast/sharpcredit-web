@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { verifyBorrower } from "@/lib/apiRequest";
 
@@ -10,7 +10,6 @@ const VerifyPage: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Wrap useSearchParams in a suspense boundary
   const email = searchParams.get("email");
   const otp = searchParams.get("otp");
 
@@ -42,17 +41,15 @@ const VerifyPage: React.FC = () => {
   }, [email, otp, router]);
 
   return (
-    <Suspense fallback={<p>Loading...</p>}>
-      <div className="flex justify-center items-center min-h-screen">
-        {loading ? (
-          <p>Loading...</p>
-        ) : error ? (
-          <p>{error}</p>
-        ) : (
-          <p>Email Verified</p>
-        )}
-      </div>
-    </Suspense>
+    <div className="flex justify-center items-center min-h-screen">
+      {loading ? (
+        <p>Loading...</p>
+      ) : error ? (
+        <p>{error}</p>
+      ) : (
+        <p>Email Verified</p>
+      )}
+    </div>
   );
 };
 
