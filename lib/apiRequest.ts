@@ -15,7 +15,7 @@ export const postApiRequest = async (
   headers: object = {}
 ): Promise<any> => {
   try {
-    const response = await fetch(`${BASE_URL}${endpoint}`, {
+    const response = await fetch(`https://www.vendcreditng.com${endpoint}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
