@@ -1,37 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { verifyBorrower } from "@/lib/apiRequest";
 
-const VerifyPage: React.FC = () => {
+const VerifyPageContent: React.FC = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const [email, setEmail] = useState<string | null>(null);
-  const [otp, setOtp] = useState<string | null>(null);
+
+  const email = searchParams.get("email");
+  const otp = searchParams.get("otp");
 
   useEffect(() => {
-    // Only run this effect on the client side
-    const clientEmail = searchParams.get("email");
-    const clientOtp = searchParams.get("otp");
-
-    if (!clientEmail || !clientOtp) {
+    if (!email || !otp) {
       setError("Email or OTP is missing.");
       setLoading(false);
       return;
     }
 
-    setEmail(clientEmail);
-    setOtp(clientOtp);
-
     const verify = async () => {
       try {
-        const isVerified: boolean = await verifyBorrower(
-          clientEmail,
-          clientOtp
-        );
+        const isVerified: boolean = await verifyBorrower(email, otp);
 
         setLoading(false);
 
@@ -47,7 +38,7 @@ const VerifyPage: React.FC = () => {
     };
 
     verify();
-  }, [searchParams, router]);
+  }, [email, otp, router]);
 
   return (
     <div className="flex justify-center items-center min-h-screen">
@@ -59,6 +50,14 @@ const VerifyPage: React.FC = () => {
         <p>Email Verified</p>
       )}
     </div>
+  );
+};
+
+const VerifyPage: React.FC = () => {
+  return (
+    <Suspense fallback={<p>Loading...</p>}>
+      <VerifyPageContent />
+    </Suspense>
   );
 };
 
