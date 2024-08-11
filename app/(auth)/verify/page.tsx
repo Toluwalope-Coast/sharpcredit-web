@@ -22,7 +22,9 @@ const VerifyPageContent: React.FC = () => {
 
     const verify = async () => {
       try {
-        const isVerified: boolean = await verifyBorrower(email, otp);
+        const response = await verifyBorrower(email, otp);
+        console.log(response); // Log the API response
+        const isVerified: boolean = response.isVerified; // Adjust this according to the actual response structure
 
         setLoading(false);
 
@@ -32,6 +34,7 @@ const VerifyPageContent: React.FC = () => {
           setError("Verification failed. Please check your email and OTP.");
         }
       } catch (err) {
+        console.error(err);
         setError("An error occurred during verification. Please try again.");
         setLoading(false);
       }
