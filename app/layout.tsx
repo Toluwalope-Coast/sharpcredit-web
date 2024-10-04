@@ -4,8 +4,8 @@ import "./globals.css";
 import InternetCheck from "@/utils/internetCheck";
 import { ThemeProvider } from "@/utils/theme-provider";
 import "react-toastify/dist/ReactToastify.css";
-import Header from "./dashboard/components/header";
 import Footer from "@/components/footer/Footer";
+import Header from "@/components/header/Header";
 
 const poppins = Poppins({
   subsets: ["latin"],

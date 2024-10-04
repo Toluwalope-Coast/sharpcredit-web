@@ -12,4 +12,5 @@ export const disableNavWithFooter = [
   "/dashboard/feedback",
   "/dashboard/loans/get-a-loan",
   "/dashboard/loans",
+  "/dashboard/not-found",
 ];
