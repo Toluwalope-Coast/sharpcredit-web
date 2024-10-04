@@ -6,7 +6,6 @@ import { FaArrowCircleLeft } from "react-icons/fa";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ModeToggle } from "@/utils/modeToggler";
@@ -31,7 +30,6 @@ const SignUpPage: React.FC = () => {
   const [pending, setPending] = useState(false);
   const [countdown, setCountdown] = useState(180); // 3 minutes countdown
   const [showResend, setShowResend] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
 
   useEffect(() => {
     const validationResult = signUpSchema.safeParse(formData);
@@ -57,7 +55,6 @@ const SignUpPage: React.FC = () => {
     e.preventDefault();
     setPending(true);
     setErrors({});
-    setMessage(null);
 
     const validationResult = signUpSchema.safeParse(formData);
     if (!validationResult.success) {
@@ -81,21 +78,19 @@ const SignUpPage: React.FC = () => {
 
       if (response.data) {
         toast.success("Signup successful, please verify your email address");
-        setMessage(
-          "Please check your email to complete the signup process by clicking the activation link."
-        );
         setShowResend(true);
         setCountdown(180);
-        // Pending is true until the countdown ends
       } else {
         const errorMessage = response.message || "An unexpected error occurred";
         setErrors({ general: errorMessage });
+        toast.error(errorMessage);
         setPending(false);
       }
     } catch (error: any) {
       const errorMessage =
         error instanceof Error ? error.message : "An unexpected error occurred";
       setErrors({ general: errorMessage });
+      toast.error(errorMessage);
       setPending(false);
     }
   };
@@ -125,6 +120,7 @@ const SignUpPage: React.FC = () => {
           ? error.message
           : "Failed to resend activation link";
       setErrors({ general: errorMessage });
+      toast.error(errorMessage);
     }
   };
 
@@ -185,7 +181,6 @@ const SignUpPage: React.FC = () => {
               </span>
             </p>
           </div>
-          {message && <p className="text-green-500">{message}</p>}
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Email */}
             <div className="text-foreground">
@@ -282,21 +277,21 @@ const SignUpPage: React.FC = () => {
                 <p className="text-red-500">{errors.confirmPassword}</p>
               )}
             </div>
-            {errors.general && <p className="text-red-500">{errors.general}</p>}
+            {/* {errors.general && <p className="text-red-500">{errors.general}</p>} */}
             <div className="relative">
               <Button
                 disabled={pending && countdown > 0} // Disable during countdown
                 onClick={pending ? handleResendActivationLink : undefined} // Handle click based on the state
                 className="w-full primary-button dark:bg-emerald-500"
               >
-                {pending
-                  ? countdown > 0
-                    ? `Resend Activation Link in ${Math.floor(countdown / 60)
-                        .toString()
-                        .padStart(2, "0")}:${(countdown % 60)
-                        .toString()
-                        .padStart(2, "0")}`
-                    : "Resend Activation Link"
+                {pending && countdown > 0
+                  ? `Resend Activation Link in ${Math.floor(countdown / 60)
+                      .toString()
+                      .padStart(2, "0")}:${(countdown % 60)
+                      .toString()
+                      .padStart(2, "0")}`
+                  : pending
+                  ? "Resend Activation Link"
                   : "Sign Up"}
               </Button>
             </div>

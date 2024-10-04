@@ -49,8 +49,10 @@ export default function Header() {
   const path = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   useEffect(() => {
+    // Handle scroll for background effect
     const handleScroll = () => {
       if (window.scrollY > 60) {
         setScrolled(true);
@@ -59,6 +61,14 @@ export default function Header() {
       }
     };
 
+    // Check if the user is logged in (This is just a placeholder logic. Replace it with actual authentication check)
+    const checkLoginStatus = () => {
+      // Example: check if there's a token in local storage or a valid session
+      const token = localStorage.getItem("authToken"); // Replace with your auth logic
+      setIsLoggedIn(!!token);
+    };
+
+    checkLoginStatus();
     window.addEventListener("scroll", handleScroll);
 
     return () => {
@@ -66,8 +76,14 @@ export default function Header() {
     };
   }, []);
 
+  const handleLogout = () => {
+    // Example: Remove token and update state
+    localStorage.removeItem("authToken");
+    setIsLoggedIn(false);
+  };
+
   return (
-    <>
+    <div>
       {!disableNavWithFooter.includes(path) && (
         <header
           className={`container z-[990] max-w-full fixed flex items-center justify-between h-16 px-8 w-screen transition-all duration-300 ${
@@ -98,12 +114,30 @@ export default function Header() {
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <Link
-              href={applyNowLink}
-              className="hidden items-center h-9 px-4 py-2 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 md:inline-flex rounded-md"
-            >
-              Get Started <ArrowRight size={20} />
-            </Link>
+            {isLoggedIn ? (
+              <div>
+                <Link
+                  href="/dashboard"
+                  className="hidden items-center h-9 px-4 py-2 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 md:inline-flex rounded-md"
+                >
+                  Dashboard <ArrowRight size={20} />
+                </Link>
+                <Button
+                  className="hidden md:inline-flex"
+                  variant="outline"
+                  onClick={handleLogout}
+                >
+                  Logout
+                </Button>
+              </div>
+            ) : (
+              <Link
+                href={applyNowLink}
+                className="hidden items-center h-9 px-4 py-2 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 md:inline-flex rounded-md"
+              >
+                Get Started <ArrowRight size={20} />
+              </Link>
+            )}
             <ModeToggle />
             <Button
               className="md:hidden border-0"
@@ -136,13 +170,21 @@ export default function Header() {
                   scrolled={scrolled}
                 />
               ))}
-
-              <Link
-                href={applyNowLink}
-                className="flex items-center w-32 px-4 py-3 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 rounded-md"
-              >
-                Get Started <ArrowRight size={20} />
-              </Link>
+              {isLoggedIn ? (
+                <Link
+                  href="/dashboard"
+                  className="flex items-center w-32 px-4 py-3 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 rounded-md"
+                >
+                  Dashboard <ArrowRight size={20} />
+                </Link>
+              ) : (
+                <Link
+                  href={applyNowLink}
+                  className="flex items-center w-32 px-4 py-3 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 rounded-md"
+                >
+                  Get Started <ArrowRight size={20} />
+                </Link>
+              )}
             </div>
             {isOpen && (
               <X
@@ -154,6 +196,6 @@ export default function Header() {
           </motion.nav>
         </header>
       )}
-    </>
+    </div>
   );
 }

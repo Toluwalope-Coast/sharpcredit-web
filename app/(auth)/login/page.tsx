@@ -2,9 +2,8 @@
 
 import React, { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { LoginFormSchema } from "@/lib/zodDefinition";
 import { toast } from "react-toastify";
-import { postApiRequest } from "@/lib/apiRequest";
+import { postApiRequest } from "@/lib/apiRequest"; // Import the postApiRequest function
 import { saveTokenToCookies } from "@/lib/cookies";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -35,40 +34,27 @@ const LoginPage: React.FC = () => {
     e.preventDefault();
     setLoading(true);
 
-    // Validate the form data
-    const validationResult = LoginFormSchema.safeParse({
-      phone_number,
-      password,
-    });
-
-    if (!validationResult.success) {
-      // Set validation errors
-      const formErrors: LoginFormErrors = {};
-      validationResult.error.errors.forEach((error) => {
-        formErrors[error.path[0] as keyof LoginFormErrors] = error.message;
-      });
-      setErrors(formErrors);
-      setLoading(false);
-      return;
-    }
-
     try {
-      // Make the API request to log in
-      const response = await postApiRequest("/auth/login", {
+      // Call postApiRequest instead of fetch directly
+      const data = await postApiRequest("/api/login/", {
         phone_number,
         password,
       });
 
-      // Save the token to cookies
-      const tokenSaved = saveTokenToCookies(response.token);
-      if (!tokenSaved)
-        throw new Error("Failed to save the authentication token.");
+      // Log the response data
+      console.log("Response data:", data);
 
-      // Redirect to the dashboard or another page after successful login
+      // Optionally save the token to cookies if applicable
+      saveTokenToCookies(data.token);
+
+      // Show success toast
+      toast.success("Successfully logged in!");
+
+      // Redirect after successful login
       router.push("/dashboard");
     } catch (error: any) {
-      setErrors({ general: error.message });
-      toast.error(error.message);
+      console.error("Login error:", error.message);
+      toast.error(error.message || "Failed to login");
     } finally {
       setLoading(false);
     }
@@ -102,7 +88,7 @@ const LoginPage: React.FC = () => {
         </div>
         <p className="text-white text-[1rem] font-extralight text-justify w-[33vw]">
           Get instant access to instant cash loans for emergency and personal
-          loan within the next 24hrs. Service is available to federal and state
+          loans within the next 24hrs. Service is available to federal and state
           civil servants under the remita payroll.
         </p>
       </div>
@@ -144,46 +130,51 @@ const LoginPage: React.FC = () => {
                 placeholder="Phone number"
                 required
                 type="tel"
-                className="border-b-0 bg-transparent"
+                className="border-b-0 border-gray-300 bg-transparent"
               />
             </div>
             {errors.phone_number && (
-              <p className="text-red-500 text-sm">{errors.phone_number}</p>
+              <p className="text-red-500">{errors.phone_number}</p>
             )}
           </div>
-          <div className="dark:text-foreground pb-3">
+          <div className="dark:text-foreground">
             <div className="border-b border-gray-300 flex items-center gap-2">
               <Lock size={22} color="#bbb" />
               <Input
                 id="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                placeholder="Password"
                 required
                 type={showPassword ? "text" : "password"}
-                placeholder="Password"
-                className="border-b-0 bg-transparent"
+                className="border-b-0 border-gray-300 bg-transparent"
               />
               {showPassword ? (
-                <EyeOff size={22} onClick={togglePasswordVisibility} />
+                <EyeOff
+                  size={22}
+                  onClick={togglePasswordVisibility}
+                  className="cursor-pointer"
+                />
               ) : (
-                <Eye size={22} onClick={togglePasswordVisibility} />
+                <Eye
+                  size={22}
+                  onClick={togglePasswordVisibility}
+                  className="cursor-pointer"
+                />
               )}
             </div>
             {errors.password && (
-              <p className="text-red-500 text-sm">{errors.password}</p>
+              <p className="text-red-500">{errors.password}</p>
             )}
           </div>
-
+          {errors.general && <p className="text-red-500">{errors.general}</p>}
           <Button
-            className="w-full primary-button dark:bg-emerald-500 hover:dark:bg-emerald-300 font-bold"
             type="submit"
             disabled={loading}
+            className="w-full primary-button dark:bg-emerald-500"
           >
-            {loading ? "Loading..." : "Login"}
+            {loading ? "Logging in..." : "Login"}
           </Button>
-          {errors.general && (
-            <p className="text-sm text-center text-red-500">{errors.general}</p>
-          )}
           <p className="text-sm dark:text-gray-400">
             Forgot password?{" "}
             <Link
@@ -193,10 +184,10 @@ const LoginPage: React.FC = () => {
               Recover
             </Link>
           </p>
-          <p className="text-[10px] fixed bottom-8 left-14 text-white pt-6 font-light">
-            © 2024 Sharp Credit. All rights reserved.
-          </p>
         </form>
+        <p className="text-[10px] fixed bottom-8 left-14 text-white pt-6 font-light">
+          © 2024 Sharp Credit. All rights reserved.
+        </p>
         <div className="fixed left-14 top-8">
           <ModeToggle />
         </div>

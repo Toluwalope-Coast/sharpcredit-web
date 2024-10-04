@@ -12,8 +12,11 @@ import {
 import { Button } from "./ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import Link from "next/link";
+import { useHandleLogout } from "@/lib/handleLogout";
 
 export function UserNav() {
+  const handleLogout = useHandleLogout(); // Using the custom hook
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -49,9 +52,7 @@ export function UserNav() {
           </Link>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <Link href="#">
-          <DropdownMenuItem>Log out</DropdownMenuItem>
-        </Link>
+        <DropdownMenuItem onClick={handleLogout}>Log out</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

@@ -15,7 +15,7 @@ export const postApiRequest = async (
   headers: object = {}
 ): Promise<any> => {
   try {
-    const response = await fetch(`https://www.vendcreditng.com${endpoint}`, {
+    const response = await fetch(`${BASE_URL}${endpoint}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -26,14 +26,9 @@ export const postApiRequest = async (
 
     if (!response.ok) {
       const errorText = await response.text();
+      console.error("Error response text:", errorText);
       try {
         const errorData = JSON.parse(errorText);
-
-        // Handle 409 Conflict specifically
-        if (response.status === 409) {
-          throw new Error("Email or phone number already exists.");
-        }
-
         throw new Error(errorData.detail || "Failed to fetch data");
       } catch {
         throw new Error(errorText || "Failed to fetch data");
