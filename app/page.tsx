@@ -66,10 +66,11 @@ export default function Component() {
         className="container w-full lg:h-[100vh] bg-white gap-16 md:gap-24 xl:gap-32 flex flex-col lg:flex-row text-center lg:text-left items-center justify-center space-y-4 md:pt-16 pt-28"
         style={{
           backgroundImage:
-            "radial-gradient(circle, rgba(0,0,0,0), rgba(0,0,0,0.3)), url('/assets/coins.jpg')",
+            "radial-gradient(circle, rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('/assets/coins.webp')",
           backgroundRepeat: "no-repeat",
           backgroundSize: "cover",
           backgroundPosition: "bottom right",
+          // clipPath: "polygon(0 0, 100% 0, 100% 48%, 40% 64%, 0 52%)",
         }}
       >
         <div className="space-y-2 md:pt-20">

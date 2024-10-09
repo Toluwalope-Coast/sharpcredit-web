@@ -7,6 +7,7 @@ import { ThemeSwitcher } from "../../../utils/theme-switcher";
 import { useSideBarToggle } from "../hooks/use-sidebar-toggle";
 import { ModeToggle } from "@/utils/modeToggler";
 import { getSingleApiRequest } from "@/lib/apiRequest";
+import { getTokenFromCookies } from "@/lib/cookies";
 
 export default function Header() {
   const { toggleCollapse, invokeToggleCollapse } = useSideBarToggle();
@@ -16,11 +17,20 @@ export default function Header() {
   } | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const token = getTokenFromCookies();
 
   useEffect(() => {
     const fetchBorrowerData = async () => {
       try {
+        if (token) {
+          // API request to fetch borrower data
+          const data = await getSingleApiRequest("/api/borrowers_me/");
+          setBorrower(data); // Assuming response contains borrower data
+        } else {
+          setError("No token found");
+        }
       } catch (err) {
+        console.error("Error fetching borrower data:", err);
         setError("Failed to fetch borrower data");
       } finally {
         setLoading(false);
@@ -28,7 +38,7 @@ export default function Header() {
     };
 
     fetchBorrowerData();
-  }, []);
+  }, [token]);
 
   const sidebarToggle = () => {
     invokeToggleCollapse();
@@ -49,18 +59,21 @@ export default function Header() {
           <BsList />
         </button>
 
-        <div className="flex items-center justify-between sm:order-2 order-1">
+        <div className="flex items-center justify-between gap-2 sm:order-2 order-1">
           {loading ? (
             <div className="h-10 w-10 rounded-full bg-sidebar-muted flex items-center justify-center text-center">
               Loading...
             </div>
           ) : error ? (
             <div className="h-10 w-10 rounded-full bg-sidebar-muted flex items-center justify-center text-center">
-              Error
+              {error}
             </div>
           ) : (
-            <div className="h-10 w-10 rounded-full bg-sidebar-muted flex items-center justify-center text-center">
-              {borrower && `SharpCredit Borrower`}
+            <div className="rounded-full bg-sidebar-muted flex items-center justify-center text-center gap-2">
+              <p className="text-[.8rem]">Welcome,</p>
+              <p className="text-[1.2rem]">
+                {borrower ? `${borrower.last_name}` : "Unknown Borrower"}
+              </p>
               <UserNav />
             </div>
           )}

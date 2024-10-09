@@ -10,7 +10,7 @@ import { RecentSales } from "./components/recent-sales";
 
 export default function Home() {
   return (
-    <>
+    <section>
       <h2 className="text-3xl font-bold tracking-tight my-4 ml-8">Dashboard</h2>
 
       <div className="flex-1 space-y-4 md:pl-6">
@@ -136,6 +136,6 @@ export default function Home() {
           </Card>
         </div>
       </div>
-    </>
+    </section>
   );
 }

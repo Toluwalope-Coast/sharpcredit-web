@@ -18,7 +18,10 @@ export const useHandleLogout = () => {
 
     if (isTokenDeleted) {
       toast.success("Successfully logged out");
-      router.push("/login");
+
+      setTimeout(() => {
+        router.push("/login");
+      }, 500);
     } else {
       toast.error("Failed to log out");
     }

@@ -8,14 +8,15 @@ import { parse, serialize } from "cookie";
  * @returns {boolean} - Returns true if the token was successfully saved, false otherwise.
  */
 export const saveTokenToCookies = (token: string): boolean => {
-  if (typeof document === "undefined") return false; // Only run on the client side
+  if (typeof document === "undefined") return false; // Ensure this only runs on the client side
 
-  const serializedToken = serialize("token", token, {
-    httpOnly: false, // Make it accessible from JavaScript
-    secure: process.env.NODE_ENV !== "development",
-    sameSite: "strict",
-    maxAge: 60 * 60 * 24 * 7, // 1 week
-    path: "/",
+  // Serialize the token and set the cookie
+  const serializedToken = serialize("token", encodeURIComponent(token), {
+    httpOnly: false, // Accessible from JavaScript
+    secure: process.env.NODE_ENV !== "development", // Secure in production
+    sameSite: "strict", // Enforce strict same-site policy
+    maxAge: 60 * 60 * 24 * 7, // 1 week duration
+    path: "/", // Set cookie available site-wide
   });
 
   document.cookie = serializedToken;
@@ -30,8 +31,8 @@ export const saveTokenToCookies = (token: string): boolean => {
 export const getTokenFromCookies = (): string | null => {
   if (typeof document === "undefined") return null; // Only run on the client side
 
-  const cookies = parse(document.cookie || "");
-  return cookies.token || null;
+  const cookies = parse(document.cookie || ""); // Parse cookies
+  return cookies.token ? decodeURIComponent(cookies.token) : null; // Decode token safely
 };
 
 // Function to delete a token from cookies
@@ -42,12 +43,13 @@ export const getTokenFromCookies = (): string | null => {
 export const deleteTokenFromCookies = (): boolean => {
   if (typeof document === "undefined") return false; // Only run on the client side
 
+  // Set maxAge to -1 to remove the token cookie
   const serializedToken = serialize("token", "", {
     httpOnly: false,
-    secure: process.env.NODE_ENV !== "development",
-    sameSite: "strict",
-    maxAge: -1,
-    path: "/",
+    secure: process.env.NODE_ENV !== "development", // Secure only in production
+    sameSite: "strict", // Same site strict policy
+    maxAge: -1, // Set maxAge to negative to delete the cookie
+    path: "/", // Ensure deletion applies to the whole site
   });
 
   document.cookie = serializedToken;

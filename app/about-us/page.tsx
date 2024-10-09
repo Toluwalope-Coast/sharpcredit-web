@@ -30,7 +30,7 @@ const AboutUsPage = () => {
       <section
         className="relative w-full h-[60vh] md:h-[80vh] py-12 md:py-24 lg:py-32"
         style={{
-          backgroundImage: 'url("/assets/contact-us.webp")',
+          backgroundImage: 'url("/assets/business-scene.jpg")',
           backgroundRepeat: "no-repeat",
           backgroundSize: "1400px",
           backgroundPosition: "center",

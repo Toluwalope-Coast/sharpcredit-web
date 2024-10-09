@@ -215,7 +215,7 @@ caption {
   border-radius: 1rem !important;
 }
 
-.Toastify__toast-body > div:last-child {
+.Toastify__toast-body>div:last-child {
   text-align: center !important;
 }
 
@@ -285,6 +285,7 @@ button:hover {
   background-color: hsl(0, 80%, 50%);
   border-radius: 10px;
 }
+
 .primary-button:hover {
   background-color: hsl(0, 80%, 70%);
 }
@@ -415,6 +416,14 @@ input[type="number"] {
 .sidebar::-webkit-scrollbar-thumb {
   background: #d7d7d7;
   border-radius: 10px;
+}
+
+.clipPath {
+  clip-path: polygon(0 0,
+      100% 0,
+      100% 48%,
+      40% 64%,
+      0 52%);
 }
 
 * {

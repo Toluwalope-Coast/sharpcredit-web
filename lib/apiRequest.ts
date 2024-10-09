@@ -1,4 +1,5 @@
 import { toast } from "react-toastify";
+import { getTokenFromCookies } from "./cookies";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -50,11 +51,14 @@ export const postApiRequest = async (
  * @param {string} token - The authorization token for the request.
  * @returns {Promise<any>} A promise that resolves to the fetched data.
  */
-export const getSingleApiRequest = async (
-  endpoint: string,
-  token: string
-): Promise<any> => {
+export const getSingleApiRequest = async (endpoint: string): Promise<any> => {
   try {
+    const token = getTokenFromCookies();
+
+    if (!token) {
+      throw new Error("No token found, user might need to log in.");
+    }
+
     const response = await fetch(`${BASE_URL}${endpoint}`, {
       method: "GET",
       headers: {
@@ -62,13 +66,20 @@ export const getSingleApiRequest = async (
         "Content-Type": "application/json",
       },
     });
+
+    if (response.status === 401) {
+      // Token might be expired or invalid, handle the unauthorized case
+      throw new Error("Unauthorized: Token might be expired or invalid.");
+    }
+
     if (!response.ok) {
       throw new Error("Failed to fetch data");
     }
+
     const data = await response.json();
     return data;
   } catch (error) {
-    console.error(error);
+    console.error("Error in API request:", error);
     throw error;
   }
 };

@@ -24,13 +24,13 @@ export const SIDENAV_ITEMS: SideNavItemGroup[] = [
     menuList: [
       {
         title: "Loans",
-        path: "/dashboard/loans",
+        path: "",
         icon: <BsKanban size={20} />,
         submenu: true,
         subMenuItems: [
           { title: "Loan History", path: "/dashboard/loans" },
-          { title: "New Loan", path: "/dashboard/loans/get-a-loan" },
-          { title: "Loan Requests", path: "/dashboard/loans/loan-requests" },
+          { title: "New Loan", path: "/dashboard/get-a-loan" },
+          { title: "Loan Requests", path: "/dashboard/loan-requests" },
         ],
       },
       {

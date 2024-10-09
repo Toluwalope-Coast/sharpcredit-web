@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { verifyBorrower } from "@/lib/apiRequest";
 import { toast, ToastContainer } from "react-toastify";
@@ -47,16 +47,18 @@ const VerifyPage: React.FC = () => {
   }, [email, otp, router]);
 
   return (
-    <div className="flex justify-center items-center min-h-screen">
-      <ToastContainer />
-      {loading ? (
-        <p>Loading...</p>
-      ) : error ? (
-        <p>{error}</p>
-      ) : (
-        <p>Email Verified</p>
-      )}
-    </div>
+    <Suspense>
+      <div className="flex justify-center items-center min-h-screen">
+        <ToastContainer />
+        {loading ? (
+          <p>Loading...</p>
+        ) : error ? (
+          <p>{error}</p>
+        ) : (
+          <p>Email Verified</p>
+        )}
+      </div>
+    </Suspense>
   );
 };
 

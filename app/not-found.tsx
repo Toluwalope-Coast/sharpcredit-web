@@ -9,7 +9,7 @@ const PageNotFound: React.FC = () => {
   const router = useRouter();
 
   return (
-    <div className="w-full h-[100vh]">
+    <div className="w-full h-[100vh] flex flex-col justify-center items-center">
       <div className="flex flex-col justify-center items-center">
         <h2>Oops! Page Not Found 🥲😥</h2>
         <p>

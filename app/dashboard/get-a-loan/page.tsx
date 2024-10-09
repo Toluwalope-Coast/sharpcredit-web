@@ -12,21 +12,30 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { ConfirmModal } from "../components/Modal";
 
 // Define the Zod schema for form validation
 const schema = z.object({
   phone: z
-    .number()
-    .min(1000000000, "Phone Number must be 11 digits")
-    .max(10000000000, "Phone Number must not exceed 11 digits"),
+    .string()
+    .min(11, "Phone Number must be 11 digits")
+    .max(11, "Phone Number must not exceed 11 digits")
+    .refine(
+      (val) => !isNaN(Number(val)),
+      "Phone Number must be a valid number"
+    ),
   accountNumber: z
-    .number()
-    .min(1000000000, "Account Number must be at 10 digits")
-    .max(10000000000, "Account Number must not exceed 10 digits"),
+    .string()
+    .min(10, "Account Number must be 10 digits")
+    .max(10, "Account Number must not exceed 10 digits")
+    .refine(
+      (val) => !isNaN(Number(val)),
+      "Account Number must be a valid number"
+    ),
   bankCode: z
-    .number()
-    .min(100, "Bank Code is required")
-    .max(1000, "Bank Code must exceed 3 digits"),
+    .string()
+    .min(3, "Bank Code must be at least 3 digits")
+    .refine((val) => !isNaN(Number(val)), "Bank Code must be a valid number"),
   amount: z.number().min(4, "Amount is required"),
   duration: z.string().nonempty("Duration is required"),
 });
@@ -55,6 +64,7 @@ export default function Component() {
   const [currentStep, setCurrentStep] = useState(0);
   const [previousStep, setPreviousStep] = useState(0);
   const [isMaxOffer, setIsMaxOffer] = useState<boolean>(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const delta = currentStep - previousStep;
 
   const handleMaxOfferChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -64,7 +74,6 @@ export default function Component() {
   const {
     register,
     handleSubmit,
-    watch,
     reset,
     trigger,
     formState: { errors },
@@ -73,17 +82,27 @@ export default function Component() {
   });
 
   const router = useRouter();
+  const [formData, setFormData] = useState<Inputs | null>(null);
 
-  const processForm: SubmitHandler<Inputs> = (data) => {
-    if (
-      typeof window !== "undefined" &&
-      window.confirm("Are you sure you want to submit the form?")
-    ) {
-      console.log(data);
+  // Open modal to confirm submission
+  const openModal = (data: Inputs) => {
+    setFormData(data);
+    setIsModalOpen(true);
+  };
+
+  // Handle confirm
+  const onConfirm = () => {
+    if (formData) {
+      console.log(formData); // Process the form data here
       reset();
-    } else {
-      router.push("/dashboard"); // Redirect to the dashboard
+      setIsModalOpen(false);
+      router.push("/dashboard");
     }
+  };
+
+  // Form submit handler
+  const processForm: SubmitHandler<Inputs> = (data) => {
+    openModal(data);
   };
 
   const next = async () => {
@@ -156,8 +175,8 @@ export default function Component() {
               <Input
                 id="phone"
                 placeholder="Enter your phone number"
-                type="number"
-                {...register("phone", { valueAsNumber: true })}
+                type="text"
+                {...register("phone")}
                 className="border rounded-md"
               />
               {errors.phone && (
@@ -170,8 +189,8 @@ export default function Component() {
               <Input
                 id="accountNumber"
                 placeholder="Enter your account number"
-                type="number"
-                {...register("accountNumber", { valueAsNumber: true })}
+                type="text"
+                {...register("accountNumber")}
                 className="border rounded-md"
               />
               {errors.accountNumber && (
@@ -186,8 +205,8 @@ export default function Component() {
               <Input
                 id="bankCode"
                 placeholder="Enter your bank code"
-                type="number"
-                {...register("bankCode", { valueAsNumber: true })}
+                type="text"
+                {...register("bankCode")}
                 className="border rounded-md"
               />
               {errors.bankCode && (
@@ -259,6 +278,12 @@ export default function Component() {
             </div>
           </motion.div>
         )}
+
+        <ConfirmModal
+          open={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          onConfirm={onConfirm}
+        />
 
         <div className="space-y-4 flex justify-between items-center">
           <Button

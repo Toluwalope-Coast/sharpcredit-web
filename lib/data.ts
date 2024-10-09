@@ -7,7 +7,7 @@ export const headerData: iHeaderData = {
     { href: "/faq", label: "FAQs" },
     { href: "/contact", label: "Contact" },
   ],
-  applyNowLink: "/register",
+  applyNowLink: "/login",
 };
 
 import { LucideIcon, Settings } from "lucide-react";

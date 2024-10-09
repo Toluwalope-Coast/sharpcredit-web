@@ -10,6 +10,7 @@ import { disableNavWithFooter } from "@/utils/disableHeaderFooter";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { deleteTokenFromCookies, getTokenFromCookies } from "@/lib/cookies";
 
 // Header link component
 const HeaderLink = ({
@@ -49,7 +50,7 @@ export default function Header() {
   const path = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean | null>(null); // Initially null to indicate loading state
 
   useEffect(() => {
     // Handle scroll for background effect
@@ -61,11 +62,10 @@ export default function Header() {
       }
     };
 
-    // Check if the user is logged in (This is just a placeholder logic. Replace it with actual authentication check)
+    // Check if the user is logged in by checking for a token in cookies
     const checkLoginStatus = () => {
-      // Example: check if there's a token in local storage or a valid session
-      const token = localStorage.getItem("authToken"); // Replace with your auth logic
-      setIsLoggedIn(!!token);
+      const token = getTokenFromCookies(); // Retrieve the token from cookies
+      setIsLoggedIn(!!token); // Set isLoggedIn based on the presence of the token
     };
 
     checkLoginStatus();
@@ -77,8 +77,8 @@ export default function Header() {
   }, []);
 
   const handleLogout = () => {
-    // Example: Remove token and update state
-    localStorage.removeItem("authToken");
+    // Remove the token from cookies and update state
+    deleteTokenFromCookies();
     setIsLoggedIn(false);
   };
 
@@ -114,8 +114,12 @@ export default function Header() {
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            {isLoggedIn ? (
-              <div>
+            {isLoggedIn === null ? (
+              <Button className="hidden md:inline-flex" variant="outline">
+                Loading...
+              </Button>
+            ) : isLoggedIn ? (
+              <div className="space-x-2">
                 <Link
                   href="/dashboard"
                   className="hidden items-center h-9 px-4 py-2 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 md:inline-flex rounded-md"
@@ -123,7 +127,7 @@ export default function Header() {
                   Dashboard <ArrowRight size={20} />
                 </Link>
                 <Button
-                  className="hidden md:inline-flex"
+                  className="hidden md:inline-flex h-9"
                   variant="outline"
                   onClick={handleLogout}
                 >
@@ -138,6 +142,7 @@ export default function Header() {
                 Get Started <ArrowRight size={20} />
               </Link>
             )}
+
             <ModeToggle />
             <Button
               className="md:hidden border-0"
@@ -183,6 +188,21 @@ export default function Header() {
                   className="flex items-center w-32 px-4 py-3 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 rounded-md"
                 >
                   Get Started <ArrowRight size={20} />
+                </Link>
+              )}
+              {isLoggedIn ? (
+                <Link
+                  href="/"
+                  className="flex items-center w-32 px-4 py-3 text-sm font-bold bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 rounded-md"
+                >
+                  Logout <ArrowRight size={20} />
+                </Link>
+              ) : (
+                <Link
+                  href="/login"
+                  className="flex items-center w-32 px-4 py-3 text-sm font-bold bg-white shadow-lg text-red-500 focus:ring-offset-2 rounded-md"
+                >
+                  Login <ArrowRight size={20} />
                 </Link>
               )}
             </div>
