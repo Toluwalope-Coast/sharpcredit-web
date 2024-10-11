@@ -189,16 +189,16 @@ const ServicesPage = () => {
               className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-8"
               data-aos="fade-up"
             >
-              <div className="bg-gray-100 rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
+              <div className="bg-gray-100 flex flex-col items-center justify-between rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
                 <h3 className="text-xl font-semibold">
                   Fast and Easy Application
                 </h3>
                 <Image
-                  src="/assets/fast-application.jpg"
-                  alt="Fast application"
+                  src="/assets/fast-and-easy.png"
+                  alt="Fast and easy application"
                   width={500}
                   height={300}
-                  className="rounded-md"
+                  className="rounded-md max-h-[35vh] w-auto"
                 />
                 <p className="text-gray-500 dark:text-gray-400">
                   Our streamlined application process ensures quick approval and
@@ -206,28 +206,28 @@ const ServicesPage = () => {
                   you need promptly.
                 </p>
               </div>
-              <div className="bg-gray-100 rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
+              <div className="bg-gray-100 flex flex-col items-center justify-between rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
                 <h3 className="text-xl font-semibold">Competitive Rates</h3>
                 <Image
-                  src="/assets/competitive-rates.jpg"
+                  src="/assets/flexible-rate.jpg"
                   alt="Competitive rates"
                   width={500}
                   height={300}
-                  className="rounded-md"
+                  className="rounded-md max-h-[30vh] w-auto"
                 />
                 <p className="text-gray-500 dark:text-gray-400">
                   We offer some of the most competitive interest rates in the
                   industry, making our loans affordable and cost-effective.
                 </p>
               </div>
-              <div className="bg-gray-100 rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
+              <div className="bg-gray-100 flex flex-col items-center justify-between rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
                 <h3 className="text-xl font-semibold">Flexible Terms</h3>
                 <Image
                   src="/assets/flexible-terms.jpg"
                   alt="Flexible terms"
                   width={500}
                   height={300}
-                  className="rounded-md"
+                  className="rounded-md max-h-[40vh] w-auto"
                 />
                 <p className="text-gray-500 dark:text-gray-400">
                   Our loans come with flexible terms and conditions that can be
@@ -259,58 +259,58 @@ const ServicesPage = () => {
               className="grid gap-8 md:grid-cols-2 lg:grid-cols-4 mt-8"
               data-aos="fade-up"
             >
-              <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
+              <div className="bg-white flex flex-col items-center rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
                 <h3 className="text-xl font-semibold">
                   Step 1: Apply Online or USSD *347*43#
                 </h3>
                 <Image
-                  src="/assets/apply-online.jpg"
+                  src="/assets/phone-mockup.png"
                   alt="Apply online"
                   width={500}
                   height={300}
-                  className="rounded-md"
+                  className="rounded-md h-[25vh] w-auto"
                 />
                 <p className="text-gray-500 dark:text-gray-400">
                   Fill out our online application form with your details and
                   loan requirements.
                 </p>
               </div>
-              <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
+              <div className="bg-white flex flex-col items-center rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
                 <h3 className="text-xl font-semibold">Step 2: Get Approval</h3>
                 <Image
-                  src="/assets/get-approval.jpg"
+                  src="/assets/approved.png"
                   alt="Get approval"
                   width={500}
                   height={300}
-                  className="rounded-md"
+                  className="rounded-md h-[25vh] w-auto"
                 />
                 <p className="text-gray-500 dark:text-gray-400">
                   Our team will review your application and get back to you with
                   a decision promptly.
                 </p>
               </div>
-              <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
+              <div className="bg-white flex flex-col items-center rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
                 <h3 className="text-xl font-semibold">Step 3: Receive Funds</h3>
                 <Image
-                  src="/assets/receive-funds.jpg"
+                  src="/assets/received-payment.png"
                   alt="Receive funds"
                   width={500}
                   height={300}
-                  className="rounded-md"
+                  className="rounded-md h-[25vh] w-auto"
                 />
                 <p className="text-gray-500 dark:text-gray-400">
                   Once approved, the funds will be transferred to your account
                   quickly.
                 </p>
               </div>
-              <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
+              <div className="bg-white flex flex-col items-center rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
                 <h3 className="text-xl font-semibold">Step 4: Repay</h3>
                 <Image
-                  src="/assets/repay.jpg"
-                  alt="Repay"
+                  src="/assets/repayment.png"
+                  alt="Repayment"
                   width={500}
                   height={300}
-                  className="rounded-md"
+                  className="rounded-md h-[25vh] w-auto"
                 />
                 <p className="text-gray-500 dark:text-gray-400">
                   Repay the loan in easy installments as per the agreed terms.
@@ -338,45 +338,45 @@ const ServicesPage = () => {
               queries or issues you may have.
             </p>
             <div
-              className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-8"
+              className="grid gap-8 md:grid-cols-2 lg:grid-cols-2 mt-8"
               data-aos="fade-up"
             >
-              <div className="bg-gray-100 rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
+              <div className="bg-gray-100 flex flex-col items-center rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
                 <h3 className="text-xl font-semibold">24/7 Support</h3>
                 <Image
-                  src="/assets/support.jpg"
+                  src="/assets/customer-support.avif"
                   alt="Customer support"
                   width={500}
                   height={300}
-                  className="rounded-md"
+                  className="rounded-md h-[50vh] w-auto"
                 />
                 <p className="text-gray-500 dark:text-gray-400">
                   Reach out to us any time of the day for prompt assistance with
                   your loan-related queries.
                 </p>
               </div>
-              <div className="bg-gray-100 rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
+              {/* <div className="bg-gray-100 flex flex-col items-center rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
                 <h3 className="text-xl font-semibold">Dedicated Managers</h3>
                 <Image
                   src="/assets/dedicated-manager.jpg"
                   alt="Dedicated manager"
                   width={500}
                   height={300}
-                  className="rounded-md"
+                  className="rounded-md h-[50vh] w-auto"
                 />
                 <p className="text-gray-500 dark:text-gray-400">
                   Get personalized service from our dedicated loan managers who
                   will guide you through the process.
                 </p>
-              </div>
-              <div className="bg-gray-100 rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
+              </div> */}
+              <div className="bg-gray-100 flex flex-col items-center rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
                 <h3 className="text-xl font-semibold">Multiple Channels</h3>
                 <Image
-                  src="/assets/multiple-channels.jpg"
+                  src="/assets/social-media.png"
                   alt="Multiple channels"
                   width={500}
                   height={300}
-                  className="rounded-md"
+                  className="rounded-md h-[50vh] w-auto"
                 />
                 <p className="text-gray-500 dark:text-gray-400">
                   Contact us through phone, email, or live chat for quick
@@ -420,7 +420,7 @@ const ServicesPage = () => {
                 </h3>
                 <p className="text-gray-500 dark:text-gray-400">
                   The minimum cash loan amount is ₦10,000 and the maximum cash
-                  loan amount is ₦300,000.
+                  loan amount is ₦500,000.
                 </p>
               </div>
               <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">

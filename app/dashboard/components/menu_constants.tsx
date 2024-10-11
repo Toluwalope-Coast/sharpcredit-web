@@ -29,7 +29,7 @@ export const SIDENAV_ITEMS: SideNavItemGroup[] = [
         submenu: true,
         subMenuItems: [
           { title: "Loan History", path: "/dashboard/loans" },
-          { title: "New Loan", path: "/dashboard/get-a-loan" },
+          { title: "New Loan", path: "/dashboard/loan-application" },
           { title: "Loan Requests", path: "/dashboard/loan-requests" },
         ],
       },

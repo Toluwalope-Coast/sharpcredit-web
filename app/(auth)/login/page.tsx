@@ -46,9 +46,11 @@ const LoginPage: React.FC = () => {
 
       // Optionally save the token to cookies if applicable
       saveTokenToCookies(data.User.access_token);
+      console.log(data.User.access_token);
+      console.log(data.User.access_token);
 
       // Show success toast
-      toast.success("Successfully logged in!");
+      toast.success("Login Successfully!");
 
       // Redirect after successful login
       setTimeout(() => {

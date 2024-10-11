@@ -1,0 +1,118 @@
+// @/app/loan-application/page.tsx
+"use client";
+
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import TenureForm from "@/components/reuseables/Tenure";
+import LoanOffer from "@/components/reuseables/LoanOffers";
+import ApprovalComponent from "@/components/reuseables/Approval";
+import Modal from "@/components/TermsOfServiceModal";
+
+const steps = [
+  { id: 1, name: "Select Tenure" },
+  { id: 2, name: "Choose Offer" },
+  { id: 3, name: "Approval" },
+];
+
+export default function LoanApplication() {
+  const [currentStep, setCurrentStep] = useState(0);
+  const [loanNumration, setLoanNumration] = useState<any>({});
+  const [loanOffers, setLoanOffers] = useState<any>({});
+  const [showModal, setShowModal] = useState(true); // Modal visibility state
+  const router = useRouter(); // For navigation
+
+  const handlePrevStep = () => {
+    if (currentStep > 0) setCurrentStep(currentStep - 1);
+  };
+
+  const handleNextStep = () => {
+    if (currentStep < steps.length - 1) setCurrentStep(currentStep + 1);
+  };
+
+  // Function to handle the cancel action (when the user declines the terms)
+  const handleTermsDecline = () => {
+    setShowModal(false);
+    router.push("/dashboard"); // Redirect to dashboard if declined
+  };
+
+  // Function to handle the accept action (when the user accepts the terms)
+  const handleAccept = () => {
+    setShowModal(false); // Close the modal
+  };
+
+  useEffect(() => {
+    setShowModal(true); // Show modal on component mount
+  }, []);
+
+  return (
+    <section className="flex items-center justify-center h-[100vh]">
+      <div className="bg-background justify-center rounded-lg shadow-lg p-12 md:max-w-[40vw] relative z-10">
+        <nav aria-label="Progress">
+          <ol role="list" className="flex space-x-2 sm:space-x-8 space-y-0">
+            {steps.map((step, index) => (
+              <li key={step.name} className="md:flex-1">
+                <div
+                  className={`group flex w-full flex-col ${
+                    currentStep > index
+                      ? "border-red-600"
+                      : currentStep === index
+                      ? "border-red-600"
+                      : "border-gray-200"
+                  } py-2 pl-4 border-t-4 transition-colors md:pb-0 md:pl-0 md:pt-4`}
+                >
+                  <span
+                    className={`text-sm font-medium ${
+                      currentStep >= index ? "text-red-600" : "text-gray-500"
+                    }`}
+                  >
+                    {step.id}
+                  </span>
+                  <span className="text-sm font-medium">{step.name}</span>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        {currentStep === 0 && (
+          <TenureForm setLoanOffers={setLoanOffers} onNext={handleNextStep} />
+        )}
+        {currentStep === 1 && (
+          <LoanOffer
+            loanOffers={loanOffers}
+            setLoanNumration={setLoanNumration}
+            onNext={handleNextStep}
+            onPrev={handlePrevStep}
+          />
+        )}
+        {currentStep === 2 && (
+          <ApprovalComponent loanNumration={loanNumration} />
+        )}
+
+        {/* Terms of Service Modal */}
+        {showModal && (
+          <Modal title="Terms of Service" onClose={handleTermsDecline}>
+            <p>
+              Lender can obtain my data from 3rd parties, deduct my salary at
+              source, and access accounts linked to me in case of default.
+            </p>
+            <div className="flex justify-between mt-4">
+              <button
+                className="bg-gray-300 text-black py-2 px-4 rounded"
+                onClick={handleTermsDecline}
+              >
+                Cancel
+              </button>
+              <button
+                className="bg-red-600 text-white py-2 px-4 rounded"
+                onClick={handleAccept}
+              >
+                Accept
+              </button>
+            </div>
+          </Modal>
+        )}
+      </div>
+    </section>
+  );
+}

@@ -49,7 +49,7 @@ const FaqsPage = () => {
             <AccordionTrigger>How much cash can I borrow?</AccordionTrigger>
             <AccordionContent>
               The minimum cash loan amount is ₦10,000 and the maximum cash loan
-              amount is ₦300,000.
+              amount is ₦500,000.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="item-3">

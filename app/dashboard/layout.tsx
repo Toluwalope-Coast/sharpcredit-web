@@ -30,13 +30,13 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <section className="flex h-full">
+          <div className="flex h-full">
             <SideBar />
             <div className="flex flex-col h-full w-full">
               <Header />
               <PageWrapper>{children}</PageWrapper>
             </div>
-          </section>
+          </div>
         </ThemeProvider>
       </body>
     </html>

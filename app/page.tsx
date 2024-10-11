@@ -14,21 +14,27 @@ import LoadingSpinner from "@/components/reuseables/loadingSpinner";
 import { useRouter } from "next/navigation";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import { postApiRequest } from "@/lib/apiRequest";
+import { toast } from "react-toastify";
+import Modal from "@/components/TermsOfServiceModal";
+import { deleteTokenFromCookies, saveTokenToCookies } from "@/lib/cookies";
 
 // Zod schema for form validation
 const schema = z.object({
-  phoneNumber: z.number().refine((val) => val.toString().length === 10, {
-    message: "Phone Number must be exactly 10 digits",
-  }),
+  phone_number: z
+    .string()
+    .min(11, "Phone Number must be exactly 11 digits")
+    .max(11, "Phone Number must be exactly 11 digits"),
 });
 
 interface FormData {
-  phoneNumber: number;
+  phone_number: string;
 }
 
 export default function Component() {
   const router = useRouter();
   const [loading, setLoading] = useState(false); // Initialize loading state
+  const [showModal, setShowModal] = useState(false); // Modal visibility state
 
   useEffect(() => {
     AOS.init({
@@ -50,13 +56,54 @@ export default function Component() {
     resolver: zodResolver(schema),
   });
 
-  const onSubmit: SubmitHandler<FormData> = (data) => {
-    setLoading(true); // Set loading state to true when submission starts
-    console.log(data);
-    setTimeout(() => {
-      router.push("/apply-for-a-loan"); // Redirect
-      setLoading(false); // Reset loading state
-    }, 2000); // Simulating a delay of 2 seconds before redirecting
+  const onSubmit: SubmitHandler<FormData> = async (data) => {
+    setLoading(true);
+    try {
+      const response = await postApiRequest("/api/loans/borrower/verify/", {
+        phone_number: data.phone_number,
+      });
+
+      if (response.message && response.access_token) {
+        // Save token to cookies instead of localStorage
+        const tokenSaved = saveTokenToCookies(response.access_token);
+
+        if (tokenSaved) {
+          toast.success(response.message);
+          setShowModal(true); // Show modal upon successful verification
+        } else {
+          toast.error("Failed to save access token");
+        }
+      } else {
+        console.error("Verification failed", response.message);
+        toast.error(response.message || "Verification failed");
+      }
+    } catch (error) {
+      console.error("API Request Error:", error);
+      toast.error("An error occurred. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Modal actions
+  const handleAccept = () => {
+    setShowModal(false); // Close modal
+    router.push("/apply-for-a-loan");
+  };
+
+  const handleCancel = () => {
+    setShowModal(false); // Close modal
+    router.push("/"); // Redirect to homepage
+  };
+
+  const handleTermsDecline = () => {
+    const success = deleteTokenFromCookies();
+    if (success) {
+      router.push("/");
+      console.log("Token deleted successfully.");
+    } else {
+      console.error("Failed to delete the token.");
+    }
   };
 
   return (
@@ -70,7 +117,6 @@ export default function Component() {
           backgroundRepeat: "no-repeat",
           backgroundSize: "cover",
           backgroundPosition: "bottom right",
-          // clipPath: "polygon(0 0, 100% 0, 100% 48%, 40% 64%, 0 52%)",
         }}
       >
         <div className="space-y-2 md:pt-20">
@@ -120,15 +166,15 @@ export default function Component() {
               <Input
                 id="phoneNumber"
                 placeholder="Enter your phone number attached to Remita"
-                type="number"
+                type="text" // Changed to text
                 className="pl-0 rounded-none dark:bg-foreground"
-                {...register("phoneNumber", { valueAsNumber: true })} // Register the input for validation
+                {...register("phone_number")} // Registered as a string
               />
 
               {/* Display error message if exists */}
-              {errors.phoneNumber && (
+              {errors.phone_number && (
                 <span className="text-red-500 text-[12px] font-bold">
-                  {errors.phoneNumber.message}
+                  {errors.phone_number.message}
                 </span>
               )}
             </div>
@@ -139,8 +185,14 @@ export default function Component() {
               type="submit"
               disabled={loading} // Disable button while loading
             >
-              {loading ? <LoadingSpinner /> : "Apply Now"}{" "}
-              {/* Show loading text */}
+              {loading ? (
+                <span className="flex items-center">
+                  Verifying
+                  <span className="spin mx-2 w-4 h-4 border-2 border-t-2 border-white rounded-full"></span>
+                </span>
+              ) : (
+                "Apply Now"
+              )}
             </Button>
           </form>
         </div>
@@ -189,7 +241,7 @@ export default function Component() {
               <Link
                 className="inline-flex h-10 items-center justify-center rounded-md border border-[#FA0400] bg-white px-8 text-sm font-medium shadow-sm transition-colors hover:bg-gray-100 hover:text-[#FA0400] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#FA0400] disabled:pointer-events-none disabled:opacity-50 dark:border-[#296049] dark:bg-transparent dark:hover:bg-[#296049]/90 dark:hover:text-gray-50 dark:focus-visible:ring-[#296049]"
                 data-aos="fade-up"
-                href="/apply-for-loan"
+                href="/register"
               >
                 Apply Now
               </Link>
@@ -322,19 +374,35 @@ export default function Component() {
                 </div>
               </div>
             </div>
-            {/* <div className="flex flex-col justify-center space-y-4">
-              <h3 className="text-2xl font-bold leading-snug lg:text-3xl lg:leading-normal xl:text-4xl">
-                Office Locations
-              </h3>
-              <p className="text-sm font-medium leading-snug lg:text-md lg:leading-normal xl:text-xl">
-                Visit our offices to speak with our loan specialists in person.
-                We have multiple locations to serve you better. Find the nearest
-                SharpCredit office and schedule a consultation today.
-              </p>
-            </div> */}
           </div>
         </div>
       </section>
+
+      {showModal && (
+        <Modal title="Terms and Conditions" onClose={() => setShowModal(false)}>
+          <p>
+            Lender can obtain my data from 3rd parties, deduct my salary at
+            source and accounts linked to me at default.
+          </p>
+          <div className="flex justify-between mt-4">
+            <Button
+              variant="outline"
+              onClick={() => {
+                handleTermsDecline();
+                setShowModal(false);
+              }}
+            >
+              Cancel
+            </Button>
+            <Button
+              className="bg-red-600 text-white dark:bg-green-500 dark:text-black"
+              onClick={handleAccept}
+            >
+              Accept
+            </Button>
+          </div>
+        </Modal>
+      )}
     </main>
   );
 }
