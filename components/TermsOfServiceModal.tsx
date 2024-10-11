@@ -12,7 +12,7 @@ const Modal: React.FC<ModalProps> = ({ title, children, onClose }) => {
   return (
     <div className="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white rounded-lg shadow-lg w-[90%] max-w-lg p-6 relative">
-        <h2 className="text-xl font-bold mb-4">{title}</h2>
+        <h2 className="text-xl text-black font-bold mb-4">{title}</h2>
         {children}
         <button
           className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-[30px]"

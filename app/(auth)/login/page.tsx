@@ -182,10 +182,10 @@ const LoginPage: React.FC = () => {
           <p className="text-sm dark:text-gray-400">
             Forgot password?{" "}
             <Link
-              href="#"
+              href="/recover-password"
               className="text-red-500 dark:text-emerald-500 font-bold underline"
             >
-              Recover
+              Recover password
             </Link>
           </p>
         </form>

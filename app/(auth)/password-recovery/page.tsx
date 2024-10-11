@@ -6,7 +6,7 @@ import { verifyBorrower } from "@/lib/apiRequest";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-const VerifyPage: React.FC = () => {
+const PasswordRecoveryPage: React.FC = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [loading, setLoading] = useState<boolean>(true);
@@ -62,4 +62,4 @@ const VerifyPage: React.FC = () => {
   );
 };
 
-export default VerifyPage;
+export default PasswordRecoveryPage;

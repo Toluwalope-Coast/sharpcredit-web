@@ -380,7 +380,7 @@ export default function Component() {
 
       {showModal && (
         <Modal title="Terms and Conditions" onClose={() => setShowModal(false)}>
-          <p>
+          <p className="text-black">
             Lender can obtain my data from 3rd parties, deduct my salary at
             source and accounts linked to me at default.
           </p>
