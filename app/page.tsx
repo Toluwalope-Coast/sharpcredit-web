@@ -10,7 +10,6 @@ import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Mail, PhoneIcon } from "lucide-react";
 import { useEffect, useState } from "react";
-import LoadingSpinner from "@/components/reuseables/LoadingSpinner";
 import { useRouter } from "next/navigation";
 import AOS from "aos";
 import "aos/dist/aos.css";
