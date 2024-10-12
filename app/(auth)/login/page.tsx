@@ -2,7 +2,7 @@
 
 import React, { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { ToastContainer, toast } from "react-toastify";
+import { toast } from "react-toastify";
 import { postApiRequest } from "@/lib/apiRequest";
 import { saveTokenToCookies } from "@/lib/cookies";
 import { Button } from "@/components/ui/button";
@@ -59,7 +59,6 @@ const LoginPage: React.FC = () => {
 
   return (
     <main className="grid lg:grid-cols-2">
-      <ToastContainer />
       {/* Left Section */}
       <div
         className="hidden lg:flex flex-col pl-14 pr-20 justify-center w-full h-[100vh] gap-8"

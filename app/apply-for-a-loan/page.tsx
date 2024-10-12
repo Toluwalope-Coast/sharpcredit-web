@@ -33,7 +33,10 @@ export default function LoanApplication() {
       <div className="bg-background justify-center rounded-lg shadow-lg p-12 space-y-8 md:max-w-[40vw] relative z-10">
         {/* Progress steps */}
         <nav aria-label="Progress">
-          <ol role="list" className="flex space-x-2 sm:space-x-8 space-y-0">
+          <ol
+            role="list"
+            className="flex space-x-2 sm:space-x-8 pb-8 space-y-0"
+          >
             {steps.map((step, index) => (
               <li key={step.name} className="md:flex-1">
                 <div

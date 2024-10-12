@@ -41,7 +41,7 @@ export const SideBar = () => {
   };
 
   return (
-    <>
+    <div>
       <aside className={asideStyle}>
         <div className="sidebar-top relative flex items-center px-3.5 py-5 w-full justify-between">
           <Link href="/">{mounted && <SideBarLogo />}</Link>
@@ -64,6 +64,6 @@ export const SideBar = () => {
         </nav>
       </aside>
       <div className={overlayStyle} onClick={invokeToggleCollapse} />
-    </>
+    </div>
   );
 };

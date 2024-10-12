@@ -30,12 +30,11 @@ export function UserNav() {
 
   useEffect(() => {
     const fetchUserData = async () => {
-      console.log('Fetching token', token);
       try {
         if (token) {
           const data = await getSingleApiRequest("/api/borrowers_me/");
           setUserData(data);
-          console.log("This is the borrower's data:", data);
+          // console.log("This is the borrower's data:", data);
         }
       } catch (err) {
         console.error("Error fetching user data:", err);

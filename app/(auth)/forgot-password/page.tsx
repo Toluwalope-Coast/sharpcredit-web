@@ -48,7 +48,7 @@ const ForgotPasswordPage: React.FC = () => {
     <main className="grid lg:grid-cols-2">
       <ToastContainer />
       {/* Left section */}
-      <div
+      <section
         className="hidden lg:flex flex-col pl-14 pr-20 justify-center w-full h-[100vh] gap-8"
         style={{
           backgroundImage:
@@ -77,7 +77,7 @@ const ForgotPasswordPage: React.FC = () => {
           within the next 24hrs. Available to federal and state civil servants
           under the remita payroll.
         </p>
-      </div>
+      </section>
 
       {/* Right section */}
       <section className="w-full h-[100vh] flex items-center justify-center bg-background dark:bg-[#222222] overflow-hidden">
@@ -113,7 +113,7 @@ const ForgotPasswordPage: React.FC = () => {
               check your inbox folder.
             </p>
           ) : (
-            <>
+            <div>
               <div className="dark:text-foreground pt-7">
                 <div className="border-b border-gray-300 flex items-center gap-2">
                   <Mail size={22} color="#bbb" />
@@ -148,7 +148,7 @@ const ForgotPasswordPage: React.FC = () => {
                   "Reset Password"
                 )}
               </Button>
-            </>
+            </div>
           )}
 
           <p className="text-gray-500 dark:text-gray-400 text-sm">

@@ -1,3 +1,5 @@
+// @/dashboard/components/sidebar-menu-group.tsx
+
 import React from "react";
 import { SideBarMenuItem } from "./sidebar-menu-item";
 import classNames from "classnames";
@@ -14,14 +16,14 @@ const SideBarMenuGroup = ({ menuGroup }: { menuGroup: SideNavItemGroup }) => {
     }
   );
   return (
-    <>
+    <div>
       <h3 className={menuGroupTitleSyle}>
         {!toggleCollapse ? menuGroup.title : "..."}
       </h3>
-      {menuGroup.menuList?.map((item, index) => {
-        return <SideBarMenuItem key={index} item={item} />;
+      {menuGroup.menuList?.map((item) => {
+        return <SideBarMenuItem key={item.id} item={item} />;
       })}
-    </>
+    </div>
   );
 };
 

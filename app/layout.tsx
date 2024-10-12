@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/utils/theme-provider";
 import "react-toastify/ReactToastify.min.css";
 import Header from "@/components/header/header";
 import Footer from "@/components/footer/footer";
+import { BottomNav } from "@/components/BottomNav";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         >
           <Header /> {children}
           <Footer />
+          <BottomNav />
           <InternetCheck />
         </ThemeProvider>
       </body>

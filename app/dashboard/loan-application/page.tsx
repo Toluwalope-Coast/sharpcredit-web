@@ -92,7 +92,7 @@ export default function LoanApplication() {
         {/* Terms of Service Modal */}
         {showModal && (
           <Modal title="Terms of Service" onClose={handleTermsDecline}>
-            <p>
+            <p className="text-black">
               Lender can obtain my data from 3rd parties, deduct my salary at
               source, and access accounts linked to me in case of default.
             </p>

@@ -63,7 +63,10 @@ export default function TenureForm({ onNext, setLoanOffers }: TenureFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col space-y-4">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="flex flex-col space-y-3 pt-12"
+    >
       <label htmlFor="tenure" className="flex flex-col font-semibold">
         Select Tenure
       </label>

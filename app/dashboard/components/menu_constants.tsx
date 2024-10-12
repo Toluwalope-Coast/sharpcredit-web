@@ -1,3 +1,5 @@
+// @/dashboard/components/menu_constants.tsx
+
 import {
   BsEnvelope,
   BsGear,
@@ -7,12 +9,15 @@ import {
   BsQuestionCircle,
 } from "react-icons/bs";
 import { SideNavItemGroup } from "../types/type";
+import { FaHeadset } from "react-icons/fa";
 
 export const SIDENAV_ITEMS: SideNavItemGroup[] = [
   {
+    id: "1",
     title: "Dashboards",
     menuList: [
       {
+        id: "1-1",
         title: "Dashboard",
         path: "/dashboard",
         icon: <BsHouseDoor size={20} />,
@@ -20,41 +25,65 @@ export const SIDENAV_ITEMS: SideNavItemGroup[] = [
     ],
   },
   {
+    id: "2",
     title: "Manage",
     menuList: [
       {
+        id: "2-1",
         title: "Loans",
         path: "",
         icon: <BsKanban size={20} />,
         submenu: true,
         subMenuItems: [
-          { title: "Loan History", path: "/dashboard/loans" },
-          { title: "New Loan", path: "/dashboard/loan-application" },
-          { title: "Loan Requests", path: "/dashboard/loan-requests" },
+          {
+            id: "2-1-1",
+            title: "Loan History",
+            path: "/dashboard/loan-history",
+          },
+          {
+            id: "2-1-2",
+            title: "New Loan",
+            path: "/dashboard/loan-application",
+          },
+          {
+            id: "2-1-3",
+            title: "Loan Requests",
+            path: "/dashboard/loan-requests",
+          },
+          {
+            id: "2-1-4",
+            title: "My Outstanding Loans",
+            path: "/dashboard/my-outstanding-loans",
+          },
         ],
       },
+      // {
+      //   id: "2-2",
+      //   title: "Savings",
+      //   path: "/dashboard/savings",
+      //   icon: <BsListUl size={20} />,
+      // },
       {
-        title: "Savings",
-        path: "/dashboard/savings",
-        icon: <BsListUl size={20} />,
-      },
-      {
-        title: "Feedbacks",
+        id: "2-3",
+        title: "Support",
         path: "/dashboard/feedbacks",
-        icon: <BsEnvelope size={20} />,
+        icon: <FaHeadset size={20} />,
       },
     ],
   },
   {
+    id: "3",
     title: "Others",
     menuList: [
       {
+        id: "3-1",
         title: "Account",
         path: "/dashboard/account",
         icon: <BsGear size={20} />,
       },
       {
-        title: "Help",
+        id: "3-2",
+        title: "FAQ",
         path: "/help",
         icon: <BsQuestionCircle size={20} />,
       },

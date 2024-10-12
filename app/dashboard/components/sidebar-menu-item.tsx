@@ -1,3 +1,5 @@
+// @/dashboard/components/sidebar-menu-items.tsx
+
 "use client";
 import classNames from "classnames";
 import Link from "next/link";
@@ -38,7 +40,7 @@ export const SideBarMenuItem: React.FC<SideBarMenuItemProps> = ({ item }) => {
   });
 
   return (
-    <>
+    <div>
       {item.submenu ? (
         <div className="min-w-[18px]">
           <Link
@@ -50,7 +52,7 @@ export const SideBarMenuItem: React.FC<SideBarMenuItemProps> = ({ item }) => {
           >
             <div className="min-w-[20px]">{item.icon}</div>
             {!toggleCollapse && (
-              <>
+              <div className="flex items-center gap-2">
                 <span className="ml-3 text-base leading-6 font-semibold cursor-pointer">
                   {item.title}
                 </span>
@@ -59,15 +61,15 @@ export const SideBarMenuItem: React.FC<SideBarMenuItemProps> = ({ item }) => {
                     subMenuOpen ? "rotate-90" : ""
                   } ml-auto stroke-2 text-xs`}
                 />
-              </>
+              </div>
             )}
           </Link>
           {subMenuOpen && !toggleCollapse && (
             <div className="bg-sidebar-muted border-l-4">
               <div className="grid gap-y-2 leading-5 py-3">
-                {item.subMenuItems?.map((subItem, idx) => (
+                {item.subMenuItems?.map((subItem) => (
                   <Link
-                    key={idx}
+                    key={subItem.id} // Use subItem.id for key
                     href={subItem.path}
                     className={`${navMenuDropdownItem} ${
                       subItem.path === pathname
@@ -95,6 +97,6 @@ export const SideBarMenuItem: React.FC<SideBarMenuItemProps> = ({ item }) => {
           )}
         </Link>
       )}
-    </>
+    </div>
   );
 };

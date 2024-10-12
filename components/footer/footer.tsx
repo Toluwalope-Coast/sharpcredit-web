@@ -11,7 +11,7 @@ const Footer = () => {
   const path = usePathname();
 
   return (
-    <>
+    <div>
       {!disableNavWithFooter.includes(path) && (
         <footer className="m-4 rounded-md bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90%">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 py-8 md:py-16 px-8">
@@ -100,7 +100,7 @@ const Footer = () => {
           </div>
         </footer>
       )}
-    </>
+    </div>
   );
 };
 
