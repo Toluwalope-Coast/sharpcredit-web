@@ -5,8 +5,8 @@ import InternetCheck from "@/utils/internetCheck";
 import { ThemeProvider } from "@/utils/theme-provider";
 import "react-toastify/ReactToastify.min.css";
 import { BottomNav } from "@/components/BottomNav";
-import Footer from "@/components/footer/Footer";
-import Header from "@/components/header/Header";
+import Header from "@/components/Header/Header";
+import Footer from "@/components/Footer/Footer";
 
 const poppins = Poppins({
   subsets: ["latin"],
