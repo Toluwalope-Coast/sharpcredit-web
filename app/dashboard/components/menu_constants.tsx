@@ -66,7 +66,7 @@ export const SIDENAV_ITEMS: SideNavItemGroup[] = [
       {
         id: "2-3",
         title: "Support",
-        path: "/dashboard/supports",
+        path: "/dashboard/support",
         icon: <FaHeadset size={20} />,
       },
     ],

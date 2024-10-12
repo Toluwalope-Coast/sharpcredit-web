@@ -8,10 +8,13 @@ import { SIDENAV_ITEMS } from "./menu_constants";
 import { X } from "lucide-react";
 import Link from "next/link";
 import { IoLogOutOutline } from "react-icons/io5";
+import { useRouter } from "next/navigation";
+import { deleteTokenFromCookies } from "@/lib/cookies";
 
 export const SideBar = () => {
   const [mounted, setMounted] = useState(false);
   const { toggleCollapse, invokeToggleCollapse } = useSideBarToggle();
+  const router = useRouter(); // Use the router for redirecting
 
   const asideStyle = classNames(
     "sidebar rounded-2xl overflow-y-auto m-2 overflow-x-auto fixed bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% h-[97vh] shadow-sm shadow-slate-500/40 transition duration-300 ease-in-out z-[99999]",
@@ -31,14 +34,11 @@ export const SideBar = () => {
     }
   );
 
-  const navVariants = {
-    open: { opacity: 1, x: 0 },
-    closed: { opacity: 0, x: "-100%" },
-  };
-
-  const overlayVariants = {
-    open: { opacity: 0.7, display: "block" },
-    closed: { opacity: 0, transitionEnd: { display: "none" } },
+  const handleLogout = () => {
+    const tokenDeleted = deleteTokenFromCookies();
+    if (tokenDeleted) {
+      router.push("/login"); // Redirect to the login page after token deletion
+    }
   };
 
   return (
@@ -62,7 +62,13 @@ export const SideBar = () => {
               <SideBarMenuGroup key={idx} menuGroup={item} />
             ))}
           </div>
-          <IoLogOutOutline />
+          <button
+            className="text-white absolute bottom-8 left-4 flex items-center gap-2 hover:font-semibold"
+            onClick={handleLogout} // Call handleLogout when clicked
+          >
+            <IoLogOutOutline size={25} />
+            <span className="text-lg">Logout</span>
+          </button>
         </nav>
       </aside>
       <div className={overlayStyle} onClick={invokeToggleCollapse} />
