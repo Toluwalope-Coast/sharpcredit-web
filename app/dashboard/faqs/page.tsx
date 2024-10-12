@@ -9,10 +9,10 @@ const FaqsPage = () => {
   return (
     <main>
       <section className="text-center">
-        <h1 className="text-3xl font-bold tracking-tighter text-white sm:text-4xl md:text-5xl lg:text-6xl/none">
+        <h1 className="text-3xl font-bold tracking-tighter text-black dark:text-white sm:text-4xl md:text-5xl lg:text-6xl/none">
           FAQs
         </h1>
-        <p className="mx-auto max-w-[700px] text-gray-200 md:text-xl">
+        <p className="mx-auto max-w-[700px] text-gray-500 md:text-xl">
           Frequently Asked Questions
         </p>
       </section>

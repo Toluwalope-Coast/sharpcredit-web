@@ -66,7 +66,7 @@ export const SIDENAV_ITEMS: SideNavItemGroup[] = [
       {
         id: "2-3",
         title: "Support",
-        path: "/dashboard/feedbacks",
+        path: "/dashboard/supports",
         icon: <FaHeadset size={20} />,
       },
     ],
@@ -84,7 +84,7 @@ export const SIDENAV_ITEMS: SideNavItemGroup[] = [
       {
         id: "3-2",
         title: "FAQ",
-        path: "/help",
+        path: "/dashboard/faqs",
         icon: <BsQuestionCircle size={20} />,
       },
     ],

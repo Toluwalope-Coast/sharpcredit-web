@@ -7,6 +7,7 @@ import { useSideBarToggle } from "../hooks/use-sidebar-toggle";
 import { SIDENAV_ITEMS } from "./menu_constants";
 import { X } from "lucide-react";
 import Link from "next/link";
+import { IoLogOutOutline } from "react-icons/io5";
 
 export const SideBar = () => {
   const [mounted, setMounted] = useState(false);
@@ -44,7 +45,7 @@ export const SideBar = () => {
     <div>
       <aside className={asideStyle}>
         <div className="sidebar-top relative flex items-center px-3.5 py-5 w-full justify-between">
-          <Link href="/">{mounted && <SideBarLogo />}</Link>
+          <Link href="/dashboard">{mounted && <SideBarLogo />}</Link>
           <h3
             className={classNames(
               "pr-4 font-bold text-2xl min-w-max text-sidebar-foreground sm:hidden",
@@ -61,6 +62,7 @@ export const SideBar = () => {
               <SideBarMenuGroup key={idx} menuGroup={item} />
             ))}
           </div>
+          <IoLogOutOutline />
         </nav>
       </aside>
       <div className={overlayStyle} onClick={invokeToggleCollapse} />
