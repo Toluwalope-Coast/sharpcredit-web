@@ -142,14 +142,14 @@ export default function Component() {
             alt="cash and coin"
             width={150}
             height={150}
-            className="absolute top-8 right-[18rem] md:right-[20rem] md:h-[200px] md:w-[200px]"
+            className="absolute top-8 right-[2rem] md:right-[20rem] md:h-[200px] md:w-[200px]"
           />
           <Image
             src="/assets/stack-money-gold-coins-3d-cartoon-style-icon-coins-with-dollar-sign-wad-cash-currency-flat-vector-illustration-wealth-investment-success-savings-economy-profit-concept.png"
             alt="cash and coin"
             width={100}
             height={100}
-            className="absolute top-[8rem] left-[18rem] md:right-[20rem] md:h-[200px] md:w-[200px]"
+            className="absolute top-[8rem] left-[2rem] md:right-[20rem] md:h-[200px] md:w-[200px]"
           />
         </div>
 

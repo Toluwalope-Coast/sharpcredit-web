@@ -114,34 +114,12 @@ export default function Header() {
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            {isLoggedIn === null ? (
-              <Button className="hidden md:inline-flex" variant="outline">
-                Loading...
-              </Button>
-            ) : isLoggedIn ? (
-              <div className="space-x-2">
-                <Link
-                  href="/dashboard"
-                  className="hidden items-center h-9 px-4 py-2 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 lg:inline-flex rounded-md"
-                >
-                  Dashboard <ArrowRight size={20} />
-                </Link>
-                <Button
-                  className="hidden lg:inline-flex h-9"
-                  variant="outline"
-                  onClick={handleLogout}
-                >
-                  Logout
-                </Button>
-              </div>
-            ) : (
-              <Link
-                href={applyNowLink}
-                className="hidden items-center h-9 px-4 py-2 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 lg:inline-flex rounded-md"
-              >
-                Get Started <ArrowRight size={20} />
-              </Link>
-            )}
+            <Link
+              href={applyNowLink}
+              className="hidden items-center h-9 px-4 py-2 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 lg:inline-flex rounded-md"
+            >
+              Get Started <ArrowRight size={20} />
+            </Link>
 
             <ModeToggle />
             <Button
@@ -175,31 +153,13 @@ export default function Header() {
                   scrolled={scrolled}
                 />
               ))}
-              {isLoggedIn ? (
-                <Link
-                  href="/dashboard"
-                  className="flex items-center w-32 px-4 py-3 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 rounded-md"
-                >
-                  Dashboard <ArrowRight size={20} />
-                </Link>
-              ) : (
-                <Link
-                  href={applyNowLink}
-                  className="flex items-center w-32 px-4 py-3 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 rounded-md"
-                >
-                  Get Started <ArrowRight size={20} />
-                </Link>
-              )}
-              {isLoggedIn ? (
-                <Link
-                  href="/"
-                  className="flex items-center w-32 px-4 py-3 text-sm font-bold bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 rounded-md"
-                >
-                  Logout <ArrowRight size={20} />
-                </Link>
-              ) : (
-                ""
-              )}
+
+              <Link
+                href={applyNowLink}
+                className="flex items-center w-32 px-4 py-3 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 rounded-md"
+              >
+                Get Started <ArrowRight size={20} />
+              </Link>
             </div>
             {isOpen && (
               <X

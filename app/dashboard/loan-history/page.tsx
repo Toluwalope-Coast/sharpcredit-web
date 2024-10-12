@@ -203,9 +203,7 @@ const LoanPage = () => {
       <Card>
         <CardHeader>
           <CardTitle>All Loans</CardTitle>
-          <CardDescription>
-            View a list of all loans in the system.
-          </CardDescription>
+          <CardDescription>View my complete loan history.</CardDescription>
         </CardHeader>
         <CardContent>
           <DataTable data={loanData} columns={columns} />

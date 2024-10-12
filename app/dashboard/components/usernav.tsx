@@ -59,8 +59,8 @@ export function UserNav() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-          <Avatar className="h-10 w-10">
-            <AvatarImage src="/avatars/02.png" alt="" />
+          <Avatar className="h-8 w-8">
+            <AvatarImage src="/avatars/02.png" alt="" className="w-10" />
             <AvatarFallback>
               {userData.first_name[0]}
               {userData.last_name[0]}

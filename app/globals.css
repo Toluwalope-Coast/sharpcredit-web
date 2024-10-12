@@ -302,9 +302,21 @@ button:hover {
 .morphism {
   background: rgba(255, 255, 255, 0.3);
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(12.4px);
+  backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(12.4px);
   border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.bottom-morphism {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(12.4px);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark-bottom-morphism {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(12.4px);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 @keyframes spin {
