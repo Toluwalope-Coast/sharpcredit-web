@@ -9,8 +9,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
-import { getSingleApiRequest } from "@/lib/apiRequest"; // Your get API function
-import LoadingSpinner from "@/components/reuseables/LoadingSpinner";
+import { getSingleApiRequest } from "@/lib/apiRequest";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 // Zod schema for form validation
 const schema = z.object({
