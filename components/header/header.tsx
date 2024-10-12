@@ -103,7 +103,7 @@ export default function Header() {
               SharpCredit
             </span>
           </Link>
-          <nav className="hidden space-x-7 md:flex text-[18px]">
+          <nav className="hidden space-x-7 lg:flex text-[18px]">
             {navLinks.map((link, index) => (
               <HeaderLink
                 key={index}
@@ -122,12 +122,12 @@ export default function Header() {
               <div className="space-x-2">
                 <Link
                   href="/dashboard"
-                  className="hidden items-center h-9 px-4 py-2 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 md:inline-flex rounded-md"
+                  className="hidden items-center h-9 px-4 py-2 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 lg:inline-flex rounded-md"
                 >
                   Dashboard <ArrowRight size={20} />
                 </Link>
                 <Button
-                  className="hidden md:inline-flex h-9"
+                  className="hidden lg:inline-flex h-9"
                   variant="outline"
                   onClick={handleLogout}
                 >
@@ -137,7 +137,7 @@ export default function Header() {
             ) : (
               <Link
                 href={applyNowLink}
-                className="hidden items-center h-9 px-4 py-2 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 md:inline-flex rounded-md"
+                className="hidden items-center h-9 px-4 py-2 text-sm font-medium bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% text-white focus:ring-offset-2 lg:inline-flex rounded-md"
               >
                 Get Started <ArrowRight size={20} />
               </Link>
@@ -145,7 +145,7 @@ export default function Header() {
 
             <ModeToggle />
             <Button
-              className="md:hidden border-0"
+              className="lg:hidden border-0"
               size="icon"
               variant="outline"
               onClick={() => setIsOpen((isOpen) => !isOpen)}
@@ -164,9 +164,9 @@ export default function Header() {
             initial={false}
             animate={isOpen ? "open" : "closed"}
             variants={navVariants}
-            className="fixed top-0 left-0 z-[1100] w-[80vw] h-full bg-gray-300 dark:bg-gray-700 dark:bg-opacity-20 dark:backdrop-blur-md bg-opacity-[0.95] backdrop-blur-3xl md:hidden"
+            className="fixed top-0 left-0 z-[1100] w-[80vw] h-full bg-gray-300 dark:bg-gray-700 dark:bg-opacity-20 dark:backdrop-blur-md bg-opacity-[0.95] backdrop-blur-3xl lg:hidden"
           >
-            <div className="flex flex-col p-12 pr-32 h-full w-48 space-y-4">
+            <div className="flex flex-col p-12 pr-32 h-full w-48 space-y-4 text-red-500 dark:text-white">
               {navLinks.map((link, index) => (
                 <HeaderLink
                   key={index}

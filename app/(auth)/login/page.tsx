@@ -3,14 +3,14 @@
 import React, { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
-import { postApiRequest } from "@/lib/apiRequest"; // Import the postApiRequest function
+import { postApiRequest } from "@/lib/apiRequest";
 import { saveTokenToCookies } from "@/lib/cookies";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
 import Image from "next/image";
 import { Eye, EyeOff, Lock, Phone } from "lucide-react";
-import "react-toastify/dist/ReactToastify.css";
+// import "react-toastify/dist/ReactToastify.css";
 import { ModeToggle } from "@/utils/modeToggler";
 import { FaArrowCircleLeft } from "react-icons/fa";
 
@@ -35,29 +35,22 @@ const LoginPage: React.FC = () => {
     setLoading(true);
 
     try {
-      // Call postApiRequest instead of fetch directly
       const data = await postApiRequest("/api/login/", {
         phone_number,
         password,
       });
 
-      // Log the response data
-      console.log("Response data:", data);
-
-      // Optionally save the token to cookies if applicable
+      // Optionally save the token to cookies
       saveTokenToCookies(data.User.access_token);
-      console.log(data.User.access_token);
-      console.log(data.User.access_token);
 
-      // Show success toast
+      // Show success toast and redirect
       toast.success("Login Successfully!");
-
-      // Redirect after successful login
       setTimeout(() => {
         router.push("/dashboard");
       }, 500);
     } catch (error: any) {
       console.error("Login error:", error.message);
+      setErrors({ general: error.message || "Failed to login" });
       toast.error(error.message || "Failed to login");
     } finally {
       setLoading(false);
@@ -66,6 +59,7 @@ const LoginPage: React.FC = () => {
 
   return (
     <main className="grid lg:grid-cols-2">
+      {/* Left Section */}
       <div
         className="hidden lg:flex flex-col pl-14 pr-20 justify-center w-full h-[100vh] gap-8"
         style={{
@@ -96,12 +90,15 @@ const LoginPage: React.FC = () => {
           civil servants under the remita payroll.
         </p>
       </div>
+
+      {/* Login Form Section */}
       <section className="w-full h-[100vh] flex items-center justify-center bg-background dark:bg-[#222222] overflow-hidden">
         <form
           onSubmit={handleLogin}
           className="space-y-4 shadow-xl lg:shadow-none mx-auto min-w-[90vw] md:min-w-[35vw] p-10 rounded-md dark:bg-[#272727]"
           aria-label="login-form"
         >
+          {/* Mobile Logo */}
           <Link href="/" aria-label="homepage">
             <div className="flex lg:hidden items-center justify-center p-4 rounded-md text-white font-bold text-2xl gap-2 bg-gradient-to-r from-orange-300 via-orange-400 to-red-600 dark:from-indigo-500 dark:via-sky-500 dark:to-emerald-500">
               <Image
@@ -113,6 +110,8 @@ const LoginPage: React.FC = () => {
               <p>Sharp Credit</p>
             </div>
           </Link>
+
+          {/* Welcome Text */}
           <div className="space-y-2">
             <h1 className="text-3xl font-bold dark:text-foreground">
               Welcome back!
@@ -124,6 +123,8 @@ const LoginPage: React.FC = () => {
               </span>
             </p>
           </div>
+
+          {/* Phone Number Input */}
           <div className="dark:text-foreground pt-7">
             <div className="border-b border-gray-300 flex items-center gap-2">
               <Phone size={22} color="#bbb" />
@@ -134,6 +135,9 @@ const LoginPage: React.FC = () => {
                 placeholder="Phone number"
                 required
                 type="tel"
+                autoComplete="tel"
+                inputMode="tel"
+                aria-label="phone number"
                 className="border-b-0 border-gray-300 bg-transparent"
               />
             </div>
@@ -141,6 +145,8 @@ const LoginPage: React.FC = () => {
               <p className="text-red-500">{errors.phone_number}</p>
             )}
           </div>
+
+          {/* Password Input */}
           <div className="dark:text-foreground">
             <div className="border-b border-gray-300 flex items-center gap-2">
               <Lock size={22} color="#bbb" />
@@ -151,6 +157,8 @@ const LoginPage: React.FC = () => {
                 placeholder="Password"
                 required
                 type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
+                aria-label="password"
                 className="border-b-0 border-gray-300 bg-transparent"
               />
               {showPassword ? (
@@ -158,12 +166,14 @@ const LoginPage: React.FC = () => {
                   size={22}
                   onClick={togglePasswordVisibility}
                   className="cursor-pointer"
+                  aria-label="hide password"
                 />
               ) : (
                 <Eye
                   size={22}
                   onClick={togglePasswordVisibility}
                   className="cursor-pointer"
+                  aria-label="show password"
                 />
               )}
             </div>
@@ -171,27 +181,44 @@ const LoginPage: React.FC = () => {
               <p className="text-red-500">{errors.password}</p>
             )}
           </div>
+
+          {/* General Error */}
           {errors.general && <p className="text-red-500">{errors.general}</p>}
+
+          {/* Submit Button */}
           <Button
             type="submit"
             disabled={loading}
             className="w-full primary-button dark:bg-emerald-500"
           >
-            {loading ? "Logging in..." : "Login"}
+            {loading ? (
+              <span className="flex items-center">
+                Logging in{" "}
+                <span className="spin mx-2 w-4 h-4 border-2 border-t-2 border-white rounded-full"></span>
+              </span>
+            ) : (
+              "Login"
+            )}
           </Button>
+
+          {/* Forgot Password Link */}
           <p className="text-sm dark:text-gray-400">
             Forgot password?{" "}
             <Link
-              href="/recover-password"
+              href="/forgot-password"
               className="text-red-500 dark:text-emerald-500 font-bold underline"
             >
               Recover password
             </Link>
           </p>
         </form>
+
+        {/* Footer */}
         <p className="text-[10px] fixed bottom-8 left-14 text-white pt-6 font-light">
           © 2024 Sharp Credit. All rights reserved.
         </p>
+
+        {/* Mode Toggle */}
         <div className="fixed left-14 top-8">
           <ModeToggle />
         </div>
