@@ -10,9 +10,10 @@ export const disableNavWithFooter = [
   "/dashboard/account",
   "/dashboard/loan-requests",
   "/dashboard/settings",
-  "/dashboard/help",
-  "/dashboard/feedback",
+  "/dashboard/faqs",
+  "/dashboard/support",
   "/dashboard/loans/get-a-loan",
   "/dashboard/loans",
+  "/dashboard/my-outstanding-loans",
   "/dashboard/not-found",
 ];
