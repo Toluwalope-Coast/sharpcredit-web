@@ -9,7 +9,7 @@ import {
   Card,
 } from "@/components/ui/card";
 import { getAllApiRequest } from "@/lib/apiRequest"; // Function for API request
-import LoadingSpinner from "@/components/reuseables/loadingSpinner";
+import LoadingSpinner from "@/components/reuseables/LoadingSpinner";
 import { toast } from "react-toastify";
 import { getTokenFromCookies } from "@/lib/cookies";
 import { formatDateTime } from "@/utils/dateTimeUtility";

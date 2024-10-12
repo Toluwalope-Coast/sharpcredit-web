@@ -10,12 +10,12 @@ import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Mail, PhoneIcon } from "lucide-react";
 import { useEffect, useState } from "react";
-import LoadingSpinner from "@/components/reuseables/loadingSpinner";
+import LoadingSpinner from "@/components/reuseables/LoadingSpinner";
 import { useRouter } from "next/navigation";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { postApiRequest } from "@/lib/apiRequest";
-import { toast } from "react-toastify";
+import { ToastContainer, toast } from "react-toastify";
 import Modal from "@/components/TermsOfServiceModal";
 import { deleteTokenFromCookies, saveTokenToCookies } from "@/lib/cookies";
 
@@ -108,6 +108,7 @@ export default function Component() {
 
   return (
     <main>
+      <ToastContainer />
       {/* Loan Application Section */}
       <section
         className="container w-full lg:h-[100vh] bg-white gap-16 md:gap-24 xl:gap-32 flex flex-col lg:flex-row text-center lg:text-left items-center justify-center space-y-4 md:pt-16 pt-28"

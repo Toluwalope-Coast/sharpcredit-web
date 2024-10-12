@@ -198,12 +198,7 @@ export default function Header() {
                   Logout <ArrowRight size={20} />
                 </Link>
               ) : (
-                <Link
-                  href="/login"
-                  className="flex items-center w-32 px-4 py-3 text-sm font-bold bg-white shadow-lg text-red-500 focus:ring-offset-2 rounded-md"
-                >
-                  Login <ArrowRight size={20} />
-                </Link>
+                ""
               )}
             </div>
             {isOpen && (

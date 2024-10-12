@@ -2,7 +2,7 @@
 
 import React, { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { toast } from "react-toastify";
+import { ToastContainer, toast } from "react-toastify";
 import { postApiRequest } from "@/lib/apiRequest";
 import { saveTokenToCookies } from "@/lib/cookies";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import Link from "next/link";
 import Image from "next/image";
 import { Eye, EyeOff, Lock, Phone } from "lucide-react";
-import "react-toastify/dist/ReactToastify.css";
+import "react-toastify/dist/ReactToastify.min.css";
 import { ModeToggle } from "@/utils/modeToggler";
 import { FaArrowCircleLeft } from "react-icons/fa";
 
@@ -59,6 +59,7 @@ const LoginPage: React.FC = () => {
 
   return (
     <main className="grid lg:grid-cols-2">
+      <ToastContainer />
       {/* Left Section */}
       <div
         className="hidden lg:flex flex-col pl-14 pr-20 justify-center w-full h-[100vh] gap-8"

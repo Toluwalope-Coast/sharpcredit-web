@@ -4,7 +4,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { toast } from "react-toastify";
+import { ToastContainer, toast } from "react-toastify";
 import { getSingleApiRequest } from "@/lib/apiRequest";
 import { deleteTokenFromCookies, getTokenFromCookies } from "@/lib/cookies";
 import Link from "next/link";
@@ -51,6 +51,7 @@ export default function ApprovalComponent({
 
   return (
     <div className="space-y-3">
+      <ToastContainer />
       <p>
         <strong>Loan Amount:</strong>{" "}
         {loanNumration.principal_amount.toLocaleString()}

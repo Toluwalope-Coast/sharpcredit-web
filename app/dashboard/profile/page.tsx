@@ -7,7 +7,7 @@ import { z } from "zod";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState, useEffect } from "react";
-import LoadingSpinner from "@/components/reuseables/loadingSpinner";
+import LoadingSpinner from "@/components/reuseables/LoadingSpinner";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { getSingleApiRequest } from "@/lib/apiRequest"; // Your get API function

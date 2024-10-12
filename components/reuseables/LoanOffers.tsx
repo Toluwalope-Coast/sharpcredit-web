@@ -3,7 +3,7 @@
 "use client";
 import { useForm } from "react-hook-form";
 import { postApiRequest } from "@/lib/apiRequest";
-import { toast } from "react-toastify";
+import { ToastContainer, toast } from "react-toastify";
 import { getTokenFromCookies } from "@/lib/cookies";
 import { useState } from "react";
 
@@ -74,6 +74,7 @@ export default function LoanOffer({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="">
+      <ToastContainer />
       <fieldset>
         <legend className="font-semibold mb-4">Choose Loan Amount</legend>
 
