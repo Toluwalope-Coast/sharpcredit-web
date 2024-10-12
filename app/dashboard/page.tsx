@@ -9,18 +9,15 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Overview } from "./components/overview";
-import { RecentSales } from "./components/recent-sales";
-import LoanPage from "./loan-history/page";
 import { getTokenFromCookies } from "@/lib/cookies";
 import { useEffect, useState } from "react";
 import { getAllApiRequest } from "@/lib/apiRequest";
 import { toast } from "react-toastify";
-import LoadingSpinner from "@/components/reuseables/LoadingSpinner";
 import { Badge } from "@/components/ui/badge";
 import { formatDateTime } from "@/utils/dateTimeUtility";
 import { DataTable } from "./components/ui/custom/data-table";
 import { SlRefresh } from "react-icons/sl";
+import LoadingSpinner from "@/components/reuseables/LoadingSpinner";
 
 // Define column configuration for DataTable
 const columns = [
