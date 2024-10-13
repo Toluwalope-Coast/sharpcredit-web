@@ -4,6 +4,7 @@ import { ThemeProvider } from "@/utils/theme-provider";
 import { SideBar } from "./components/sidebar";
 import Header from "./components/header";
 import PageWrapper from "./components/pagewrapper";
+import { BottomNav } from "@/components/BottomNav";
 
 const karla = Karla({
   weight: ["200", "300", "400", "500", "600", "700", "800"],
@@ -35,6 +36,7 @@ export default function RootLayout({
             <div className="flex flex-col h-full w-full">
               <Header />
               <PageWrapper>{children}</PageWrapper>
+              <BottomNav />
             </div>
           </main>
         </ThemeProvider>

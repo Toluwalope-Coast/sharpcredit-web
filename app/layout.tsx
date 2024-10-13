@@ -4,7 +4,6 @@ import "./globals.css";
 import InternetCheck from "@/utils/internetCheck";
 import { ThemeProvider } from "@/utils/theme-provider";
 import "react-toastify/ReactToastify.min.css";
-import { BottomNav } from "@/components/BottomNav";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -34,7 +33,6 @@ export default function RootLayout({ children }: RootLayoutProps) {
         >
           <Header /> {children}
           <Footer />
-          <BottomNav />
           <InternetCheck />
         </ThemeProvider>
       </body>
