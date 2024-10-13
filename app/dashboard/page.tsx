@@ -2,6 +2,7 @@
 
 "use client";
 
+import { useRouter } from "next/navigation"; // Use router for redirection
 import {
   Card,
   CardContent,
@@ -13,11 +14,17 @@ import { getTokenFromCookies } from "@/lib/cookies";
 import { useEffect, useState } from "react";
 import { getAllApiRequest } from "@/lib/apiRequest";
 import { toast } from "react-toastify";
-import { Badge } from "@/components/ui/badge";
-import { formatDateTime } from "@/utils/dateTimeUtility";
+import LoadingSpinner from "./components/LoadingSpinner";
 import { DataTable } from "./components/ui/custom/data-table";
 import { SlRefresh } from "react-icons/sl";
-import LoadingSpinner from "./components/LoadingSpinner";
+import { formatDateTime } from "@/utils/dateTimeUtility";
+import { Badge } from "@/components/ui/badge";
+import * as JWT from "jwt-decode";
+
+// Token payload interface to decode token expiration
+interface JwtPayload {
+  exp: number;
+}
 
 // Define column configuration for DataTable
 const columns = [
@@ -155,36 +162,60 @@ const getBadgeVariant = (status: string) => {
   }
 };
 
+// Helper function to check if the token is expired
+const isTokenExpired = (token: string): boolean => {
+  const decoded: JwtPayload = JWT.jwtDecode(token);
+  const currentTime = Math.floor(Date.now() / 1000);
+  return decoded.exp < currentTime;
+};
+
 export default function Home() {
   const [loading, setLoading] = useState<boolean>(false);
   const [loanData, setLoanData] = useState<any[]>([]);
   const [loanCount, setLoanCount] = useState<number>(0);
   const [error, setError] = useState<string | null>(null);
   const token = getTokenFromCookies();
+  const router = useRouter(); // For navigation
 
-  // Fetch loan data
   useEffect(() => {
     const fetchData = async () => {
-      if (!token) {
-        throw new Error("No token found. User must be logged in.");
+      // Check if the user is logged in (you can also use sessionStorage)
+      const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+
+      if (!token || !isLoggedIn) {
+        toast.error("Please log in.");
+        router.push("/login"); // Redirect to login if no token or not logged in
+        return;
       }
-      setLoading(true);
-      setError(null);
+
+      // Check if the token has expired
+      if (isTokenExpired(token)) {
+        toast.error("Session expired. Please log in again.");
+        localStorage.removeItem("isLoggedIn"); // Clear login state
+        router.push("/login"); // Redirect to login if token is expired
+        return;
+      }
+
       try {
+        setLoading(true);
+        setError(null);
+
+        // If the token is valid, fetch loan data from the API
         const data = await getAllApiRequest("/api/loans/me/", token);
-        setLoanData(data.slice(0, 5)); // Take only the first 5 rows
-        setLoanCount(data.length); // Assuming data is an array of loans, store total count
+        setLoanData(data.slice(0, 5)); // Show only the first 5 records
+        setLoanCount(data.length); // Store total count of loans
       } catch (error) {
         console.error("Failed to fetch loan data:", error);
-        setError("Failed to load loan data");
-        toast.error("Failed to load loan data");
+        setError("Failed to load loan data. Please log in.");
+        toast.error("Failed to load loan data.");
+        router.push("/login"); // Redirect if fetching fails
       } finally {
         setLoading(false);
       }
     };
 
     fetchData();
-  }, [token]);
+  }, [token, router]);
 
   if (loading) {
     return (
@@ -264,14 +295,6 @@ export default function Home() {
           </Card>
         </div>
         <div className="grid gap-4 grid-cols-1 lg:grid-cols-7">
-          {/* <Card className="lg:col-span-4">
-            <CardHeader>
-              <CardTitle>Overview</CardTitle>
-            </CardHeader>
-            <CardContent className="pl-2">
-              <Overview />
-            </CardContent>
-          </Card> */}
           <Card className="lg:col-span-7">
             <CardHeader>
               <CardTitle>Recent Loans</CardTitle>

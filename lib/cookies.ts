@@ -8,19 +8,25 @@ import { parse, serialize } from "cookie";
  * @returns {boolean} - Returns true if the token was successfully saved, false otherwise.
  */
 export const saveTokenToCookies = (token: string): boolean => {
-  if (typeof document === "undefined") return false; // Ensure this only runs on the client side
+  try {
+    if (typeof document === "undefined") return false; // Ensure this only runs on the client side
 
-  // Serialize the token and set the cookie
-  const serializedToken = serialize("token", encodeURIComponent(token), {
-    httpOnly: false, // Accessible from JavaScript
-    secure: process.env.NODE_ENV !== "development", // Secure in production
-    sameSite: "strict", // Enforce strict same-site policy
-    maxAge: 60 * 60 * 24 * 7, // 1 week duration
-    path: "/", // Set cookie available site-wide
-  });
+    // Serialize the token and set the cookie
+    const serializedToken = serialize("token", encodeURIComponent(token), {
+      httpOnly: false, // Accessible from JavaScript
+      secure: process.env.NODE_ENV !== "development", // Secure in production
+      sameSite: "strict", // Enforce strict same-site policy
+      maxAge: 60 * 60 * 24 * 7, // 1 week duration
+      path: "/", // Set cookie available site-wide
+    });
 
-  document.cookie = serializedToken;
-  return true;
+    // Set the cookie on the document
+    document.cookie = serializedToken;
+    return true;
+  } catch (error) {
+    console.error("Failed to save token to cookies:", error);
+    return false;
+  }
 };
 
 // Function to get a token from cookies

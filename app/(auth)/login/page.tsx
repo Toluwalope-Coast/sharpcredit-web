@@ -35,25 +35,37 @@ const LoginPage: React.FC = () => {
     setLoading(true);
 
     try {
+      // Make API request to login the user
       const data = await postApiRequest("/api/login/", {
         phone_number,
         password,
       });
 
-      // Optionally save the token to cookies
-      saveTokenToCookies(data.User.access_token);
+      // Assuming the token is in `data.User.access_token`
+      const token = data.User.access_token;
 
-      // Show success toast and redirect
-      toast.success("Login Successfully!");
+      // Save the token to cookies or localStorage
+      saveTokenToCookies(token);
+
+      // Set a flag in localStorage to indicate the user is logged in
+      localStorage.setItem("isLoggedIn", "true");
+
+      // Show success toast and redirect to the dashboard after login
+      toast.success("Login Successful!");
+
       setTimeout(() => {
-        router.push("/dashboard");
+        router.push("/dashboard"); // Navigate to the dashboard
       }, 500);
     } catch (error: any) {
       console.error("Login error:", error.message);
+
+      // Set error message for the user
       setErrors({ general: error.message || "Failed to login" });
+
+      // Show error toast
       toast.error(error.message || "Failed to login");
     } finally {
-      setLoading(false);
+      setLoading(false); // Stop loading spinner
     }
   };
 
