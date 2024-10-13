@@ -63,7 +63,7 @@ export const SideBar = () => {
             ))}
           </div>
           <button
-            className="text-white absolute bottom-8 left-4 flex items-center gap-2 hover:font-semibold"
+            className="text-white absolute bottom-12 left-4 flex items-center gap-2 hover:font-semibold"
             onClick={handleLogout} // Call handleLogout when clicked
           >
             <IoLogOutOutline size={25} />

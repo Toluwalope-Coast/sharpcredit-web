@@ -19,7 +19,8 @@ import { DataTable } from "./components/ui/custom/data-table";
 import { SlRefresh } from "react-icons/sl";
 import { formatDateTime } from "@/utils/dateTimeUtility";
 import { Badge } from "@/components/ui/badge";
-import * as JWT from "jwt-decode";
+import { jwtDecode } from "jwt-decode";
+import { getTokenExpiryInDays } from "@/utils/tokenExpiry";
 
 // Token payload interface to decode token expiration
 interface JwtPayload {
@@ -164,7 +165,7 @@ const getBadgeVariant = (status: string) => {
 
 // Helper function to check if the token is expired
 const isTokenExpired = (token: string): boolean => {
-  const decoded: JwtPayload = JWT.jwtDecode(token);
+  const decoded: JwtPayload = jwtDecode(token);
   const currentTime = Math.floor(Date.now() / 1000);
   return decoded.exp < currentTime;
 };
@@ -179,7 +180,6 @@ export default function Home() {
 
   useEffect(() => {
     const fetchData = async () => {
-      // Check if the user is logged in (you can also use sessionStorage)
       const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
 
       if (!token || !isLoggedIn) {
@@ -188,8 +188,9 @@ export default function Home() {
         return;
       }
 
-      // Check if the token has expired
-      if (isTokenExpired(token)) {
+      // Check if the token has expired using the utility function
+      const daysUntilExpiry = getTokenExpiryInDays(token);
+      if (daysUntilExpiry === 0) {
         toast.error("Session expired. Please log in again.");
         localStorage.removeItem("isLoggedIn"); // Clear login state
         router.push("/login"); // Redirect to login if token is expired
