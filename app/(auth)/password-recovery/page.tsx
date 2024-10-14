@@ -116,7 +116,7 @@ const PasswordRecoveryPage: React.FC = () => {
 // Fallback component to be shown while loading
 const FallbackLoader = () => (
   <div className="flex justify-center items-center min-h-screen">
-    <p>Loading, please wait...</p>
+    <p>Verifying, please wait...</p>
   </div>
 );
 
