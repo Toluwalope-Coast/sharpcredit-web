@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ModeToggle } from "@/utils/modeToggler";
 import { signUpSchema } from "@/lib/zodDefinition";
-import { postApiRequest, sendPasswordResetLink } from "@/lib/apiRequest";
+import { emailPasswordResetLink, postApiRequest } from "@/lib/apiRequest";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/ReactToastify.min.css";
 
@@ -107,7 +107,7 @@ const SignUpPage: React.FC = () => {
 
   const handleResendActivationLink = async () => {
     try {
-      await sendPasswordResetLink(formData.email);
+      await emailPasswordResetLink(formData.email);
       setCountdown(180);
       setShowResend(false);
       setPending(true);
