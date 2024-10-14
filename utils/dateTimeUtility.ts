@@ -1,4 +1,4 @@
-// utils/dateTimeUtils.ts
+// @/utils/dateTimeUtils.ts
 
 export const formatDateTime = (dateString: string | Date): string => {
   const date = new Date(dateString);

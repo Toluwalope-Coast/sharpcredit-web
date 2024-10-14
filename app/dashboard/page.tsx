@@ -1,5 +1,3 @@
-// @/dashboard/pages.tsx
-
 "use client";
 
 import { useRouter } from "next/navigation";
@@ -19,15 +17,9 @@ import { DataTable } from "./components/ui/custom/data-table";
 import { SlRefresh } from "react-icons/sl";
 import { formatDateTime } from "@/utils/dateTimeUtility";
 import { Badge } from "@/components/ui/badge";
-import { jwtDecode } from "jwt-decode";
 import { getTokenExpiryInDays } from "@/utils/tokenExpiry";
 
-// Token payload interface to decode token expiration
-interface JwtPayload {
-  exp: number;
-}
-
-// Define column configuration for DataTable
+// Define column configuration for DataTable with default values
 const columns = [
   {
     accessorKey: "id",
@@ -36,6 +28,7 @@ const columns = [
   {
     accessorKey: "phone_number",
     header: "Phone Number",
+    cell: (info: any) => info.getValue() || "N/A", // Default for missing phone numbers
   },
   {
     accessorKey: "principal_amount",
@@ -44,11 +37,12 @@ const columns = [
       new Intl.NumberFormat("en-NG", {
         style: "currency",
         currency: "NGN",
-      }).format(info.getValue()),
+      }).format(info.getValue() || 0), // Default to 0 if undefined
   },
   {
     accessorKey: "tenure",
     header: "Tenure",
+    cell: (info: any) => info.getValue() || "N/A", // Default value for missing tenure
   },
   {
     accessorKey: "interest_amount",
@@ -57,7 +51,7 @@ const columns = [
       new Intl.NumberFormat("en-NG", {
         style: "currency",
         currency: "NGN",
-      }).format(info.getValue()),
+      }).format(info.getValue() || 0), // Default to 0 if undefined
   },
   {
     accessorKey: "processing_fee",
@@ -66,14 +60,14 @@ const columns = [
       new Intl.NumberFormat("en-NG", {
         style: "currency",
         currency: "NGN",
-      }).format(info.getValue()),
+      }).format(info.getValue() || 0), // Default to 0 if undefined
   },
   {
     accessorKey: "disbursement_status",
     header: "Disbursement Status",
     cell: (info: any) => (
-      <Badge variant={getBadgeVariant(info.getValue())}>
-        {info.getValue()}
+      <Badge variant={getBadgeVariant(info.getValue() || "N/A")}>
+        {info.getValue() || "N/A"} {/* Default status */}
       </Badge>
     ),
   },
@@ -81,30 +75,30 @@ const columns = [
     accessorKey: "status",
     header: "Status",
     cell: (info: any) => (
-      <Badge variant={getBadgeVariant(info.getValue())}>
-        {info.getValue()}
+      <Badge variant={getBadgeVariant(info.getValue() || "N/A")}>
+        {info.getValue() || "N/A"} {/* Default status */}
       </Badge>
     ),
   },
   {
     accessorKey: "disbursement_date",
     header: "Disbursement Date",
-    cell: (info: any) => formatDateTime(info.getValue()),
+    cell: (info: any) =>
+      info.getValue() ? formatDateTime(info.getValue()) : "N/A", // Check if value exists, otherwise return "N/A"
   },
   {
     accessorKey: "mandate_reference",
     header: "Mandate Reference",
+    cell: (info: any) => info.getValue() || "N/A", // Default for missing references
   },
   {
     accessorKey: "repayment_amount",
     header: "Repayment Amount",
     cell: (info: any) =>
-      info.getValue()
-        ? new Intl.NumberFormat("en-NG", {
-            style: "currency",
-            currency: "NGN",
-          }).format(info.getValue())
-        : "N/A",
+      new Intl.NumberFormat("en-NG", {
+        style: "currency",
+        currency: "NGN",
+      }).format(info.getValue() || 0), // Default to 0 if undefined
   },
   {
     accessorKey: "total_repayment_amount",
@@ -113,16 +107,18 @@ const columns = [
       new Intl.NumberFormat("en-NG", {
         style: "currency",
         currency: "NGN",
-      }).format(info.getValue()),
+      }).format(info.getValue() || 0), // Default to 0 if undefined
   },
   {
     accessorKey: "repayment_frequency",
     header: "Repayment Frequency",
+    cell: (info: any) => info.getValue() || "N/A", // Default frequency
   },
   {
     accessorKey: "repayment_date",
     header: "Repayment Date",
-    cell: (info: any) => formatDateTime(info.getValue()),
+    cell: (info: any) =>
+      info.getValue() ? formatDateTime(info.getValue()) : "N/A", // Return "N/A" if the date is invalid or missing
   },
   {
     accessorKey: "total_outstanding_amount",
@@ -131,35 +127,38 @@ const columns = [
       new Intl.NumberFormat("en-NG", {
         style: "currency",
         currency: "NGN",
-      }).format(info.getValue()),
+      }).format(info.getValue() || 0), // Default to 0 if undefined
   },
   {
     accessorKey: "last_installment_date",
     header: "Last Installment Date",
-    cell: (info: any) => formatDateTime(info.getValue()),
+    cell: (info: any) =>
+      info.getValue() ? formatDateTime(info.getValue()) : "N/A", // Default to "N/A" if date is not available
   },
   {
     accessorKey: "created_at",
     header: "Created Date",
-    cell: (info: any) => formatDateTime(info.getValue()),
+    cell: (info: any) =>
+      info.getValue() ? formatDateTime(info.getValue()) : "N/A", // Handle missing date
   },
   {
     accessorKey: "updated_at",
     header: "Updated Date",
-    cell: (info: any) => formatDateTime(info.getValue()),
+    cell: (info: any) =>
+      info.getValue() ? formatDateTime(info.getValue()) : "N/A", // Return "N/A" for missing or invalid dates
   },
 ];
 
 const getBadgeVariant = (status: string) => {
-  switch (status.toLowerCase()) {
+  switch ((status || "").toLowerCase()) {
     case "processing":
-      return "warning"; // Orange for processing
+      return "warning";
     case "active":
-      return "success"; // Green for active
+      return "success";
     case "rejected":
-      return "danger"; // Red for rejected
+      return "danger";
     default:
-      return "default"; // Default for other statuses
+      return "default";
   }
 };
 
@@ -175,47 +174,49 @@ export default function Home() {
 
   useEffect(() => {
     const fetchData = async () => {
-      const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
-
-      if (!token || !isLoggedIn) {
-        toast.error("Please log in.");
-        router.push("/login");
-        return;
-      }
-
-      const daysUntilExpiry = getTokenExpiryInDays(token);
-      if (daysUntilExpiry === 0) {
-        toast.error("Session expired. Please log in again.");
-        localStorage.removeItem("isLoggedIn");
-        router.push("/login");
-        return;
-      }
-
       try {
+        const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+        const daysUntilExpiry = token ? getTokenExpiryInDays(token) : 0;
+
+        if (!token || !isLoggedIn || daysUntilExpiry === 0) {
+          const errorMessage =
+            !token || !isLoggedIn
+              ? "Please log in."
+              : "Session expired. Please log in again.";
+          toast.error(errorMessage);
+          localStorage.removeItem("isLoggedIn");
+          router.push("/login");
+          return;
+        }
+
         setLoading(true);
         setError(null);
 
         // Fetch loan data
-        const data = await getAllApiRequest("/api/loans/me/", token);
-        setLoanData(data.slice(0, 5)); // Show only the first 5 records
+        const loanData = await getAllApiRequest("/api/loans/me/", token);
+        setLoanData(loanData.slice(0, 5)); // Default to 5 records
 
         // Fetch latest loan history
         const loanHistoryResponse = await getAllApiRequest(
-          "/api/borrower/latest-loan-history",
+          "/api/borrower/latest-loan-history/",
           token
         );
-        setLoanHistory(loanHistoryResponse.data); // Use the `data` field from response
+        setLoanHistory(
+          loanHistoryResponse.message === "No loan history found."
+            ? { principal_amount: 0, disbursement_status: "N/A" }
+            : loanHistoryResponse.data
+        );
 
         // Fetch latest Remita Request
         const remitaRequestResponse = await getAllApiRequest(
           "/api/borrower/latest-maximum-eligible-offer",
           token
         );
-        setRemitaRequest(remitaRequestResponse?.data); // Use the `data` field from response
+        setRemitaRequest(remitaRequestResponse?.data || null);
       } catch (error) {
-        console.error("Failed to fetch loan data:", error);
-        setError("Failed to load loan data. Please log in.");
-        toast.error("Failed to load loan data.");
+        console.error("Error fetching data:", error);
+        setError("Failed to load data. Please try again later.");
+        toast.error("Failed to load data.");
         router.push("/login");
       } finally {
         setLoading(false);
@@ -223,7 +224,7 @@ export default function Home() {
     };
 
     fetchData();
-  }, [token, router, remitaRequest]);
+  }, [token, router]);
 
   const handleRefreshMaximumOffer = async () => {
     try {
@@ -231,10 +232,10 @@ export default function Home() {
       const response = await getSingleApiRequest(
         "/api/borrower/latest-maximum-eligible-offer"
       );
-      setRemitaRequest(response?.data); // Update the state with new data
-      toast.success("New Maximum eligible offer refreshed successfully.");
+      setRemitaRequest(response?.data);
+      toast.success("Maximum eligible offer refreshed.");
     } catch (error) {
-      console.error("Failed to refresh maximum eligible offer:", error);
+      console.error("Failed to refresh offer:", error);
       toast.error("Failed to refresh maximum eligible offer.");
     } finally {
       setLoadingSpin(false);
@@ -270,8 +271,8 @@ export default function Home() {
               </CardTitle>
               <SlRefresh
                 size={20}
-                className={`cursor-pointer ${loadingSpin ? "spin" : ""}`} // Add spin class if loading
-                onClick={handleRefreshMaximumOffer} // Add click handler
+                className={`cursor-pointer ${loadingSpin ? "spin" : ""}`}
+                onClick={handleRefreshMaximumOffer}
               />
             </CardHeader>
             <CardContent>
@@ -282,13 +283,13 @@ export default function Home() {
                       minimumFractionDigits: 2,
                       maximumFractionDigits: 2,
                     })
-                  : "N/A"}
+                  : "0"}
               </div>
               <p className="text-xs text-muted-foreground">Amount</p>
             </CardContent>
           </Card>
 
-          {/* Updated Latest Loan Request Card */}
+          {/* Loan Request Card */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
@@ -299,14 +300,14 @@ export default function Home() {
               <div className="text-2xl font-bold">
                 <span className="text-[1.35rem]">&#x20A6;</span>
                 {loanHistory?.principal_amount
-                  ? Number(loanHistory.principal_amount).toLocaleString(
+                  ? Number(loanHistory?.principal_amount).toLocaleString(
                       "en-NG",
                       {
                         minimumFractionDigits: 2,
                         maximumFractionDigits: 2,
                       }
                     )
-                  : "N/A"}
+                  : "0"}
               </div>
               <p className="text-xs text-muted-foreground">Amount</p>
             </CardContent>
@@ -345,7 +346,7 @@ export default function Home() {
                         maximumFractionDigits: 2,
                       }
                     )
-                  : "N/A"}
+                  : "0"}
               </div>
               <p className="text-xs text-muted-foreground">Amount</p>
             </CardContent>
