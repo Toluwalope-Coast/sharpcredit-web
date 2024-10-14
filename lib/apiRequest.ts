@@ -280,7 +280,7 @@ interface VerifyBorrowerResponse {
 export const verifyBorrower = async (email: string, otp: string) => {
   try {
     const response = await postApiRequest(
-      "/api/borrowers/password-recovery/verify-otp/",
+      "/api/borrowers/password-recovery/verify-otp",
       { otp, email }
     );
 
