@@ -30,10 +30,10 @@
 
 "use client";
 
+import { Suspense, useEffect, useState } from "react";
 import { postApiRequest } from "@/lib/apiRequest";
 import { getTokenFromCookies, saveTokenToCookies } from "@/lib/cookies";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/ReactToastify.min.css";
 
@@ -113,4 +113,20 @@ const PasswordRecoveryPage: React.FC = () => {
   );
 };
 
-export default PasswordRecoveryPage;
+// Fallback component to be shown while loading
+const FallbackLoader = () => (
+  <div className="flex justify-center items-center min-h-screen">
+    <p>Loading, please wait...</p>
+  </div>
+);
+
+// Suspense-wrapped component
+const PasswordRecoveryWrapper: React.FC = () => {
+  return (
+    <Suspense fallback={<FallbackLoader />}>
+      <PasswordRecoveryPage />
+    </Suspense>
+  );
+};
+
+export default PasswordRecoveryWrapper;
