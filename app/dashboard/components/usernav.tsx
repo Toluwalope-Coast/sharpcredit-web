@@ -22,6 +22,7 @@ export function UserNav() {
     first_name: string;
     last_name: string;
     email: string;
+    profile_image?: string | null; // Adding profile_image field
   } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -34,7 +35,6 @@ export function UserNav() {
         if (token) {
           const data = await getSingleApiRequest("/api/borrowers_me/");
           setUserData(data);
-          // console.log("This is the borrower's data:", data);
         }
       } catch (err) {
         console.error("Error fetching user data:", err);
@@ -60,11 +60,19 @@ export function UserNav() {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-8 w-8 rounded-full">
           <Avatar className="h-8 w-8">
-            <AvatarImage src="/avatars/02.png" alt="" className="w-10" />
-            <AvatarFallback>
-              {userData.first_name[0]}
-              {userData.last_name[0]}
-            </AvatarFallback>
+            {/* Check if profile_image exists, otherwise fallback to initials */}
+            {userData.profile_image ? (
+              <AvatarImage
+                src={userData.profile_image} // Display uploaded image
+                alt="Profile Picture"
+                className="w-10"
+              />
+            ) : (
+              <AvatarFallback>
+                {userData.first_name[0]}
+                {userData.last_name[0]}
+              </AvatarFallback>
+            )}
           </Avatar>
         </Button>
       </DropdownMenuTrigger>

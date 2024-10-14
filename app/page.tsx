@@ -127,7 +127,7 @@ export default function Component() {
     const success = deleteTokenFromCookies();
     if (success) {
       router.push("/");
-      console.log("Token deleted successfully.");
+      // console.log("Token deleted successfully.");
     } else {
       console.error("Failed to delete the token.");
     }

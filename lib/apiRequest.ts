@@ -270,37 +270,38 @@ export const emailPasswordResetLink = async (email: string): Promise<any> => {
   }
 };
 
-// Define the type for the response
-interface VerifyBorrowerResponse {
-  success: boolean;
-  message?: string;
-}
+// // Define the type for the response
+// interface VerifyBorrowerResponse {
+//   success: boolean;
+//   message?: string;
+// }
 
-// Define the verifyBorrower function
-export const verifyBorrower = async (email: string, otp: string) => {
-  try {
-    const response = await postApiRequest(
-      "/api/borrowers/password-recovery/verify-otp",
-      { otp, email }
-    );
+// // Define the verifyBorrower function
+// export const verifyBorrower = async (email: string, otp: string) => {
+//   try {
+//     console.log(`This is the otp: ${otp} and email: ${email}`);
+//     const response = await postApiRequest(
+//       "/api/borrowers/password-recovery/verify-otp",
+//       { otp, email }
+//     );
 
-    // Check the raw response for errors
-    if (!response) {
-      const errorData = await response.json();
-      console.error("Error response from server:", errorData); // Log the error response
-      if (errorData.detail === "Token expired") {
-        throw new Error("Token expired");
-      }
-      throw new Error(errorData.detail || "Verification failed");
-    }
+//     // Check the raw response for errors
+//     if (!response) {
+//       const errorData = await response.json();
+//       console.error("Error response from server:", errorData); // Log the error response
+//       if (errorData.detail === "Token expired") {
+//         throw new Error("Token expired");
+//       }
+//       throw new Error(errorData.detail || "Verification failed");
+//     }
 
-    // Parse the JSON response
-    const data = await response.json();
-    console.log("Server response data:", data); // Log the server response
+//     // Parse the JSON response
+//     const data = await response.json();
+//     console.log("Server response data:", data); // Log the server response
 
-    return data.isVerified;
-  } catch (error) {
-    console.error("Error during verification:", error); // Log the error
-    throw error; // Rethrow to handle in the calling function
-  }
-};
+//     return data.isVerified;
+//   } catch (error) {
+//     console.error("Error during verification:", error); // Log the error
+//     throw error; // Rethrow to handle in the calling function
+//   }
+// };

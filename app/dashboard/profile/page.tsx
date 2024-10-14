@@ -11,6 +11,9 @@ import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { getSingleApiRequest } from "@/lib/apiRequest";
 import LoadingSpinner from "../components/LoadingSpinner";
+import Image from "next/image";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { storage } from "@/utils/firebase";
 
 // Zod schema for form validation
 const schema = z.object({
@@ -77,7 +80,7 @@ export default function ProfilePage() {
   const onSubmit: SubmitHandler<FormData> = async (data) => {
     setLoading(true);
     try {
-      console.log("Profile data to submit:", data);
+      // console.log("Profile data to submit:", data);
       // Here you would send the updated profile data to the server
       // For example, using a PUT or PATCH request:
       // await updateProfileData(data);
@@ -86,6 +89,30 @@ export default function ProfilePage() {
       toast.error("Failed to update profile. Please try again.");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleFileChange = async (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const storageRef = ref(storage, `profile_pictures/${file.name}`);
+
+    try {
+      // Upload file to Firebase Storage
+      const snapshot = await uploadBytes(storageRef, file);
+      toast.success("Image uploaded successfully!");
+
+      // Get the download URL after the upload
+      const downloadURL = await getDownloadURL(snapshot.ref);
+      console.log("File available at", downloadURL);
+
+      // You can now use the downloadURL, e.g., to update the user's profile picture
+    } catch (error) {
+      console.error("Upload failed:", error);
+      toast.error("Image upload failed. Please try again.");
     }
   };
 
@@ -101,11 +128,27 @@ export default function ProfilePage() {
     <main className="relative w-full flex justify-start max-h-[100vh]">
       <section className="flex flex-col rounded-lg py-8 w-full max-w-lg md:max-w-md md:px-8 md:w-96 sm:px-4">
         <h3 className="font-extrabold pb-8">Profile</h3>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <Input
-            type="file"
-            className="userImage w-[15vw] h-[15vh] rounded-[999px]"
-          />
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="space-y-4 flex flex-col items-center"
+        >
+          <label htmlFor="profile-picture-upload">
+            <Image
+              src="/assets/noavatar.png"
+              alt="Profile Picture"
+              width={150}
+              height={150}
+              className="rounded-full cursor-pointer"
+            />
+            <input
+              id="profile-picture-upload"
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={handleFileChange} // Add your handler for file changes
+            />
+          </label>
+
           {/* Remita Customer ID Field */}
           <div className="flex items-center gap-2">
             <Label htmlFor="name">Remita ID:</Label>

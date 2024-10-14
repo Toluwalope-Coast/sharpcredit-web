@@ -3,7 +3,7 @@
 import React, { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ToastContainer, toast } from "react-toastify";
-import { postApiRequest } from "@/lib/apiRequest"; // Import the postApiRequest function
+import { postApiRequest } from "@/lib/apiRequest";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
@@ -13,7 +13,9 @@ import "react-toastify/ReactToastify.min.css";
 import { ModeToggle } from "@/utils/modeToggler";
 import { FaArrowCircleLeft } from "react-icons/fa";
 import { TbEyeClosed } from "react-icons/tb";
+import { deleteTokenFromCookies, getTokenFromCookies } from "@/lib/cookies";
 
+// Define the form error interface
 interface LoginFormErrors {
   newPassword?: string;
   confirmPassword?: string;
@@ -29,18 +31,21 @@ const CreateNewPasswordPage: React.FC = () => {
   const [errors, setErrors] = useState<LoginFormErrors>({});
   const router = useRouter();
 
-  const togglePasswordVisibility = () => setShowPassword(!showPassword);
+  // Toggle password visibility
+  const togglePasswordVisibility = () => setShowPassword((prev) => !prev);
   const toggleConfirmPasswordVisibility = () =>
-    setShowConfirmPassword(!showConfirmPassword);
+    setShowConfirmPassword((prev) => !prev);
 
+  // Password validation regex
   const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[$/@%#!&?\\]).+$/;
 
+  // Validate form inputs
   const validateForm = () => {
     const newErrors: LoginFormErrors = {};
 
     if (!passwordRegex.test(newPassword)) {
       newErrors.newPassword =
-        "Password must start with a capital letter, include a number, and a symbol (e.g., $, /, , @, %, #, !, &, ?).";
+        "Password must start with a capital letter, include a number, and a symbol (e.g., $, /, @, %, #, !, &, ?).";
     }
 
     if (newPassword !== confirmPassword) {
@@ -51,32 +56,33 @@ const CreateNewPasswordPage: React.FC = () => {
     return Object.keys(newErrors).length === 0;
   };
 
+  // Handle form submission
+  // Handle form submission
   const handleNewPassword = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (!validateForm()) return;
+
     setLoading(true);
-
-    if (!validateForm()) {
-      setLoading(false);
-      return;
-    }
-
     try {
-      // Retrieve the token from localStorage
-      const token = localStorage.getItem("resetPasswordToken");
+      const token = getTokenFromCookies();
 
       if (!token) {
         throw new Error("Token not found. Please verify OTP again.");
       }
 
-      const data = await postApiRequest("/api/create-new-password/", {
-        newPassword,
-        token, // Pass the token stored in localStorage
-      });
+      const payload = {
+        new_password: newPassword,
+        confirm_password: confirmPassword,
+        token, // Pass the token in the body instead of the headers
+      };
+
+      await postApiRequest("/api/borrowers/password-reset/", payload); // Token is now in the body
 
       toast.success("Password created successfully!");
 
-      // Clear token after password is successfully created
-      localStorage.removeItem("resetPasswordToken");
+      // Delete token from cookies after successful password reset
+      deleteTokenFromCookies();
 
       setTimeout(() => {
         router.push("/dashboard");
@@ -93,13 +99,10 @@ const CreateNewPasswordPage: React.FC = () => {
     <main className="flex">
       <ToastContainer />
       <div
-        className="hidden lg:flex flex-col pl-14 pr-20 justify-center w-full h-[100vh] gap-8"
+        className="hidden lg:flex flex-col pl-14 pr-20 justify-center w-full h-[100vh] gap-8 bg-cover bg-bottom-right"
         style={{
           backgroundImage:
             "radial-gradient(circle, rgba(0,0,0,0), rgba(0,0,0,0.3)), url('/assets/coins.jpg')",
-          backgroundRepeat: "no-repeat",
-          backgroundSize: "cover",
-          backgroundPosition: "bottom right",
         }}
       >
         <Link href="/" className="flex gap-2 items-center text-white">
@@ -117,16 +120,14 @@ const CreateNewPasswordPage: React.FC = () => {
           </h1>
         </div>
         <p className="text-white text-[1rem] font-extralight text-justify w-[33vw]">
-          Get instant access to instant cash loans for emergency and personal
-          loans within the next 24hrs. Service is available to federal and state
-          civil servants under the remita payroll.
+          Get instant access to emergency and personal loans within the next
+          24hrs for federal and state civil servants under the Remita payroll.
         </p>
       </div>
-      <section className="w-full h-[100vh] flex items-center justify-center bg-background dark:bg-[#222222] overflow-hidden">
+      <section className="w-full h-[100vh] flex items-center justify-center bg-background dark:bg-[#222222]">
         <form
           onSubmit={handleNewPassword}
-          className="space-y-4 shadow-xl lg:shadow-none mx-auto min-w-[90vw] md:min-w-[35vw] p-10 rounded-md dark:bg-[#272727]"
-          aria-label="create-new-password-form"
+          className="space-y-4 shadow-xl lg:shadow-none mx-auto w-[90vw] md:w-[35vw] p-10 rounded-md dark:bg-[#272727]"
         >
           <Link href="/" aria-label="homepage">
             <div className="flex lg:hidden items-center justify-center p-4 rounded-md text-white font-bold text-2xl gap-2 bg-gradient-to-r from-orange-300 via-orange-400 to-red-600 dark:from-indigo-500 dark:via-sky-500 dark:to-emerald-500">
@@ -139,6 +140,7 @@ const CreateNewPasswordPage: React.FC = () => {
               <p>Sharp Credit</p>
             </div>
           </Link>
+
           <div className="space-y-2">
             <h1 className="text-3xl font-bold dark:text-foreground">
               Create New Password
@@ -148,69 +150,28 @@ const CreateNewPasswordPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="dark:text-foreground">
-            <div className="border-b border-gray-300 flex items-center gap-2">
-              <Lock size={22} color="#bbb" />
-              <Input
-                id="new-password"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="New Password"
-                required
-                type={showPassword ? "text" : "password"}
-                className="border-b-0 border-gray-300 bg-transparent"
-              />
-              {showPassword ? (
-                <Eye
-                  size={22}
-                  onClick={togglePasswordVisibility}
-                  className="cursor-pointer"
-                />
-              ) : (
-                <TbEyeClosed
-                  size={22}
-                  onClick={togglePasswordVisibility}
-                  className="cursor-pointer"
-                />
-              )}
-            </div>
-            {errors.newPassword && (
-              <p className="text-red-500">{errors.newPassword}</p>
-            )}
-          </div>
+          <PasswordInput
+            label="New Password"
+            id="new-password"
+            value={newPassword}
+            onChange={setNewPassword}
+            showPassword={showPassword}
+            togglePasswordVisibility={togglePasswordVisibility}
+            error={errors.newPassword}
+          />
 
-          <div className="dark:text-foreground">
-            <div className="border-b border-gray-300 flex items-center gap-2">
-              <Lock size={22} color="#bbb" />
-              <Input
-                id="confirm-password"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Confirm New Password"
-                required
-                type={showPassword ? "text" : "password"}
-                className="border-b-0 border-gray-300 bg-transparent"
-              />
-              {showConfirmPassword ? (
-                <Eye
-                  size={22}
-                  onClick={toggleConfirmPasswordVisibility}
-                  className="cursor-pointer"
-                />
-              ) : (
-                <TbEyeClosed
-                  size={22}
-                  onClick={toggleConfirmPasswordVisibility}
-                  className="cursor-pointer"
-                />
-              )}
-            </div>
-            {errors.confirmPassword && (
-              <p className="text-red-500">{errors.confirmPassword}</p>
-            )}
-          </div>
+          <PasswordInput
+            label="Confirm New Password"
+            id="confirm-password"
+            value={confirmPassword}
+            onChange={setConfirmPassword}
+            showPassword={showConfirmPassword}
+            togglePasswordVisibility={toggleConfirmPasswordVisibility}
+            error={errors.confirmPassword}
+          />
 
           {errors.general && <p className="text-red-500">{errors.general}</p>}
+
           <Button
             type="submit"
             disabled={loading}
@@ -218,7 +179,7 @@ const CreateNewPasswordPage: React.FC = () => {
           >
             {loading ? (
               <span className="flex items-center">
-                Creating New Password...{" "}
+                Creating New Password...
                 <span className="spin mx-2 w-4 h-4 border-2 border-t-2 border-white rounded-full"></span>
               </span>
             ) : (
@@ -226,9 +187,10 @@ const CreateNewPasswordPage: React.FC = () => {
             )}
           </Button>
         </form>
-        <p className="text-[10px] fixed bottom-8 left-14 text-white pt-6 font-light">
+
+        <footer className="fixed bottom-8 left-14 text-white font-light">
           © 2024 Sharp Credit. All rights reserved.
-        </p>
+        </footer>
         <div className="fixed left-14 top-8">
           <ModeToggle />
         </div>
@@ -236,5 +198,58 @@ const CreateNewPasswordPage: React.FC = () => {
     </main>
   );
 };
+
+// Password Input component
+interface PasswordInputProps {
+  label: string;
+  id: string;
+  value: string;
+  onChange: (value: string) => void;
+  showPassword: boolean;
+  togglePasswordVisibility: () => void;
+  error?: string;
+}
+
+const PasswordInput: React.FC<PasswordInputProps> = ({
+  label,
+  id,
+  value,
+  onChange,
+  showPassword,
+  togglePasswordVisibility,
+  error,
+}) => (
+  <div className="dark:text-foreground">
+    <label htmlFor={id} className="sr-only">
+      {label}
+    </label>
+    <div className="border-b border-gray-300 flex items-center gap-2">
+      <Lock size={22} color="#bbb" />
+      <Input
+        id={id}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={label}
+        required
+        type={showPassword ? "text" : "password"}
+        className="border-b-0 border-gray-300 bg-transparent"
+      />
+      {showPassword ? (
+        <Eye
+          size={22}
+          onClick={togglePasswordVisibility}
+          className="cursor-pointer"
+        />
+      ) : (
+        <TbEyeClosed
+          size={22}
+          onClick={togglePasswordVisibility}
+          className="cursor-pointer"
+        />
+      )}
+    </div>
+    {error && <p className="text-red-500">{error}</p>}
+  </div>
+);
 
 export default CreateNewPasswordPage;

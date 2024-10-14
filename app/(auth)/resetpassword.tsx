@@ -55,7 +55,7 @@ export default function ResetPasswordPage() {
     }
 
     // Handle form submission (e.g., API call)
-    console.log(data);
+    // console.log(data);
   };
 
   return (

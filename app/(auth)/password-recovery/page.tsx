@@ -30,29 +30,27 @@
 
 "use client";
 
+import { postApiRequest } from "@/lib/apiRequest";
+import { getTokenFromCookies, saveTokenToCookies } from "@/lib/cookies";
 import { useSearchParams, useRouter } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
-import { verifyBorrower } from "@/lib/apiRequest";
+import { useEffect, useState } from "react";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/ReactToastify.min.css";
 
-const SearchParamsComponent: React.FC = () => {
+// Component to handle email and OTP verification
+const PasswordRecoveryPage: React.FC = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const [email, setEmail] = useState<string | null>(null);
-  const [otp, setOtp] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const token = getTokenFromCookies();
 
   useEffect(() => {
-    const emailParam = searchParams.get("email");
-    const otpParam = searchParams.get("otp");
-    console.log("Email from URL:", emailParam); // Log email
-    console.log("OTP from URL:", otpParam); // Log OTP
-    setEmail(emailParam);
-    setOtp(otpParam);
+    const email = searchParams.get("email");
+    const otp = searchParams.get("otp");
 
-    if (!emailParam || !otpParam) {
+    // Check for missing email or OTP
+    if (!email || !otp) {
       const errorMessage = "Email or OTP is missing.";
       setError(errorMessage);
       setLoading(false);
@@ -60,57 +58,58 @@ const SearchParamsComponent: React.FC = () => {
       return;
     }
 
-    const verify = async () => {
+    // Function to verify the email and OTP
+    const verifyEmailAndOtp = async () => {
       try {
-        const isVerified: boolean = await verifyBorrower(emailParam, otpParam);
-        setLoading(false);
+        const response = await postApiRequest(
+          "/api/borrowers/password-recovery/verify-otp",
+          { otp, email }
+        );
 
-        if (isVerified) {
-          toast.success("Email Verified Successfully!");
+        // If OTP verification succeeds
+        if (response.message === "OTP verified successfully.") {
+          saveTokenToCookies(response.token); // Store token in cookies
+          toast.success("Email verified successfully!");
+          router.push("/create-new-password"); // Redirect to reset password
         } else {
-          const errorMessage =
-            "Verification failed. Please check your email and OTP.";
-          setError(errorMessage);
-          toast.error(errorMessage);
+          // If the server response contains a failure message
+          throw new Error(response.message || "Verification failed.");
         }
       } catch (err: any) {
-        setLoading(false);
-        console.error("Error in verification process:", err); // Log the error
+        let errorMessage = "An error occurred during verification.";
 
-        if (err.message === "Token expired") {
-          toast.error("Token expired. Please request a new one.");
-          router.push("/forgot-password"); // Redirect to forgot-password page
-        } else {
-          const errorMessage =
-            "An error occurred during verification. Please try again.";
-          setError(errorMessage);
-          toast.error(errorMessage); // Only display the toast
+        // Handle throttling error (e.g., "Request was throttled. Expected available in ... seconds.")
+        if (err.message.includes("Request was throttled")) {
+          const match = err.message.match(/(\d+) seconds/);
+          const waitTime = match ? match[1] : "a few";
+          errorMessage = `You have tried too many times. Please try again in ${waitTime} seconds.`;
+        } else if (err.message.includes("OTP has expired")) {
+          errorMessage = "Your OTP has expired. Please request a new one.";
+        } else if (err.message.includes("Invalid email or OTP")) {
+          errorMessage = "Invalid email or OTP. Please try again.";
         }
+
+        // Display the appropriate error message
+        toast.error(errorMessage);
+
+        // Redirect to the forgot-password page after showing the error
+        router.push("/forgot-password/");
       }
     };
-
-    verify();
-  }, [searchParams, router]);
+    verifyEmailAndOtp();
+  }, [searchParams, router, token]);
 
   return (
     <div className="flex justify-center items-center min-h-screen">
       <ToastContainer />
       {loading ? (
-        <p>Loading...</p>
+        <p>Verifying email...</p>
       ) : error ? (
         <p>{error}</p>
       ) : (
-        <p>Email Verified</p>
+        <p>Redirecting...</p>
       )}
     </div>
-  );
-};
-
-const PasswordRecoveryPage: React.FC = () => {
-  return (
-    <Suspense fallback={<p>Loading...</p>}>
-      <SearchParamsComponent />
-    </Suspense>
   );
 };
 

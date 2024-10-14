@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import Link from "next/link";
 import Image from "next/image";
 import { Mail } from "lucide-react";
-import { ModeToggle } from "@/utils/modeToggler";
+import { ModeToggle } from "@/utils/modeToggler"; // Ensure this is correctly imported and defined
 import { FaArrowCircleLeft } from "react-icons/fa";
 import "react-toastify/ReactToastify.min.css";
 
@@ -21,6 +21,7 @@ const ForgotPasswordPage: React.FC = () => {
   const [errors, setErrors] = useState<any>({});
   const router = useRouter();
 
+  // Countdown logic for resending the email
   useEffect(() => {
     let interval: NodeJS.Timeout | null = null;
 
@@ -39,6 +40,7 @@ const ForgotPasswordPage: React.FC = () => {
     };
   }, [emailSent, countdown]);
 
+  // Handle sending forgot password email
   const handleLogin = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
@@ -47,7 +49,7 @@ const ForgotPasswordPage: React.FC = () => {
       const data = await postApiRequest("/api/borrowers/forgot-password/", {
         email,
       });
-      console.log("Response data:", data);
+      // console.log("Response data:", data);
       toast.success("Password recovery email sent successfully!");
       setEmailSent(true); // Set emailSent to true when email is sent successfully
       setCountdown(300); // Reset the countdown to 5 minutes (300 seconds)
@@ -59,6 +61,7 @@ const ForgotPasswordPage: React.FC = () => {
     }
   };
 
+  // Handle resending the email after cooldown
   const handleResendEmail = async () => {
     try {
       const data = await postApiRequest("/api/resend_activation_email/", {
@@ -210,6 +213,7 @@ const ForgotPasswordPage: React.FC = () => {
           © 2024 Sharp Credit. All rights reserved.
         </p>
         <div className="fixed left-14 top-8">
+          {/* Ensure ModeToggle is correctly implemented */}
           <ModeToggle />
         </div>
       </section>
