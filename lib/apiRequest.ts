@@ -278,22 +278,29 @@ interface VerifyBorrowerResponse {
 
 // Define the verifyBorrower function
 export const verifyBorrower = async (email: string, otp: string) => {
-  const response = await postApiRequest(
-    "/api/borrowers/password-recovery/verify-otp",
-    {
-      email,
-      otp,
-    }
-  );
+  try {
+    const response = await postApiRequest(
+      "/api/borrowers/password-recovery/verify-otp/",
+      { otp, email }
+    );
 
-  if (!response.ok) {
-    const errorData = await response.json();
-    if (errorData.detail === "Token expired") {
-      throw new Error("Token expired");
+    // Check the raw response for errors
+    if (!response) {
+      const errorData = await response.json();
+      console.error("Error response from server:", errorData); // Log the error response
+      if (errorData.detail === "Token expired") {
+        throw new Error("Token expired");
+      }
+      throw new Error(errorData.detail || "Verification failed");
     }
-    throw new Error(errorData.detail || "Verification failed");
+
+    // Parse the JSON response
+    const data = await response.json();
+    console.log("Server response data:", data); // Log the server response
+
+    return data.isVerified;
+  } catch (error) {
+    console.error("Error during verification:", error); // Log the error
+    throw error; // Rethrow to handle in the calling function
   }
-
-  const data = await response.json();
-  return data.isVerified;
 };
