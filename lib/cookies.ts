@@ -46,13 +46,14 @@ export const getTokenFromCookies = (): string | null => {
  * Deletes the token cookie from the client-side document.
  * @returns {boolean} Returns true if the token cookie was successfully deleted, false otherwise.
  */
+
 export const deleteTokenFromCookies = (): boolean => {
   if (typeof document === "undefined") return false; // Only run on the client side
 
   // Set maxAge to -1 to remove the token cookie
   const serializedToken = serialize("token", "", {
-    httpOnly: false,
-    secure: process.env.NODE_ENV !== "development", // Secure only in production
+    httpOnly: false, // Accessible from JavaScript
+    secure: process.env.NODE_ENV !== "development", // Secure in production
     sameSite: "strict", // Same site strict policy
     maxAge: -1, // Set maxAge to negative to delete the cookie
     path: "/", // Ensure deletion applies to the whole site

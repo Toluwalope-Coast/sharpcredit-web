@@ -39,8 +39,8 @@ export const NavLink = ({
           : "opacity-75 text-black dark:text-white"
       }`}
     >
-      <Icon size={22} /> {/* Icon now properly receives the size prop */}
-      <span className="text-[8px]">{label}</span>
+      <Icon size={25} /> {/* Icon now properly receives the size prop */}
+      <span className="text-[10px]">{label}</span>
     </Link>
   );
 };

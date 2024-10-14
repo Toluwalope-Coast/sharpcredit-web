@@ -1,4 +1,3 @@
-// @/app/loan-application/page.tsx
 "use client";
 
 import { useState, useEffect } from "react";
@@ -7,6 +6,7 @@ import TenureForm from "@/components/reuseables/Tenure";
 import LoanOffer from "@/components/reuseables/LoanOffers";
 import ApprovalComponent from "@/components/reuseables/Approval";
 import Modal from "@/components/TermsOfServiceModal";
+import { getSingleApiRequest } from "@/lib/apiRequest"; // Assuming you're using this for API calls
 
 const steps = [
   { id: 1, name: "Select Tenure" },
@@ -18,7 +18,11 @@ export default function LoanApplication() {
   const [currentStep, setCurrentStep] = useState(0);
   const [loanNumration, setLoanNumration] = useState<any>({});
   const [loanOffers, setLoanOffers] = useState<any>({});
-  const [showModal, setShowModal] = useState(true); // Modal visibility state
+  const [showModal, setShowModal] = useState(false);
+  const [outstandingAmountModal, setOutstandingAmountModal] = useState(false);
+  const [outstandingRepaymentAmount, setOutstandingRepaymentAmount] =
+    useState(0);
+  const [outstandingMessage, setOutstandingMessage] = useState("");
   const router = useRouter(); // For navigation
 
   const handlePrevStep = () => {
@@ -40,8 +44,28 @@ export default function LoanApplication() {
     setShowModal(false); // Close the modal
   };
 
+  // Fetch the borrower's loan status
   useEffect(() => {
-    setShowModal(true); // Show modal on component mount
+    const checkActiveLoan = async () => {
+      try {
+        const response = await getSingleApiRequest(
+          "/api/loans/check-recent-active-loan/"
+        );
+        const { outstanding_repayment_amount, message } = response;
+        if (outstanding_repayment_amount > 0.0) {
+          setOutstandingRepaymentAmount(outstanding_repayment_amount);
+          setOutstandingMessage(message);
+          setOutstandingAmountModal(true); // Show the outstanding amount modal
+        } else {
+          setShowModal(true); // Show the terms of service modal if no active loan
+        }
+      } catch (error) {
+        console.error("Error checking active loan:", error);
+        // Handle error (optional)
+      }
+    };
+
+    checkActiveLoan();
   }, []);
 
   return (
@@ -108,6 +132,27 @@ export default function LoanApplication() {
                 onClick={handleAccept}
               >
                 Accept
+              </button>
+            </div>
+          </Modal>
+        )}
+
+        {/* Outstanding Repayment Modal */}
+        {outstandingAmountModal && (
+          <Modal
+            title="Outstanding Repayment"
+            onClose={() => setOutstandingAmountModal(false)}
+          >
+            <p className="text-black">{outstandingMessage}</p>
+            <p className="text-black">
+              Outstanding Repayment Amount: {outstandingRepaymentAmount}
+            </p>
+            <div className="flex justify-end mt-4">
+              <button
+                className="bg-red-600 text-white py-2 px-4 rounded"
+                onClick={() => setOutstandingAmountModal(false)}
+              >
+                Close
               </button>
             </div>
           </Modal>

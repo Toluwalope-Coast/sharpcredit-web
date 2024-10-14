@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, FormEvent } from "react";
+import React, { useState, FormEvent, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { ToastContainer, toast } from "react-toastify";
 import { postApiRequest } from "@/lib/apiRequest";
@@ -13,29 +13,44 @@ import { ModeToggle } from "@/utils/modeToggler";
 import { FaArrowCircleLeft } from "react-icons/fa";
 import "react-toastify/ReactToastify.min.css";
 
-interface LoginFormErrors {
-  email?: string;
-  general?: string;
-}
-
 const ForgotPasswordPage: React.FC = () => {
   const [email, setEmail] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
   const [emailSent, setEmailSent] = useState<boolean>(false);
-  const [errors, setErrors] = useState<LoginFormErrors>({});
+  const [countdown, setCountdown] = useState<number>(300); // 5 minutes countdown
+  const [errors, setErrors] = useState<any>({});
   const router = useRouter();
+
+  useEffect(() => {
+    let interval: NodeJS.Timeout | null = null;
+
+    if (emailSent && countdown > 0) {
+      interval = setInterval(() => {
+        setCountdown((prev) => prev - 1);
+      }, 1000);
+    }
+
+    if (countdown === 0 && interval) {
+      clearInterval(interval);
+    }
+
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [emailSent, countdown]);
 
   const handleLogin = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
 
     try {
-      const data = await postApiRequest("/borrowers/forgot-password/", {
+      const data = await postApiRequest("/api/borrowers/forgot-password/", {
         email,
       });
       console.log("Response data:", data);
       toast.success("Password recovery email sent successfully!");
       setEmailSent(true); // Set emailSent to true when email is sent successfully
+      setCountdown(300); // Reset the countdown to 5 minutes (300 seconds)
     } catch (error: any) {
       console.error("Login error:", error.message);
       toast.error(error.message || "Failed to send password recovery email");
@@ -44,11 +59,32 @@ const ForgotPasswordPage: React.FC = () => {
     }
   };
 
+  const handleResendEmail = async () => {
+    try {
+      const data = await postApiRequest("/api/resend_activation_email/", {
+        email,
+      });
+      toast.success("Activation email resent successfully!");
+      setCountdown(300); // Reset the countdown to 5 minutes after resend
+    } catch (error: any) {
+      toast.error("Failed to resend the activation email");
+    }
+  };
+
+  // Format the countdown as MM:SS
+  const formatCountdown = (seconds: number) => {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
+    return `${minutes.toString().padStart(2, "0")}:${remainingSeconds
+      .toString()
+      .padStart(2, "0")}`;
+  };
+
   return (
-    <main className="grid lg:grid-cols-2">
+    <main className="flex">
       <ToastContainer />
       {/* Left section */}
-      <section
+      <div
         className="hidden lg:flex flex-col pl-14 pr-20 justify-center w-full h-[100vh] gap-8"
         style={{
           backgroundImage:
@@ -77,7 +113,7 @@ const ForgotPasswordPage: React.FC = () => {
           within the next 24hrs. Available to federal and state civil servants
           under the remita payroll.
         </p>
-      </section>
+      </div>
 
       {/* Right section */}
       <section className="w-full h-[100vh] flex items-center justify-center bg-background dark:bg-[#222222] overflow-hidden">
@@ -108,10 +144,21 @@ const ForgotPasswordPage: React.FC = () => {
           </div>
 
           {emailSent ? (
-            <p className="text-green-500 text-center text-lg">
-              A password recovery email has been sent to your email. Please
-              check your inbox folder.
-            </p>
+            <div>
+              <p className="text-green-500 text-center text-lg">
+                A password recovery email has been sent to your email. Please
+                check your inbox folder.
+              </p>
+              <Button
+                onClick={handleResendEmail}
+                disabled={countdown > 0}
+                className="w-full primary-button dark:bg-emerald-500"
+              >
+                {countdown > 0
+                  ? `Resend in ${formatCountdown(countdown)}`
+                  : "Resend Activation Email"}
+              </Button>
+            </div>
           ) : (
             <div>
               <div className="dark:text-foreground pt-7">
@@ -141,7 +188,7 @@ const ForgotPasswordPage: React.FC = () => {
               >
                 {loading ? (
                   <span className="flex items-center">
-                    Sending to your email{" "}
+                    Sending...{" "}
                     <span className="mx-2 w-4 h-4 border-2 border-t-2 border-white rounded-full spin"></span>
                   </span>
                 ) : (

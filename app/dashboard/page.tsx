@@ -2,7 +2,7 @@
 
 "use client";
 
-import { useRouter } from "next/navigation"; // Use router for redirection
+import { useRouter } from "next/navigation";
 import {
   Card,
   CardContent,
@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/card";
 import { getTokenFromCookies } from "@/lib/cookies";
 import { useEffect, useState } from "react";
-import { getAllApiRequest } from "@/lib/apiRequest";
+import { getAllApiRequest, getSingleApiRequest } from "@/lib/apiRequest";
 import { toast } from "react-toastify";
 import LoadingSpinner from "./components/LoadingSpinner";
 import { DataTable } from "./components/ui/custom/data-table";
@@ -163,20 +163,15 @@ const getBadgeVariant = (status: string) => {
   }
 };
 
-// Helper function to check if the token is expired
-const isTokenExpired = (token: string): boolean => {
-  const decoded: JwtPayload = jwtDecode(token);
-  const currentTime = Math.floor(Date.now() / 1000);
-  return decoded.exp < currentTime;
-};
-
 export default function Home() {
   const [loading, setLoading] = useState<boolean>(false);
+  const [loadingSpin, setLoadingSpin] = useState<boolean>(false);
   const [loanData, setLoanData] = useState<any[]>([]);
-  const [loanCount, setLoanCount] = useState<number>(0);
+  const [loanHistory, setLoanHistory] = useState<any>(null);
+  const [remitaRequest, setRemitaRequest] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
   const token = getTokenFromCookies();
-  const router = useRouter(); // For navigation
+  const router = useRouter();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -184,16 +179,15 @@ export default function Home() {
 
       if (!token || !isLoggedIn) {
         toast.error("Please log in.");
-        router.push("/login"); // Redirect to login if no token or not logged in
+        router.push("/login");
         return;
       }
 
-      // Check if the token has expired using the utility function
       const daysUntilExpiry = getTokenExpiryInDays(token);
       if (daysUntilExpiry === 0) {
         toast.error("Session expired. Please log in again.");
-        localStorage.removeItem("isLoggedIn"); // Clear login state
-        router.push("/login"); // Redirect to login if token is expired
+        localStorage.removeItem("isLoggedIn");
+        router.push("/login");
         return;
       }
 
@@ -201,22 +195,51 @@ export default function Home() {
         setLoading(true);
         setError(null);
 
-        // If the token is valid, fetch loan data from the API
+        // Fetch loan data
         const data = await getAllApiRequest("/api/loans/me/", token);
         setLoanData(data.slice(0, 5)); // Show only the first 5 records
-        setLoanCount(data.length); // Store total count of loans
+
+        // Fetch latest loan history
+        const loanHistoryResponse = await getAllApiRequest(
+          "/api/borrower/latest-loan-history",
+          token
+        );
+        setLoanHistory(loanHistoryResponse.data); // Use the `data` field from response
+
+        // Fetch latest Remita Request
+        const remitaRequestResponse = await getAllApiRequest(
+          "/api/borrower/latest-maximum-eligible-offer",
+          token
+        );
+        setRemitaRequest(remitaRequestResponse?.data); // Use the `data` field from response
       } catch (error) {
         console.error("Failed to fetch loan data:", error);
         setError("Failed to load loan data. Please log in.");
         toast.error("Failed to load loan data.");
-        router.push("/login"); // Redirect if fetching fails
+        router.push("/login");
       } finally {
         setLoading(false);
       }
     };
 
     fetchData();
-  }, [token, router]);
+  }, [token, router, remitaRequest]);
+
+  const handleRefreshMaximumOffer = async () => {
+    try {
+      setLoadingSpin(true);
+      const response = await getSingleApiRequest(
+        "/api/borrower/latest-maximum-eligible-offer"
+      );
+      setRemitaRequest(response?.data); // Update the state with new data
+      toast.success("New Maximum eligible offer refreshed successfully.");
+    } catch (error) {
+      console.error("Failed to refresh maximum eligible offer:", error);
+      toast.error("Failed to refresh maximum eligible offer.");
+    } finally {
+      setLoadingSpin(false);
+    }
+  };
 
   if (loading) {
     return (
@@ -245,16 +268,27 @@ export default function Home() {
               <CardTitle className="text-sm font-medium">
                 Latest Maximum Eligible Offer
               </CardTitle>
-              <SlRefresh size={20} className="spin" />
+              <SlRefresh
+                size={20}
+                className={`cursor-pointer ${loadingSpin ? "spin" : ""}`} // Add spin class if loading
+                onClick={handleRefreshMaximumOffer} // Add click handler
+              />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">
-                <span className="text-[1.35rem]">&#x20A6;</span> 57,903.17
+                <span className="text-[1.35rem]">&#x20A6;</span>
+                {remitaRequest
+                  ? remitaRequest.toLocaleString("en-NG", {
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2,
+                    })
+                  : "N/A"}
               </div>
               <p className="text-xs text-muted-foreground">Amount</p>
             </CardContent>
           </Card>
 
+          {/* Updated Latest Loan Request Card */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
@@ -263,24 +297,37 @@ export default function Home() {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">
-                <span className="text-[1.35rem]">&#x20A6;</span> 23,500.37
+                <span className="text-[1.35rem]">&#x20A6;</span>
+                {loanHistory?.principal_amount
+                  ? Number(loanHistory.principal_amount).toLocaleString(
+                      "en-NG",
+                      {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      }
+                    )
+                  : "N/A"}
               </div>
               <p className="text-xs text-muted-foreground">Amount</p>
             </CardContent>
           </Card>
 
+          {/* Corrected Disbursement Status Card */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
-                Latest Loan Request
+                Latest Loan Request Status
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-xl font-bold">Disbursement Successful</div>
+              <div className="text-xl font-bold">
+                {loanHistory?.disbursement_status || "N/A"}
+              </div>
               <p className="text-xs text-muted-foreground">Status</p>
             </CardContent>
           </Card>
 
+          {/* Last Loan Monthly Repayment Card */}
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
@@ -289,12 +336,22 @@ export default function Home() {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">
-                <span className="text-[1.35rem]">&#x20A6;</span> 17,500.37
+                <span className="text-[1.35rem]">&#x20A6;</span>
+                {loanHistory?.repayment_amount
+                  ? Number(loanHistory.repayment_amount).toLocaleString(
+                      "en-NG",
+                      {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      }
+                    )
+                  : "N/A"}
               </div>
               <p className="text-xs text-muted-foreground">Amount</p>
             </CardContent>
           </Card>
         </div>
+
         <div className="grid gap-4 grid-cols-1 lg:grid-cols-7">
           <Card className="lg:col-span-7">
             <CardHeader>

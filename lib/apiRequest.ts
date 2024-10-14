@@ -29,19 +29,27 @@ export const postApiRequest = async (
     if (!response.ok) {
       const errorText = await response.text();
       console.error("Error response text:", errorText);
+
       try {
+        // Try to parse the error response as JSON
         const errorData = JSON.parse(errorText);
-        throw new Error(errorData.detail || "Failed to fetch data");
+        // Throw the error message or a default message if it's not present
+        throw new Error(
+          errorData.message || errorData.detail || "Failed to fetch data"
+        );
       } catch {
+        // If parsing fails, throw the plain text or a generic message
         throw new Error(errorText || "Failed to fetch data");
       }
     }
 
     const responseText = await response.text();
+    // Check if the response is not empty, then parse it
     const data = responseText ? JSON.parse(responseText) : {};
     return data;
   } catch (error: any) {
     console.error("API Request Error:", error.message);
+    // Rethrow the error for handling in the calling function
     throw error;
   }
 };
@@ -250,11 +258,11 @@ export const updateUser = async (
  * @param {string} email - The email address to send the password reset link to.
  * @returns {Promise<any>} A promise that resolves when the email is sent successfully.
  */
-export const sendPasswordResetLink = async (email: string): Promise<any> => {
-  const endpoint = "/resend_activation_email/";
+export const emailPasswordResetLink = async (email: string): Promise<any> => {
+  const endpoint = "/api/resend_activation_email/";
   try {
     const response = await postApiRequest(endpoint, { email });
-    toast.success("Password reset link sent to email");
+    toast.success("Activation email sent successfully.");
     return response;
   } catch (error) {
     console.error("Failed to send password reset link:", error);
@@ -269,21 +277,20 @@ interface VerifyBorrowerResponse {
 }
 
 // Define the verifyBorrower function
-export const verifyBorrower = async (
-  email: string,
-  otp: string
-): Promise<boolean> => {
-  try {
-    const endpoint = "/api/verify_email/";
-    const body = { email, otp };
-    const response: VerifyBorrowerResponse = await postApiRequest(
-      endpoint,
-      body
-    );
+export const verifyBorrower = async (email: string, otp: string) => {
+  const response = await postApiRequest("/api/verify-borrower/", {
+    email,
+    otp,
+  });
 
-    return response.success;
-  } catch (error) {
-    console.error("Verification error:", error);
-    return false;
+  if (!response.ok) {
+    const errorData = await response.json();
+    if (errorData.detail === "Token expired") {
+      throw new Error("Token expired");
+    }
+    throw new Error(errorData.detail || "Verification failed");
   }
+
+  const data = await response.json();
+  return data.isVerified;
 };

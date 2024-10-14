@@ -125,7 +125,7 @@ const SignUpPage: React.FC = () => {
   };
 
   return (
-    <main className="grid lg:grid-cols-2">
+    <main className="flex">
       <div
         className="hidden lg:flex flex-col pl-14 pr-24 justify-center w-full h-[100vh] gap-8"
         style={{

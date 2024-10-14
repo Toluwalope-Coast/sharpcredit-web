@@ -20,7 +20,6 @@ export const getTokenExpiryInDays = (token: string): number | null => {
 
     // Convert the time difference from seconds to days
     const daysUntilExpiry = timeDifference / (60 * 60 * 24); // Convert seconds to days
-    console.log(daysUntilExpiry);
     return daysUntilExpiry;
   } catch (error) {
     console.error("Error decoding token:", error);

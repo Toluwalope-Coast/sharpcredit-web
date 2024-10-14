@@ -51,7 +51,7 @@ const CreateNewPasswordPage: React.FC = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleLogin = async (e: FormEvent<HTMLFormElement>) => {
+  const handleNewPassword = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
 
@@ -61,12 +61,22 @@ const CreateNewPasswordPage: React.FC = () => {
     }
 
     try {
-      // Call postApiRequest instead of fetch directly
+      // Retrieve the token from localStorage
+      const token = localStorage.getItem("resetPasswordToken");
+
+      if (!token) {
+        throw new Error("Token not found. Please verify OTP again.");
+      }
+
       const data = await postApiRequest("/api/create-new-password/", {
         newPassword,
+        token, // Pass the token stored in localStorage
       });
 
       toast.success("Password created successfully!");
+
+      // Clear token after password is successfully created
+      localStorage.removeItem("resetPasswordToken");
 
       setTimeout(() => {
         router.push("/dashboard");
@@ -80,7 +90,7 @@ const CreateNewPasswordPage: React.FC = () => {
   };
 
   return (
-    <main className="grid lg:grid-cols-2">
+    <main className="flex">
       <ToastContainer />
       <div
         className="hidden lg:flex flex-col pl-14 pr-20 justify-center w-full h-[100vh] gap-8"
@@ -114,7 +124,7 @@ const CreateNewPasswordPage: React.FC = () => {
       </div>
       <section className="w-full h-[100vh] flex items-center justify-center bg-background dark:bg-[#222222] overflow-hidden">
         <form
-          onSubmit={handleLogin}
+          onSubmit={handleNewPassword}
           className="space-y-4 shadow-xl lg:shadow-none mx-auto min-w-[90vw] md:min-w-[35vw] p-10 rounded-md dark:bg-[#272727]"
           aria-label="create-new-password-form"
         >

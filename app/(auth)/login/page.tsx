@@ -57,20 +57,31 @@ const LoginPage: React.FC = () => {
         router.push("/dashboard"); // Navigate to the dashboard
       }, 500);
     } catch (error: any) {
-      console.error("Login error:", error.message);
+      let errorMessage = "Failed to login"; // Default error message
+
+      // Check if error response contains a message
+      if (
+        error.response &&
+        error.response.data &&
+        error.response.data.message
+      ) {
+        errorMessage = error.response.data.message;
+      } else if (error.message) {
+        errorMessage = error.message; // Fallback to generic error message
+      }
 
       // Set error message for the user
-      setErrors({ general: error.message || "Failed to login" });
+      setErrors({ general: errorMessage });
 
-      // Show error toast
-      toast.error(error.message || "Failed to login");
+      // Show error toast with the parsed message
+      toast.error(errorMessage);
     } finally {
       setLoading(false); // Stop loading spinner
     }
   };
 
   return (
-    <main className="grid lg:grid-cols-2">
+    <main className="flex">
       {/* Left Section */}
       <div
         className="hidden lg:flex flex-col pl-14 pr-20 justify-center w-full h-[100vh] gap-8"

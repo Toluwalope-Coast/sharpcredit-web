@@ -1,29 +1,23 @@
-import { useEffect, useRef } from "react";
 import { deleteTokenFromCookies } from "./cookies";
 import { useRouter } from "next/navigation";
-import { toast } from "react-toastify";
 
 export const useHandleLogout = () => {
   const router = useRouter();
-  const isMounted = useRef(true);
 
-  useEffect(() => {
-    return () => {
-      isMounted.current = false;
-    };
-  }, []);
-
+  // Function to handle logout immediately
   const handleLogout = () => {
-    const isTokenDeleted = deleteTokenFromCookies();
+    try {
+      // Delete the token cookie
+      const isTokenDeleted = deleteTokenFromCookies();
 
-    if (isTokenDeleted) {
-      toast.success("Successfully logged out");
-
-      setTimeout(() => {
+      if (isTokenDeleted) {
+        // Immediately redirect to the login page
         router.push("/login");
-      }, 500);
-    } else {
-      toast.error("Failed to log out");
+      } else {
+        console.error("Failed to delete the token");
+      }
+    } catch (err) {
+      console.error(`Failed to logout: ${err}`);
     }
   };
 

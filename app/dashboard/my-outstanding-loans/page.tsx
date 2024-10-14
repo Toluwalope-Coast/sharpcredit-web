@@ -37,7 +37,7 @@ const columns = [
     accessorKey: "id", // Assuming "id" is the loan ID
     header: "Actions",
     cell: (info: any) => (
-      <Link href={`/dashboard/disbursements/${info.getValue()}`}>
+      <Link href={`/dashboard/my-outstanding-loans/${info.getValue()}`}>
         <button className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
           View More
         </button>

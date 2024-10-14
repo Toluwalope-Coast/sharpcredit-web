@@ -5,7 +5,7 @@ import React from "react";
 interface ModalProps {
   title: string;
   children: React.ReactNode;
-  onClose: () => void;
+  onClose?: () => void;
 }
 
 const Modal: React.FC<ModalProps> = ({ title, children, onClose }) => {

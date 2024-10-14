@@ -6,6 +6,7 @@ import { postApiRequest } from "@/lib/apiRequest";
 import { toast } from "react-toastify";
 import { getTokenFromCookies } from "@/lib/cookies";
 import { useState } from "react";
+import GoBack from "./GoBack";
 
 interface TenureFormProps {
   setLoanOffers: (loanOffers: any) => void; // Callback to send loan offers to the parent
@@ -87,20 +88,23 @@ export default function TenureForm({ onNext, setLoanOffers }: TenureFormProps) {
         </span>
       )}
 
-      <button
-        type="submit"
-        className="bg-red-600 text-white py-2 px-4 rounded mt-2 flex items-center justify-center"
-        disabled={loading} // Disable button while loading
-      >
-        {loading ? (
-          <span className="flex items-center">
-            Processing
-            <span className="spin mx-2 w-4 h-4 border-2 border-t-2 border-white rounded-full"></span>
-          </span>
-        ) : (
-          "Next"
-        )}
-      </button>
+      <div className="flex justify-between items-center">
+        <GoBack />
+        <button
+          type="submit"
+          className="bg-red-600 text-white py-2 px-4 rounded mt-2 flex items-center justify-center"
+          disabled={loading} // Disable button while loading
+        >
+          {loading ? (
+            <span className="flex items-center">
+              Processing
+              <span className="spin mx-2 w-4 h-4 border-2 border-t-2 border-white rounded-full"></span>
+            </span>
+          ) : (
+            "Next"
+          )}
+        </button>
+      </div>
     </form>
   );
 }

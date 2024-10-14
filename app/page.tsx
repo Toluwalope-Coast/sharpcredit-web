@@ -13,7 +13,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { postApiRequest } from "@/lib/apiRequest";
+import { getSingleApiRequest, postApiRequest } from "@/lib/apiRequest";
 import { ToastContainer, toast } from "react-toastify";
 import Modal from "@/components/TermsOfServiceModal";
 import { deleteTokenFromCookies, saveTokenToCookies } from "@/lib/cookies";
@@ -34,6 +34,10 @@ export default function Component() {
   const router = useRouter();
   const [loading, setLoading] = useState(false); // Initialize loading state
   const [showModal, setShowModal] = useState(false); // Modal visibility state
+  const [outstandingAmountModal, setOutstandingAmountModal] = useState(false);
+  const [outstandingRepaymentAmount, setOutstandingRepaymentAmount] =
+    useState(0);
+  const [outstandingMessage, setOutstandingMessage] = useState("");
 
   useEffect(() => {
     AOS.init({
@@ -54,6 +58,30 @@ export default function Component() {
   } = useForm<FormData>({
     resolver: zodResolver(schema),
   });
+
+  // Fetch the borrower's loan status
+  useEffect(() => {
+    const checkActiveLoan = async () => {
+      try {
+        const response = await getSingleApiRequest(
+          "/api/loans/check-recent-active-loan/"
+        );
+        const { outstanding_repayment_amount, message } = response;
+        if (outstanding_repayment_amount > 0.0) {
+          setOutstandingRepaymentAmount(outstanding_repayment_amount);
+          setOutstandingMessage(message);
+          setOutstandingAmountModal(true); // Show the outstanding amount modal
+        } else {
+          setShowModal(true); // Show the terms of service modal if no active loan
+        }
+      } catch (error) {
+        console.error("Error checking active loan:", error);
+        // Handle error (optional)
+      }
+    };
+
+    checkActiveLoan();
+  }, []);
 
   const onSubmit: SubmitHandler<FormData> = async (data) => {
     setLoading(true);
@@ -379,7 +407,7 @@ export default function Component() {
       </section>
 
       {showModal && (
-        <Modal title="Terms and Conditions" onClose={() => setShowModal(false)}>
+        <Modal title="Terms of Service" onClose={() => setShowModal(false)}>
           <p className="text-black">
             Lender can obtain my data from 3rd parties, deduct my salary at
             source and accounts linked to me at default.
@@ -400,6 +428,27 @@ export default function Component() {
             >
               Accept
             </Button>
+          </div>
+        </Modal>
+      )}
+
+      {/* Outstanding Repayment Modal */}
+      {outstandingAmountModal && (
+        <Modal
+          title="Outstanding Repayment"
+          onClose={() => setOutstandingAmountModal(false)}
+        >
+          <p className="text-black">{outstandingMessage}</p>
+          <p className="text-black">
+            Outstanding Repayment Amount: {outstandingRepaymentAmount}
+          </p>
+          <div className="flex justify-end mt-4">
+            <button
+              className="bg-red-600 text-white py-2 px-4 rounded"
+              onClick={() => setOutstandingAmountModal(false)}
+            >
+              Close
+            </button>
           </div>
         </Modal>
       )}
