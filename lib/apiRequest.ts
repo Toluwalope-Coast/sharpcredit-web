@@ -11,6 +11,49 @@ const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
  * @param headers - Additional headers to include in the request (default is an empty object).
  * @returns A Promise that resolves to the response data from the API.
  */
+// export const postApiRequest = async (
+//   endpoint: string,
+//   body: any,
+//   headers: object = {}
+// ): Promise<any> => {
+//   try {
+//     const response = await fetch(`${BASE_URL}${endpoint}`, {
+//       method: "POST",
+//       headers: {
+//         "Content-Type": "application/json",
+//         ...headers,
+//       },
+//       body: JSON.stringify(body),
+//     });
+
+//     if (!response.ok) {
+//       const errorText = await response.text();
+//       console.error("Error response text:", errorText);
+
+//       try {
+//         // Try to parse the error response as JSON
+//         const errorData = JSON.parse(errorText);
+//         // Throw the error message or a default message if it's not present
+//         throw new Error(
+//           errorData.message || errorData.detail || "Failed to fetch data"
+//         );
+//       } catch {
+//         // If parsing fails, throw the plain text or a generic message
+//         throw new Error(errorText || "Failed to fetch data");
+//       }
+//     }
+
+//     const responseText = await response.text();
+//     // Check if the response is not empty, then parse it
+//     const data = responseText ? JSON.parse(responseText) : {};
+//     return data;
+//   } catch (error: any) {
+//     console.error("API Request Error:", error.message);
+//     // Rethrow the error for handling in the calling function
+//     throw error;
+//   }
+// };
+
 export const postApiRequest = async (
   endpoint: string,
   body: any,
@@ -27,25 +70,17 @@ export const postApiRequest = async (
     });
 
     if (!response.ok) {
-      const errorText = await response.text();
-      console.error("Error response text:", errorText);
+      const errorData = await response.json();
+      console.error("Error response data:", errorData);
 
-      try {
-        // Try to parse the error response as JSON
-        const errorData = JSON.parse(errorText);
-        // Throw the error message or a default message if it's not present
-        throw new Error(
-          errorData.message || errorData.detail || "Failed to fetch data"
-        );
-      } catch {
-        // If parsing fails, throw the plain text or a generic message
-        throw new Error(errorText || "Failed to fetch data");
-      }
+      // Throw the error message or a default message if it's not present
+      throw new Error(
+        errorData.message || errorData.detail || "Failed to fetch data"
+      );
     }
 
-    const responseText = await response.text();
-    // Check if the response is not empty, then parse it
-    const data = responseText ? JSON.parse(responseText) : {};
+    // If the response is empty, return an empty object
+    const data = response.status === 204 ? {} : await response.json();
     return data;
   } catch (error: any) {
     console.error("API Request Error:", error.message);
