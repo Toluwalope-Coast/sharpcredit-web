@@ -69,7 +69,7 @@ export default function ApprovalComponent({
       <p className="text-sm">
         Terms and Conditions apply. Read at{" "}
         <Link
-          href="#"
+          href="/terms-and-conditions"
           className="text-red-500 dark:text-green-500 font-semibold"
         >
           www.sharpcreditng.com
