@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import Link from "next/link";
 import Image from "next/image";
 import { Eye, EyeOff, Lock } from "lucide-react";
-import "react-toastify/ReactToastify.min.css";
+import "react-toastify/ReactToastify.css";
 import { ModeToggle } from "@/utils/modeToggler";
 import { FaArrowCircleLeft } from "react-icons/fa";
 import { TbEyeClosed } from "react-icons/tb";

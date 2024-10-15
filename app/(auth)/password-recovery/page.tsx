@@ -35,7 +35,7 @@ import { postApiRequest } from "@/lib/apiRequest";
 import { getTokenFromCookies, saveTokenToCookies } from "@/lib/cookies";
 import { useSearchParams, useRouter } from "next/navigation";
 import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/ReactToastify.min.css";
+import "react-toastify/ReactToastify.css";
 
 // Component to handle email and OTP verification
 const PasswordRecoveryPage: React.FC = () => {

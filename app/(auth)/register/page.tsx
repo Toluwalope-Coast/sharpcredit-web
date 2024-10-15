@@ -12,7 +12,7 @@ import { ModeToggle } from "@/utils/modeToggler";
 import { signUpSchema } from "@/lib/zodDefinition";
 import { emailPasswordResetLink, postApiRequest } from "@/lib/apiRequest";
 import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/ReactToastify.min.css";
+import "react-toastify/ReactToastify.css";
 
 const SignUpPage: React.FC = () => {
   const router = useRouter();
