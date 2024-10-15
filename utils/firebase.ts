@@ -4,13 +4,13 @@ import { getStorage } from "firebase/storage";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY", // Replace with your actual API key
-  authDomain: "YOUR_AUTH_DOMAIN", // Replace with your actual authDomain
-  projectId: "YOUR_PROJECT_ID", // Replace with your actual project ID
-  storageBucket: "YOUR_STORAGE_BUCKET", // Replace with your actual storage bucket
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID", // Replace with your actual messaging sender ID
-  appId: "YOUR_APP_ID", // Replace with your actual app ID
-  measurementId: "YOUR_MEASUREMENT_ID", // Optional, replace if applicable
+  apiKey: "AIzaSyD8650g6TfBKGaLTnwI0QZk91i1lzTyR8I",
+  authDomain: "sharpcredit-aa153.firebaseapp.com",
+  projectId: "sharpcredit-aa153",
+  storageBucket: "sharpcredit-aa153.appspot.com",
+  messagingSenderId: "907479281393",
+  appId: "1:907479281393:web:c1a518446af3b39f15c350",
+  measurementId: "G-PQ18CNZ784",
 };
 
 // Initialize Firebase
