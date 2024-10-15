@@ -7,6 +7,7 @@ import { useState } from "react";
 import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
 import { TbEyeClosed } from "react-icons/tb";
 import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.min.css";
 import { getTokenFromCookies } from "@/lib/cookies";
 import { updateApiRequest } from "@/lib/apiRequest";
 

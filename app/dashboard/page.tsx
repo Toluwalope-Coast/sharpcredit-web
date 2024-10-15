@@ -12,6 +12,7 @@ import { getTokenFromCookies } from "@/lib/cookies";
 import { useEffect, useState } from "react";
 import { getAllApiRequest, getSingleApiRequest } from "@/lib/apiRequest";
 import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.min.css";
 import LoadingSpinner from "./components/LoadingSpinner";
 import { DataTable } from "./components/ui/custom/data-table";
 import { SlRefresh } from "react-icons/sl";

@@ -3,6 +3,7 @@
 import React, { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.min.css";
 import { postApiRequest } from "@/lib/apiRequest";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

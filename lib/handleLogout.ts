@@ -1,4 +1,5 @@
 // src/hooks/useHandleLogout.ts
+"use client";
 
 import { useState } from "react";
 import { deleteTokenFromCookies } from "@/lib/cookies"; // Make sure the path is correct

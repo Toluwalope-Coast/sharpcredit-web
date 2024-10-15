@@ -1,14 +1,10 @@
 "use client";
 
 import React, { useState, useEffect, FormEvent } from "react";
-import { useRouter } from "next/navigation";
 import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.min.css";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import Link from "next/link";
-import Image from "next/image";
-import { FaArrowCircleLeft } from "react-icons/fa";
-import { ModeToggle } from "@/utils/modeToggler";
 import { getSingleApiRequest } from "@/lib/apiRequest"; // Assuming your API fetch function is here
 
 const SupportPage: React.FC = () => {

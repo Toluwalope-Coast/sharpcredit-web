@@ -20,7 +20,7 @@ export const BottomNav = () => {
   }, [router]);
 
   return (
-    <div className="dark:bg-[rgba(0, 0, 0, 0.7)] bg-[rgba(225, 225, 225, 0.7)] shadow-[0 4px 30px rgba(225, 225, 225, 0.1)] dark:shadow-[0 4px 30px rgba(0, 0, 0, 0.1)] bottom-morphism fixed flex items-center justify-between px-8 bottom-0 right-0 w-full h-[56px] sm:hidden">
+    <div className="dark:bg-[rgba(0, 0, 0, 0.7)] bg-[rgba(225, 225, 225, 0.7)] shadow-[0 4px 30px rgba(225, 225, 225, 0.1)] dark:shadow-[0 4px 30px rgba(0, 0, 0, 0.1)] bottom-morphism fixed flex items-center justify-between border-t-4 border px-8 bottom-0 right-0 w-full h-[56px] sm:hidden">
       <NavLink href="/dashboard" icon={IoHomeOutline} label="Dashboard" />
       <NavLink
         href="/dashboard/loan-application"
@@ -30,7 +30,7 @@ export const BottomNav = () => {
       <NavLink
         href="/dashboard/loan-requests"
         icon={IoGitPullRequestOutline}
-        label="Loan Request"
+        label="Loan Requests"
       />
       <NavLink
         href="/dashboard/loan-history"
