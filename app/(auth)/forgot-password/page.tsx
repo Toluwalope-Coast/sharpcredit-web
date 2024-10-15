@@ -11,7 +11,6 @@ import Image from "next/image";
 import { Mail } from "lucide-react";
 import { ModeToggle } from "@/utils/modeToggler"; // Ensure this is correctly imported and defined
 import { FaArrowCircleLeft } from "react-icons/fa";
-import "react-toastify/ReactToastify.css";
 
 const ForgotPasswordPage: React.FC = () => {
   const [email, setEmail] = useState<string>("");

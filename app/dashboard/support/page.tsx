@@ -10,7 +10,6 @@ import Image from "next/image";
 import { FaArrowCircleLeft } from "react-icons/fa";
 import { ModeToggle } from "@/utils/modeToggler";
 import { getSingleApiRequest } from "@/lib/apiRequest"; // Assuming your API fetch function is here
-// import "react-toastify/ReactToastify.css";
 
 const SupportPage: React.FC = () => {
   const [loading, setLoading] = useState(false);

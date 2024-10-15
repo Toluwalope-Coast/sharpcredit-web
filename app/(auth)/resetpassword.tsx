@@ -8,7 +8,6 @@ import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
 import { TbEyeClosed } from "react-icons/tb";
 
 import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/ReactToastify.css";
 
 // Define the validation schema using Zod
 const passwordSchema = z
