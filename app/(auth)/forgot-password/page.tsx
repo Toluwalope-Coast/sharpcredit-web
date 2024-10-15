@@ -147,7 +147,7 @@ const ForgotPasswordPage: React.FC = () => {
 
           {emailSent ? (
             <div>
-              <p className="text-black dark:text-white text-center text-lg max-w-[40vw]">
+              <p className="text-black dark:text-white text-center text-base max-w-full px-6 md:px-0 md:max-[50vw] lg:text-lg lg:max-w-[40vw]">
                 A password recovery email has been sent to your email. Please
                 check your inbox folder.
               </p>

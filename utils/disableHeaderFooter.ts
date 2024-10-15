@@ -16,4 +16,5 @@ export const disableNavWithFooter = [
   "/dashboard/loans",
   "/dashboard/my-outstanding-loans",
   "/dashboard/not-found",
+  "/dashboard/profile",
 ];

@@ -22,7 +22,7 @@ export function UserNav() {
     first_name: string;
     last_name: string;
     email: string;
-    profile_image_url?: string | null; // Adding profile_image field
+    profile_image_url?: string | null;
   } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);

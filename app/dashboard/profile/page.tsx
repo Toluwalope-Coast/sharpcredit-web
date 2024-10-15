@@ -14,6 +14,11 @@ import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { storage } from "@/utils/firebase";
 import { getTokenFromCookies } from "@/lib/cookies";
 import { toast, ToastContainer } from "react-toastify";
+import { Edit } from "lucide-react";
+import {
+  getGenderUpdateFlagFromCookies,
+  saveGenderUpdateFlagToCookies,
+} from "@/lib/genderUpdate";
 
 // Zod schema for form validation
 const schema = z.object({
@@ -22,7 +27,7 @@ const schema = z.object({
   email: z.string().email({ message: "Invalid email address" }),
   phoneNumber: z
     .string()
-    .length(10, { message: "Phone Number must be 10 digits" }),
+    .length(11, { message: "Phone Number must be 11 digits" }),
   gender: z.string().nonempty({ message: "Gender is required" }),
 });
 
@@ -94,16 +99,21 @@ export default function ProfilePage() {
       const token = getTokenFromCookies();
       const endpoint = "/api/borrowers/update-profile/";
 
-      // Check if gender is being updated for the first time
-      if (formData.gender !== initialGender && !isGenderUpdated) {
+      // Check if gender was already updated
+      const genderUpdated = getGenderUpdateFlagFromCookies();
+
+      if (!genderUpdated) {
         const dataToSubmit = {
-          profile_image_url: profileImageUrl,
+          profile_image_url: formData.profileImageUrl,
           gender: formData.gender,
         };
+
         await updateApiRequest(endpoint, token, dataToSubmit);
+
+        // Set the flag that gender has been updated
+        saveGenderUpdateFlagToCookies();
         toast.success("Profile updated successfully!");
-        setIsGenderUpdated(true); // Lock gender after first update
-      } else if (isGenderUpdated) {
+      } else {
         toast.error("You can only update your gender once.");
       }
     } catch (error: any) {
@@ -114,7 +124,7 @@ export default function ProfilePage() {
     }
   };
 
-  // Handle profile picture upload
+  /// Handle file upload
   const handleFileChange = async (
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
@@ -122,14 +132,18 @@ export default function ProfilePage() {
     if (!file) return;
 
     const storageRef = ref(storage, `profile_pictures/${file.name}`);
+    setLoading(true); // Start loading
+
     try {
       const snapshot = await uploadBytes(storageRef, file);
       const downloadURL = await getDownloadURL(snapshot.ref);
-      setProfileImageUrl(downloadURL);
+      setProfileImageUrl(downloadURL); // Set uploaded image URL
       toast.success("Image uploaded successfully!");
     } catch (error) {
       console.error("Image upload failed:", error);
       toast.error("Image upload failed. Please try again.");
+    } finally {
+      setLoading(false); // Stop loading
     }
   };
 
@@ -142,15 +156,16 @@ export default function ProfilePage() {
   }
 
   return (
-    <main className="relative w-full flex justify-start max-h-[100vh]">
+    <main className="relative w-full flex justify-start max-h-[110vh]">
       <ToastContainer />
       <section className="flex flex-col rounded-lg py-8 w-full max-w-lg md:max-w-md md:px-8 md:w-96 sm:px-4">
         <h3 className="font-extrabold pb-8">Profile</h3>
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className="space-y-4 flex flex-col items-center text-black dark:text-white"
+          className="space-y-4 flex flex-col items-center text-black dark:text-white mb-10"
         >
-          <label htmlFor="profile-picture-upload">
+          <label htmlFor="profile-picture-upload" className="relative">
+            {/* Profile image or fallback */}
             <Image
               src={profileImageUrl || "/assets/noavatar.png"}
               alt="Profile Picture"
@@ -158,12 +173,25 @@ export default function ProfilePage() {
               height={150}
               className="rounded-full cursor-pointer"
             />
+
+            {/* Spinner overlay while loading */}
+            {loading && (
+              <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 rounded-full">
+                <div className="loader"></div> {/* Custom spinner */}
+              </div>
+            )}
+
+            {/* Hidden file input */}
             <input
               id="profile-picture-upload"
               type="file"
               accept="image/*"
               className="hidden"
-              onChange={handleFileChange}
+              onChange={handleFileChange} // Handle image file changes
+            />
+            <Edit
+              size={25}
+              className="bg-red-500 text-white absolute bottom-0"
             />
           </label>
 
@@ -231,7 +259,7 @@ export default function ProfilePage() {
           </div>
 
           <Button
-            className="w-full px-6 py-2.5 text-center text-white bg-[#B91C1C] rounded-full hover:bg-transparent border border-[#B91C1C] hover:text-foreground"
+            className="w-full px-6 py-2.5 mb-12 text-center text-white bg-[#B91C1C] rounded-full hover:bg-transparent border border-[#B91C1C] hover:text-foreground"
             type="submit"
             disabled={loading}
           >
