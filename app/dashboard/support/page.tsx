@@ -12,7 +12,7 @@ import { ModeToggle } from "@/utils/modeToggler";
 import { getSingleApiRequest } from "@/lib/apiRequest"; // Assuming your API fetch function is here
 // import "react-toastify/ReactToastify.css";
 
-const CreateNewBorrowerPage: React.FC = () => {
+const SupportPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [fullName, setFullName] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
@@ -43,7 +43,7 @@ const CreateNewBorrowerPage: React.FC = () => {
     // You can handle the form submission logic here, like posting data to another endpoint
     // After processing, stop loading
     setLoading(false);
-    toast.success("Form submitted successfully");
+    toast.success("Complaint submitted successfully");
   };
 
   return (
@@ -152,11 +152,11 @@ const CreateNewBorrowerPage: React.FC = () => {
           >
             {loading ? (
               <span className="flex items-center">
-                Updating...{" "}
+                Submitting...{" "}
                 <span className="spin mx-2 w-4 h-4 border-2 border-t-2 border-white rounded-full"></span>
               </span>
             ) : (
-              "Update Information"
+              "Submit"
             )}
           </Button>
         </form>
@@ -165,4 +165,4 @@ const CreateNewBorrowerPage: React.FC = () => {
   );
 };
 
-export default CreateNewBorrowerPage;
+export default SupportPage;
