@@ -22,7 +22,7 @@ export function UserNav() {
     first_name: string;
     last_name: string;
     email: string;
-    profile_image?: string | null; // Adding profile_image field
+    profile_image_url?: string | null; // Adding profile_image field
   } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -62,9 +62,9 @@ export function UserNav() {
         <Button variant="ghost" className="relative h-8 w-8 rounded-full">
           <Avatar className="h-8 w-8">
             {/* Check if profile_image exists, otherwise fallback to initials */}
-            {userData.profile_image ? (
+            {userData.profile_image_url ? (
               <AvatarImage
-                src={userData.profile_image} // Display uploaded image
+                src={userData.profile_image_url} // Display uploaded image
                 alt="Profile Picture"
                 className="w-10"
               />

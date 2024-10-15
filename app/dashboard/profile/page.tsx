@@ -7,27 +7,32 @@ import { z } from "zod";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { toast } from "react-toastify";
-import { getSingleApiRequest } from "@/lib/apiRequest";
+import { getSingleApiRequest, updateApiRequest } from "@/lib/apiRequest";
 import LoadingSpinner from "../components/LoadingSpinner";
 import Image from "next/image";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { storage } from "@/utils/firebase";
+import { getTokenFromCookies } from "@/lib/cookies";
+import { toast, ToastContainer } from "react-toastify";
 
 // Zod schema for form validation
 const schema = z.object({
-  name: z.string().min(1, { message: "Name is required" }),
+  firstName: z.string().min(1, { message: "First name is required" }),
+  lastName: z.string().min(1, { message: "Last name is required" }),
   email: z.string().email({ message: "Invalid email address" }),
-  phoneNumber: z.string().refine((val) => val.length === 10, {
-    message: "Phone Number must be exactly 10 digits",
-  }),
+  phoneNumber: z
+    .string()
+    .length(10, { message: "Phone Number must be 10 digits" }),
+  gender: z.string().nonempty({ message: "Gender is required" }),
 });
 
 interface FormData {
-  name: string;
+  firstName: string;
+  lastName: string;
   email: string;
   phoneNumber: string;
+  gender: string;
+  profileImageUrl: string;
   accountName: string;
   accountNumber: string;
   bankName: string;
@@ -35,9 +40,10 @@ interface FormData {
 }
 
 export default function ProfilePage() {
-  const router = useRouter();
-  const [loading, setLoading] = useState<boolean>(false);
-  const [initialData, setInitialData] = useState<FormData | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [profileImageUrl, setProfileImageUrl] = useState<string | null>(null);
+  const [initialGender, setInitialGender] = useState<string>("");
+  const [isGenderUpdated, setIsGenderUpdated] = useState(false);
 
   const {
     register,
@@ -48,26 +54,31 @@ export default function ProfilePage() {
     resolver: zodResolver(schema),
   });
 
-  // Fetch user profile from API
+  // Fetch user profile data
   useEffect(() => {
     const fetchProfileData = async () => {
       try {
         setLoading(true);
-        const data = await getSingleApiRequest("/api/borrowers_me/"); // Fetch data from API
+        const data = await getSingleApiRequest("/api/borrowers_me/");
         const fetchedData: FormData = {
-          name: `${data.first_name} ${data.last_name}`, // Combine first_name and last_name
-          email: data.email,
+          firstName: data.first_name || "",
+          lastName: data.last_name || "",
+          email: data.email || "",
           phoneNumber: data.phone_number || "",
-          accountName: data.wema_account_name,
-          accountNumber: data.account_number,
-          bankName: data.bank_name,
-          remitaID: data.remita_customer_id,
+          gender: data.gender || "",
+          profileImageUrl: data.profile_image_url || "",
+          accountName: data.account_name || "",
+          accountNumber: data.account_number || "",
+          bankName: data.bank_name || "",
+          remitaID: data.remita_customer_id || "",
         };
-        setInitialData(fetchedData);
-        reset(fetchedData); // Populate the form with fetched data
+
+        setProfileImageUrl(fetchedData.profileImageUrl);
+        setInitialGender(fetchedData.gender);
+        reset(fetchedData);
       } catch (error) {
         console.error("Failed to fetch profile data:", error);
-        toast.error("Failed to load profile data. Please try again.");
+        toast.error("Failed to load profile data.");
       } finally {
         setLoading(false);
       }
@@ -77,21 +88,33 @@ export default function ProfilePage() {
   }, [reset]);
 
   // Handle form submission
-  const onSubmit: SubmitHandler<FormData> = async (data) => {
+  const onSubmit: SubmitHandler<FormData> = async (formData) => {
     setLoading(true);
     try {
-      // console.log("Profile data to submit:", data);
-      // Here you would send the updated profile data to the server
-      // For example, using a PUT or PATCH request:
-      // await updateProfileData(data);
-      toast.success("Profile updated successfully!");
-    } catch (error) {
-      toast.error("Failed to update profile. Please try again.");
+      const token = getTokenFromCookies();
+      const endpoint = "/api/borrowers/update-profile/";
+
+      // Check if gender is being updated for the first time
+      if (formData.gender !== initialGender && !isGenderUpdated) {
+        const dataToSubmit = {
+          profile_image_url: profileImageUrl,
+          gender: formData.gender,
+        };
+        await updateApiRequest(endpoint, token, dataToSubmit);
+        toast.success("Profile updated successfully!");
+        setIsGenderUpdated(true); // Lock gender after first update
+      } else if (isGenderUpdated) {
+        toast.error("You can only update your gender once.");
+      }
+    } catch (error: any) {
+      console.error("Failed to update profile:", error.message);
+      toast.error("Profile update failed. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
+  // Handle profile picture upload
   const handleFileChange = async (
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
@@ -99,24 +122,18 @@ export default function ProfilePage() {
     if (!file) return;
 
     const storageRef = ref(storage, `profile_pictures/${file.name}`);
-
     try {
-      // Upload file to Firebase Storage
       const snapshot = await uploadBytes(storageRef, file);
-      toast.success("Image uploaded successfully!");
-
-      // Get the download URL after the upload
       const downloadURL = await getDownloadURL(snapshot.ref);
-      console.log("File available at", downloadURL);
-
-      // You can now use the downloadURL, e.g., to update the user's profile picture
+      setProfileImageUrl(downloadURL);
+      toast.success("Image uploaded successfully!");
     } catch (error) {
-      console.error("Upload failed:", error);
+      console.error("Image upload failed:", error);
       toast.error("Image upload failed. Please try again.");
     }
   };
 
-  if (loading && !initialData) {
+  if (loading && !profileImageUrl) {
     return (
       <div className="flex justify-center items-center h-screen">
         <LoadingSpinner />
@@ -126,15 +143,16 @@ export default function ProfilePage() {
 
   return (
     <main className="relative w-full flex justify-start max-h-[100vh]">
+      <ToastContainer />
       <section className="flex flex-col rounded-lg py-8 w-full max-w-lg md:max-w-md md:px-8 md:w-96 sm:px-4">
         <h3 className="font-extrabold pb-8">Profile</h3>
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className="space-y-4 flex flex-col items-center"
+          className="space-y-4 flex flex-col items-center text-black dark:text-white"
         >
           <label htmlFor="profile-picture-upload">
             <Image
-              src="/assets/noavatar.png"
+              src={profileImageUrl || "/assets/noavatar.png"}
               alt="Profile Picture"
               width={150}
               height={150}
@@ -145,144 +163,107 @@ export default function ProfilePage() {
               type="file"
               accept="image/*"
               className="hidden"
-              onChange={handleFileChange} // Add your handler for file changes
+              onChange={handleFileChange}
             />
           </label>
 
-          {/* Remita Customer ID Field */}
-          <div className="flex items-center gap-2">
-            <Label htmlFor="name">Remita ID:</Label>
-            <Input
-              id="remitaID"
-              placeholder="Remita ID"
-              className="dark:bg-transparent block w-full px-6 text-foreground bg-none border-b-0 font-bold rounded-full appearance-none placeholder:text-gray-400 focus:border-[#B91C1C] focus:outline-none focus:ring-[#B91C1C] sm:text-sm"
-              {...register("remitaID")}
-              readOnly
-            />
-            {errors.remitaID && (
+          <ProfileInput
+            id="remitaID"
+            label="Remita ID:"
+            register={register("remitaID")}
+            readOnly
+            errors={errors.remitaID}
+          />
+          <ProfileInput
+            id="name"
+            label="Name:"
+            register={register("firstName")}
+            readOnly
+            errors={errors.firstName}
+          />
+          <ProfileInput
+            id="lastName"
+            label="Last Name:"
+            register={register("lastName")}
+            readOnly
+            errors={errors.lastName}
+          />
+          <ProfileInput
+            id="email"
+            label="Email:"
+            type="email"
+            register={register("email")}
+            readOnly
+            errors={errors.email}
+          />
+          <ProfileInput
+            id="phoneNumber"
+            label="Phone Number:"
+            type="tel"
+            register={register("phoneNumber")}
+            readOnly
+            errors={errors.phoneNumber}
+          />
+
+          <div className="flex items-center gap-2 w-full">
+            <Label htmlFor="gender">Gender:</Label>
+            <select
+              id="gender"
+              disabled={isGenderUpdated}
+              {...register("gender")}
+              className="w-full bg-transparent focus:outline-none px-0 py-2"
+            >
+              <option className="dark:text-black" value="" disabled>
+                Select Gender
+              </option>
+              <option className="dark:text-black" value="male">
+                Male
+              </option>
+              <option className="dark:text-black" value="female">
+                Female
+              </option>
+            </select>
+            {errors.gender && (
               <span className="text-red-500 text-sm">
-                {errors.remitaID.message}
+                {errors.gender.message}
               </span>
             )}
           </div>
 
-          {/* Name Field */}
-          <div className="flex items-center gap-2">
-            <Label htmlFor="name">Name:</Label>
-            <Input
-              id="name"
-              placeholder="Enter your name"
-              className="dark:bg-transparent block w-full px-6 text-foreground bg-none border-b-0 font-bold rounded-full appearance-none placeholder:text-gray-400 focus:border-[#B91C1C] focus:outline-none focus:ring-[#B91C1C] sm:text-sm"
-              {...register("name")}
-              readOnly
-            />
-            {errors.name && (
-              <span className="text-red-500 text-sm">
-                {errors.name.message}
-              </span>
-            )}
-          </div>
-
-          {/* Email Field */}
-          <div className="flex items-center gap-2">
-            <Label htmlFor="email">Email:</Label>
-            <Input
-              id="email"
-              type="email"
-              placeholder="Enter your email"
-              className="dark:bg-transparent block w-full px-6 text-foreground bg-none border-b-0 font-bold rounded-full appearance-none placeholder:text-gray-400 focus:border-[#B91C1C] focus:outline-none focus:ring-[#B91C1C] sm:text-sm"
-              {...register("email")}
-              readOnly
-            />
-            {errors.email && (
-              <span className="text-red-500 text-sm">
-                {errors.email.message}
-              </span>
-            )}
-          </div>
-
-          {/* Phone Number Field */}
-          <div className="flex items-center gap-2">
-            <Label htmlFor="phoneNumber">Phone Number:</Label>
-            <Input
-              id="phoneNumber"
-              type="phone"
-              placeholder="Enter your phone number"
-              className="dark:bg-transparent block w-full px-6 text-foreground bg-none border-b-0 font-bold rounded-full appearance-none placeholder:text-gray-400 focus:border-[#B91C1C] focus:outline-none focus:ring-[#B91C1C] sm:text-sm"
-              {...register("phoneNumber")}
-              readOnly
-            />
-            {errors.phoneNumber && (
-              <span className="text-red-500 text-sm">
-                {errors.phoneNumber.message}
-              </span>
-            )}
-          </div>
-
-          {/* Account Name Field */}
-          <div className="flex items-center gap-2">
-            <Label htmlFor="phoneNumber">Account Name:</Label>
-            <Input
-              id="accountName"
-              type="text"
-              placeholder="Enter your account name"
-              className="dark:bg-transparent block w-full px-6 text-foreground bg-none border-b-0 font-bold rounded-full appearance-none placeholder:text-gray-400 focus:border-[#B91C1C] focus:outline-none focus:ring-[#B91C1C] sm:text-sm"
-              {...register("accountName")}
-              readOnly
-            />
-            {errors.accountName && (
-              <span className="text-red-500 text-sm">
-                {errors.accountName.message}
-              </span>
-            )}
-          </div>
-
-          {/* Account Number Field */}
-          <div className="flex items-center gap-2">
-            <Label htmlFor="phoneNumber">Account Number:</Label>
-            <Input
-              id="accountNumber"
-              type="number"
-              placeholder="Enter your account number"
-              className="dark:bg-transparent block w-full px-6 text-foreground bg-none border-b-0 font-bold rounded-full appearance-none placeholder:text-gray-400 focus:border-[#B91C1C] focus:outline-none focus:ring-[#B91C1C] sm:text-sm"
-              {...register("accountNumber")}
-              readOnly
-            />
-            {errors.accountNumber && (
-              <span className="text-red-500 text-sm">
-                {errors.accountNumber.message}
-              </span>
-            )}
-          </div>
-
-          {/* Bank Name Field */}
-          <div className="flex items-center gap-2">
-            <Label htmlFor="phoneNumber">Bank Name:</Label>
-            <Input
-              id="bankName"
-              type="text"
-              placeholder="Enter your bank name"
-              className="dark:bg-transparent block w-full px-6 text-foreground bg-none border-b-0 font-bold rounded-full appearance-none placeholder:text-gray-400 focus:border-[#B91C1C] focus:outline-none focus:ring-[#B91C1C] sm:text-sm"
-              {...register("bankName")}
-              readOnly
-            />
-            {errors.bankName && (
-              <span className="text-red-500 text-sm">
-                {errors.bankName.message}
-              </span>
-            )}
-          </div>
-
-          {/* Submit Button */}
-          {/* <Button
-            className="items-center justify-center w-full px-6 py-2.5 text-center text-white duration-200 bg-[#B91C1C] border-2 border-[#B91C1C] rounded-full inline-flex hover:bg-transparent hover:border-black hover:text-foreground focus:outline-none focus-visible:outline-black text-sm focus-visible:ring-black dark:bg-[#68eda4]"
+          <Button
+            className="w-full px-6 py-2.5 text-center text-white bg-[#B91C1C] rounded-full hover:bg-transparent border border-[#B91C1C] hover:text-foreground"
             type="submit"
             disabled={loading}
           >
-            {loading ? <LoadingSpinner /> : "Update Profile"}
-          </Button> */}
+            {loading ? "Updating Profile..." : "Update Profile"}
+          </Button>
         </form>
       </section>
     </main>
   );
 }
+
+// Profile Input Component for Reusability
+interface ProfileInputProps {
+  id: string;
+  label: string;
+  type?: string;
+  register: any;
+  readOnly?: boolean;
+  errors?: any;
+}
+
+const ProfileInput: React.FC<ProfileInputProps> = ({
+  id,
+  label,
+  type = "text",
+  register,
+  readOnly,
+  errors,
+}) => (
+  <div className="flex items-center gap-6 w-full">
+    <Label htmlFor={id}>{label}</Label>
+    <Input id={id} type={type} {...register} readOnly={readOnly} />
+    {errors && <span className="text-red-500 text-sm">{errors.message}</span>}
+  </div>
+);

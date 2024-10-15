@@ -220,28 +220,31 @@ export const getAllApiRequestWithPagination = async (
  */
 export const updateApiRequest = async (
   endpoint: string,
-  token: string,
+  token: string | null,
   data: any
 ): Promise<any> => {
   const url = `${BASE_URL}${endpoint}`;
 
-  const myHeaders = new Headers();
-  myHeaders.append("Authorization", `Bearer ${token}`);
-  myHeaders.append("Content-Type", "application/json");
-
   const requestOptions: RequestInit = {
     method: "PUT",
-    headers: myHeaders,
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
     body: JSON.stringify(data),
-    redirect: "follow",
   };
 
-  const response = await fetch(url, requestOptions);
-  if (!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message || "Failed to update data");
+  try {
+    const response = await fetch(url, requestOptions);
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.message || "Failed to update data");
+    }
+    return await response.json();
+  } catch (error) {
+    console.error("Update request failed:", error);
+    throw error; // Throw error to handle it in the onSubmit function
   }
-  return response.json();
 };
 
 /**

@@ -31,14 +31,14 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <main className="flex h-full">
+          <div className="flex h-full">
             <SideBar />
             <div className="flex flex-col h-full w-full">
               <Header />
               <PageWrapper>{children}</PageWrapper>
               <BottomNav />
             </div>
-          </main>
+          </div>
         </ThemeProvider>
       </body>
     </html>

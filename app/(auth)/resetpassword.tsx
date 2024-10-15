@@ -6,8 +6,9 @@ import { z } from "zod";
 import { useState } from "react";
 import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
 import { TbEyeClosed } from "react-icons/tb";
-
 import { toast, ToastContainer } from "react-toastify";
+import { getTokenFromCookies } from "@/lib/cookies";
+import { updateApiRequest } from "@/lib/apiRequest";
 
 // Define the validation schema using Zod
 const passwordSchema = z
@@ -47,19 +48,45 @@ export default function ResetPasswordPage() {
     resolver: zodResolver(passwordSchema),
   });
 
-  const onSubmit = (data: PasswordFormInputs) => {
+  const onSubmit = async (data: PasswordFormInputs) => {
     if (data.oldPassword === data.newPassword) {
       toast.error("New password cannot be the same as the old password");
       return;
     }
 
-    // Handle form submission (e.g., API call)
-    // console.log(data);
+    setLoading(true);
+
+    try {
+      const token = getTokenFromCookies(); // Get token from cookies
+      if (!token) {
+        toast.error("User is not authenticated");
+        return;
+      }
+
+      const response = await updateApiRequest(
+        "/api/borrowers/change-password/",
+        token,
+        {
+          old_password: data.oldPassword,
+          new_password: data.newPassword,
+        }
+      );
+
+      toast.success("Password updated successfully");
+    } catch (error) {
+      if (error instanceof Error) {
+        toast.error(error.message || "Failed to update password");
+      } else {
+        toast.error("An unknown error occurred");
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <section>
-      <div className="bg-white relative items-center w-full px-3 pb-8 max-w-7xl">
+      <div className="relative items-center w-full px-3 pb-8 max-w-7xl">
         <div className="w-full max-w-md md:max-w-sm md:px-0 md:w-96 sm:px-4">
           <ToastContainer />
           <form onSubmit={handleSubmit(onSubmit)}>
@@ -73,17 +100,23 @@ export default function ResetPasswordPage() {
                   <input
                     type={showOldPassword ? "text" : "password"}
                     placeholder="******"
-                    className="block w-full px-6 py-3 text-black bg-white border border-gray-200 rounded-full appearance-none placeholder:text-gray-400 focus:border-[#B91C1C] focus:outline-none focus:ring-[#B91C1C] sm:text-sm"
+                    className="block w-full px-6 py-3 text-black dark:text-white bg-transparent border border-gray-200 rounded-full appearance-none placeholder:text-gray-400 focus:border-[#B91C1C] focus:outline-none focus:ring-[#B91C1C] sm:text-sm"
                     {...register("oldPassword")}
                   />
                   <div
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer"
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer text-black dark:text-white"
                     onClick={() => setShowOldPassword(!showOldPassword)}
                   >
                     {showOldPassword ? (
-                      <AiFillEye size={20} />
+                      <AiFillEye
+                        size={20}
+                        className="text-black dark:text-white"
+                      />
                     ) : (
-                      <TbEyeClosed size={20} />
+                      <TbEyeClosed
+                        size={20}
+                        className="text-black dark:text-white"
+                      />
                     )}
                   </div>
                 </div>
@@ -103,17 +136,23 @@ export default function ResetPasswordPage() {
                   <input
                     type={showNewPassword ? "text" : "password"}
                     placeholder="******"
-                    className="block w-full px-6 py-3 text-black bg-white border border-gray-200 rounded-full appearance-none placeholder:text-gray-400 focus:border-[#B91C1C] focus:outline-none focus:ring-[#B91C1C] sm:text-sm"
+                    className="block w-full px-6 py-3 text-black dark:text-white bg-transparent border border-gray-200 rounded-full appearance-none placeholder:text-gray-400 focus:border-[#B91C1C] focus:outline-none focus:ring-[#B91C1C] sm:text-sm"
                     {...register("newPassword")}
                   />
                   <div
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer"
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer text-black dark:text-white"
                     onClick={() => setShowNewPassword(!showNewPassword)}
                   >
                     {showNewPassword ? (
-                      <AiFillEye size={20} />
+                      <AiFillEye
+                        size={20}
+                        className="text-black dark:text-white"
+                      />
                     ) : (
-                      <TbEyeClosed size={20} />
+                      <TbEyeClosed
+                        size={20}
+                        className="text-black dark:text-white"
+                      />
                     )}
                   </div>
                 </div>
@@ -133,19 +172,25 @@ export default function ResetPasswordPage() {
                   <input
                     type={showConfirmNewPassword ? "text" : "password"}
                     placeholder="******"
-                    className="block w-full px-6 py-3 text-black bg-white border border-gray-200 rounded-full appearance-none placeholder:text-gray-400 focus:border-[#B91C1C] focus:outline-none focus:ring-[#B91C1C] sm:text-sm"
+                    className="block w-full px-6 py-3 text-black dark:text-white bg-transparent border border-gray-200 rounded-full appearance-none placeholder:text-gray-400 focus:border-[#B91C1C] focus:outline-none focus:ring-[#B91C1C] sm:text-sm"
                     {...register("confirmNewPassword")}
                   />
                   <div
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer"
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer text-black dark:text-white"
                     onClick={() =>
                       setShowConfirmNewPassword(!showConfirmNewPassword)
                     }
                   >
                     {showConfirmNewPassword ? (
-                      <AiFillEye size={20} />
+                      <AiFillEye
+                        size={20}
+                        className="text-black dark:text-white"
+                      />
                     ) : (
-                      <TbEyeClosed size={20} />
+                      <TbEyeClosed
+                        size={20}
+                        className="text-black dark:text-white"
+                      />
                     )}
                   </div>
                 </div>
@@ -160,7 +205,7 @@ export default function ResetPasswordPage() {
               <div className="col-span-full">
                 <button
                   type="submit"
-                  className="items-center justify-center w-full px-6 py-2.5 text-center text-white duration-200 bg-[#B91C1C] border-2 border-[#B91C1C] rounded-full inline-flex hover:bg-transparent hover:border-black hover:text-black focus:outline-none focus-visible:outline-black text-sm focus-visible:ring-black"
+                  className="items-center justify-center w-full px-6 py-2.5 text-center text-white duration-200 bg-[#B91C1C] border-2 border-[#B91C1C] rounded-full inline-flex hover:bg-gray-500 hover:border-gray-500 hover:text-black focus:outline-none focus-visible:outline-black text-sm focus-visible:ring-black"
                   disabled={loading}
                 >
                   {loading ? (
