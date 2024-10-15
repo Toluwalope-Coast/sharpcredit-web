@@ -3,7 +3,7 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import InternetCheck from "@/utils/internetCheck";
 import { ThemeProvider } from "@/utils/theme-provider";
-import "react-toastify/ReactToastify.min.css";
+// import "react-toastify/ReactToastify.min.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 

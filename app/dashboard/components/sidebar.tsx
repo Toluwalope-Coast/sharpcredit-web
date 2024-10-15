@@ -10,11 +10,16 @@ import Link from "next/link";
 import { IoLogOutOutline } from "react-icons/io5";
 import { useRouter } from "next/navigation";
 import { deleteTokenFromCookies } from "@/lib/cookies";
+import { useHandleLogout } from "@/lib/handleLogout";
+import LogoutModal from "./reusables/LogoutModal";
 
 export const SideBar = () => {
   const [mounted, setMounted] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false); // State to handle logout process
   const { toggleCollapse, invokeToggleCollapse } = useSideBarToggle();
   const router = useRouter(); // Use the router for redirecting
+  const { handleLogout, isModalVisible, confirmLogout, cancelLogout } =
+    useHandleLogout();
 
   const asideStyle = classNames(
     "sidebar rounded-2xl overflow-y-auto m-2 overflow-x-auto fixed bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% h-[97vh] shadow-sm shadow-slate-500/40 transition duration-300 ease-in-out z-[99999]",
@@ -33,13 +38,6 @@ export const SideBar = () => {
       ["opacity-0 invisible"]: toggleCollapse,
     }
   );
-
-  const handleLogout = () => {
-    const tokenDeleted = deleteTokenFromCookies();
-    if (tokenDeleted) {
-      router.push("/login"); // Redirect to the login page after token deletion
-    }
-  };
 
   return (
     <div>
@@ -64,11 +62,21 @@ export const SideBar = () => {
           </div>
           <button
             className="text-white flex items-center gap-2 ml-4 hover:font-semibold"
-            onClick={handleLogout} // Call handleLogout when clicked
+            onClick={handleLogout}
+            disabled={isLoggingOut} // Disable button if logging out
           >
             <IoLogOutOutline size={25} />
-            <span className="text-lg">Logout</span>
+            <span className="text-lg">
+              {isLoggingOut ? "Logging out..." : "Logout"}
+            </span>
           </button>
+
+          {/* Logout confirmation modal */}
+          <LogoutModal
+            isVisible={isModalVisible}
+            onConfirm={confirmLogout} // Confirm the logout
+            onCancel={cancelLogout} // Cancel the logout
+          />
         </nav>
       </aside>
       <div className={overlayStyle} onClick={invokeToggleCollapse} />

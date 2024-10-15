@@ -1,25 +1,40 @@
-import { deleteTokenFromCookies } from "./cookies";
+// src/hooks/useHandleLogout.ts
+
+import { useState } from "react";
+import { deleteTokenFromCookies } from "@/lib/cookies"; // Make sure the path is correct
 import { useRouter } from "next/navigation";
 
+// Custom hook for handling logout with confirmation modal
 export const useHandleLogout = () => {
+  const [isModalVisible, setIsModalVisible] = useState(false);
   const router = useRouter();
 
-  // Function to handle logout immediately
-  const handleLogout = () => {
+  // Function to confirm the logout
+  const confirmLogout = () => {
     try {
-      // Delete the token cookie
       const isTokenDeleted = deleteTokenFromCookies();
-
       if (isTokenDeleted) {
-        // Immediately redirect to the login page
         router.push("/login");
       } else {
-        console.error("Failed to delete the token");
+        console.error("Token deletion failed");
       }
     } catch (err) {
-      console.error(`Failed to logout: ${err}`);
+      console.error(`Logout failed: ${err}`);
+    } finally {
+      setIsModalVisible(false);
     }
   };
 
-  return handleLogout;
+  // Function to show the modal
+  const handleLogout = () => setIsModalVisible(true);
+
+  // Function to cancel the logout process
+  const cancelLogout = () => setIsModalVisible(false);
+
+  return {
+    isModalVisible,
+    confirmLogout,
+    handleLogout,
+    cancelLogout,
+  };
 };

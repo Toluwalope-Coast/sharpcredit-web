@@ -10,7 +10,7 @@ import Image from "next/image";
 import { FaArrowCircleLeft } from "react-icons/fa";
 import { ModeToggle } from "@/utils/modeToggler";
 import { getSingleApiRequest } from "@/lib/apiRequest"; // Assuming your API fetch function is here
-import "react-toastify/ReactToastify.min.css";
+// import "react-toastify/ReactToastify.css";
 
 const CreateNewBorrowerPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
@@ -24,9 +24,9 @@ const CreateNewBorrowerPage: React.FC = () => {
     const fetchUserData = async () => {
       try {
         const data = await getSingleApiRequest("/api/borrowers_me/");
-        const { first_name, last_name, phone } = data; // Assuming API returns these fields
+        const { first_name, last_name, phone_number } = data; // Assuming API returns these fields
         setFullName(`${first_name} ${last_name}`);
-        setPhoneNumber(phone);
+        setPhoneNumber(`${phone_number}`);
       } catch (error) {
         toast.error("Failed to load user data");
       }
@@ -49,14 +49,13 @@ const CreateNewBorrowerPage: React.FC = () => {
   return (
     <div>
       <ToastContainer />
-      <main className="grid lg:grid-cols-2">
-        <section className="w-full h-[100vh] bg-background dark:bg-[#222222] overflow-hidden">
-          <form
-            onSubmit={handleSubmit}
-            className="space-y-4 shadow-xl lg:shadow-none mx-auto min-w-[90vw] md:min-w-[35vw] p-10 rounded-md dark:bg-[#272727]"
-            aria-label="borrower-form"
-          >
-            {/* <Link href="/" aria-label="homepage">
+      <section className="flex items-center justify-center h-full w-full">
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-4 shadow-xl lg:shadow-none mx-auto w-full md:max-w-[45vw] p-10 rounded-md dark:bg-[#272727]"
+          aria-label="borrower-form"
+        >
+          {/* <Link href="/" aria-label="homepage">
             <div className="flex lg:hidden items-center justify-center p-4 rounded-md text-white font-bold text-2xl gap-2 bg-gradient-to-r from-orange-300 via-orange-400 to-red-600 dark:from-indigo-500 dark:via-sky-500 dark:to-emerald-500">
               <Image
                 src="/assets/sharp_credit.webp"
@@ -68,93 +67,100 @@ const CreateNewBorrowerPage: React.FC = () => {
             </div>
           </Link> */}
 
-            <div className="space-y-2">
-              <h2 className="text-xl font-bold dark:text-foreground">
-                We{"'"}re Here to Help.
-              </h2>
-              <p className="text-gray-500 dark:text-gray-400 text-sm">
-                Sunmit your Complaint.
-              </p>
-            </div>
+          <div className="space-y-2">
+            <h2 className="text-xl font-bold dark:text-foreground">
+              We{"'"}re Here to Help.
+            </h2>
+            <p className="text-gray-500 dark:text-gray-400 text-sm">
+              Sunmit your Complaint.
+            </p>
+          </div>
 
-            {/* Full Name */}
-            <div className="dark:text-foreground">
-              <div className="border-b border-gray-300 flex items-center gap-2">
-                <Input
-                  id="full-name"
-                  value={fullName}
-                  readOnly
-                  placeholder="Full Name"
-                  className="border-b-0 border-gray-300 bg-transparent"
-                />
-              </div>
+          {/* Full Name */}
+          <div className="dark:text-foreground">
+            <div className="border-b border-gray-300 flex items-center gap-2">
+              <Input
+                id="full-name"
+                value={fullName}
+                readOnly
+                placeholder="Full Name"
+                className="border-b-0 border-gray-300 bg-transparent p-0 text-[1rem]"
+              />
             </div>
+          </div>
 
-            {/* Phone Number */}
-            <div className="dark:text-foreground">
-              <div className="border-b border-gray-300 flex items-center gap-2">
-                <Input
-                  id="phone-number"
-                  value={phoneNumber}
-                  readOnly
-                  placeholder="Phone Number"
-                  className="border-b-0 border-gray-300 bg-transparent"
-                />
-              </div>
+          {/* Phone Number */}
+          <div className="dark:text-foreground">
+            <div className="border-b border-gray-300 flex items-center gap-2">
+              <Input
+                id="phone-number"
+                value={phoneNumber}
+                readOnly
+                placeholder="Phone Number"
+                className="border-b-0 border-gray-300 bg-transparent p-0 text-[1rem]"
+              />
             </div>
+          </div>
 
-            {/* Dropdown Selection */}
-            <div className="dark:text-foreground">
-              <div className="border-b border-gray-300 flex items-center gap-2">
-                <select
-                  id="selection"
-                  value={selectionOption}
-                  onChange={(e) => setSelectionOption(e.target.value)}
-                  className="w-full bg-transparent focus:outline-none"
-                >
-                  <option value="" disabled>
-                    Select an option
-                  </option>
-                  <option value="option1">Option 1</option>
-                  <option value="option2">Option 2</option>
-                  <option value="option3">Option 3</option>
-                  <option value="option4">Option 4</option>
-                </select>
-              </div>
+          {/* Dropdown Selection */}
+          <div className="dark:text-foreground">
+            <div className="border-b border-gray-300 flex items-center gap-2">
+              <select
+                id="selection"
+                value={selectionOption}
+                onChange={(e) => setSelectionOption(e.target.value)}
+                className="w-full bg-transparent focus:outline-none px-0 py-2"
+              >
+                <option className="dark:text-black" value="" disabled>
+                  Select an option
+                </option>
+                <option className="dark:text-black" value="option1">
+                  Option 1
+                </option>
+                <option className="dark:text-black" value="option2">
+                  Option 2
+                </option>
+                <option className="dark:text-black" value="option3">
+                  Option 3
+                </option>
+                <option className="dark:text-black" value="option4">
+                  Option 4
+                </option>
+              </select>
             </div>
+          </div>
 
-            {/* Textarea for comments */}
-            <div className="dark:text-foreground">
-              <div className="border-b border-gray-300 flex flex-col gap-2">
-                <textarea
-                  id="comments"
-                  value={comments}
-                  onChange={(e) => setComments(e.target.value)}
-                  placeholder="Comments"
-                  rows={6}
-                  className="w-full bg-transparent focus:outline-none"
-                />
-              </div>
+          {/* Textarea for comments */}
+          <div className="dark:text-foreground">
+            <div className="border-b border-gray-300 flex flex-col gap-2">
+              <textarea
+                id="comments"
+                value={comments}
+                onChange={(e) => setComments(e.target.value)}
+                placeholder="Comments"
+                rows={6}
+                className="w-full bg-transparent focus:outline-none"
+              />
             </div>
+          </div>
 
-            {/* Submit Button */}
-            <Button
-              type="submit"
-              disabled={loading}
-              className="w-full primary-button dark:bg-emerald-500"
-            >
-              {loading ? (
-                <span className="flex items-center">
-                  Updating...{" "}
-                  <span className="spin mx-2 w-4 h-4 border-2 border-t-2 border-white rounded-full"></span>
-                </span>
-              ) : (
-                "Update Information"
-              )}
-            </Button>
-          </form>
-        </section>
-      </main>
+          {/* Submit Button */}
+          <Button
+            type="submit"
+            disabled={loading}
+            className="w-full primary-button dark:bg-emerald-500"
+          >
+            {loading ? (
+              <span className="flex items-center">
+                Updating...{" "}
+                <span className="spin mx-2 w-4 h-4 border-2 border-t-2 border-white rounded-full"></span>
+              </span>
+            ) : (
+              "Update Information"
+            )}
+          </Button>
+        </form>
+      </section>
     </div>
   );
 };

@@ -105,10 +105,10 @@ const page = () => {
           your loan or legal action.
         </p>
         <p>
-          <span className="font-medium">5.2 Use of Loan</span>
-          Funds: You agree to use the loan funds solely for legitimate and
-          lawful purposes as stated in your loan application. Misuse of funds
-          may result in the termination of the loan agreement.
+          <span className="font-medium">5.2 Use of Loan Funds:</span>
+          You agree to use the loan funds solely for legitimate and lawful
+          purposes as stated in your loan application. Misuse of funds may
+          result in the termination of the loan agreement.
         </p>
         <h3 className="text-base font-semibold pt-5">6. Amendments to Terms</h3>
         SharpCredit reserves the right to amend these Terms at any time. Any

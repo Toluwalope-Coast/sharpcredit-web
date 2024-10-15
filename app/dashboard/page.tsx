@@ -195,17 +195,45 @@ export default function Home() {
         // Fetch loan data
         const loanData = await getAllApiRequest("/api/loans/me/", token);
         setLoanData(loanData.slice(0, 5)); // Default to 5 records
+        console.log(`Loan Data ${loanData}`);
 
-        // Fetch latest loan history
-        const loanHistoryResponse = await getAllApiRequest(
-          "/api/borrower/latest-loan-history/",
-          token
-        );
-        setLoanHistory(
-          loanHistoryResponse.message === "No loan history found."
-            ? { principal_amount: 0, disbursement_status: "N/A" }
-            : loanHistoryResponse.data
-        );
+        // // Function to fetch loan history
+        const fetchLoanHistory = async (token: string) => {
+          try {
+            // Make API request to fetch the latest loan history
+            const loanHistoryResponse = await getAllApiRequest(
+              "/api/borrower/latest-loan-history/",
+              token
+            );
+
+            // Handle response based on status
+            if (loanHistoryResponse?.status === 200) {
+              // Loan history found, set the data
+              setLoanHistory(loanHistoryResponse?.data);
+            } else if (
+              loanHistoryResponse?.status === 404 &&
+              loanHistoryResponse?.message === "No loan history found."
+            ) {
+              // No loan history found, set default values
+              setLoanHistory({
+                principal_amount: 0,
+                disbursement_status: "none",
+              });
+            } else {
+              // Handle unexpected cases (error handling)
+              throw new Error("Unexpected response or unknown error.");
+            }
+
+            // Logging response details for debugging
+            console.log(
+              `Loan History: ${loanHistoryResponse.message} (Status: ${loanHistoryResponse.status})`
+            );
+          } catch (error: any) {
+            // Handle errors
+            console.error("Error fetching loan history:", error.message);
+            toast.error("Failed to load loan history. Please try again later.");
+          }
+        };
 
         // Fetch latest Remita Request
         const remitaRequestResponse = await getAllApiRequest(
@@ -213,11 +241,11 @@ export default function Home() {
           token
         );
         setRemitaRequest(remitaRequestResponse?.data || null);
+        console.log(`Remita Requesta ${remitaRequestResponse}`);
       } catch (error) {
         console.error("Error fetching data:", error);
         setError("Failed to load data. Please try again later.");
         toast.error("Failed to load data.");
-        router.push("/login");
       } finally {
         setLoading(false);
       }
@@ -322,7 +350,7 @@ export default function Home() {
             </CardHeader>
             <CardContent>
               <div className="text-xl font-bold">
-                {loanHistory?.disbursement_status || "N/A"}
+                {loanHistory?.disbursement_status || "no status"}
               </div>
               <p className="text-xs text-muted-foreground">Status</p>
             </CardContent>

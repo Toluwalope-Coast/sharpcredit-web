@@ -41,21 +41,25 @@ const LoginPage: React.FC = () => {
         password,
       });
 
-      // Assuming the token is in `data.User.access_token`
-      const token = data.User.access_token;
+      // Ensure the data and token are valid
+      if (data && data.User && data.User.access_token) {
+        const token = data.User.access_token;
 
-      // Save the token to cookies or localStorage
-      saveTokenToCookies(token);
+        // Save the token to cookies or localStorage
+        saveTokenToCookies(token);
 
-      // Set a flag in localStorage to indicate the user is logged in
-      localStorage.setItem("isLoggedIn", "true");
+        // Set a flag in localStorage to indicate the user is logged in
+        localStorage.setItem("isLoggedIn", "true");
 
-      // Show success toast and redirect to the dashboard after login
-      toast.success("Login Successful!");
+        // Show success toast and redirect to the dashboard after login
+        toast.success("Login Successful!");
 
-      setTimeout(() => {
-        router.push("/dashboard"); // Navigate to the dashboard
-      }, 500);
+        setTimeout(() => {
+          router.push("/dashboard"); // Navigate to the dashboard
+        }, 500);
+      } else {
+        throw new Error("Invalid login response");
+      }
     } catch (error: any) {
       let errorMessage = "Failed to login"; // Default error message
 
