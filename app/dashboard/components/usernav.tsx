@@ -26,8 +26,9 @@ export function UserNav() {
   } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const handleLogout = useHandleLogout();
   const token = getTokenFromCookies();
+  const { handleLogout, isModalVisible, confirmLogout, cancelLogout } =
+    useHandleLogout();
 
   useEffect(() => {
     const fetchUserData = async () => {
