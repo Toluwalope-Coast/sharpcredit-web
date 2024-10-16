@@ -12,13 +12,13 @@ import "aos/dist/aos.css";
 const ServicesPage = () => {
   useEffect(() => {
     AOS.init({
-      offset: 50, // offset (in px) from the original trigger point
-      delay: 0, // values from 0 to 3000, with step 50ms
-      duration: 500, // values from 0 to 3000, with step 50ms
-      easing: "ease", // default easing for AOS animations
-      once: true, // whether animation should happen only once - while scrolling down
-      mirror: false, // whether elements should animate out while scrolling past them
-      anchorPlacement: "top-bottom", // defines which position of the element regarding to window should trigger the animation
+      offset: 50,
+      delay: 0,
+      duration: 500,
+      easing: "ease",
+      once: true,
+      mirror: false,
+      anchorPlacement: "top-bottom",
     });
   }, []);
 
@@ -38,11 +38,12 @@ const ServicesPage = () => {
           <div className="flex flex-col items-center text-center space-y-4">
             <div className="relative z-50 space-y-2">
               <h1 className="text-4xl font-bold tracking-tighter text-white sm:text-4xl md:text-5xl lg:text-6xl/none">
-                Services
+                Services for Remita Salaried Earners
               </h1>
               <p className="mx-auto max-w-[700px] text-gray-200 md:text-xl">
-                Explore our wide range of loan options to find the perfect fit
-                for your needs.
+                Discover our tailored loan offers available exclusively for
+                Remita salaried employees, designed to meet your financial needs
+                quickly and efficiently.
               </p>
             </div>
           </div>
@@ -55,40 +56,75 @@ const ServicesPage = () => {
             className="flex flex-col items-center justify-center md:pb-12"
             data-aos="fade-up"
           >
-            <h1 className="text-center pb-4 font-bold">We Provide</h1>
+            <h2 className="text-center pb-4 font-bold">We Provide</h2>
             <div className="inline-block h-[2px] w-40 bg-foreground"></div>
           </div>
+
           <div
-            className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+            className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
             data-aos="fade-up"
           >
             <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
               <div className="flex items-center gap-4">
                 <HandCoinsIcon className="h-8 w-8 text-[#ec4949] dark:text-emerald-500" />
-                <h3 className="text-xl font-semibold">
-                  Payday/Emergency Loans
+                <h3 className="text-xl font-semibold w-full">
+                  Payday Loans for Remita Earners
                 </h3>
               </div>
               <Image
-                src="/assets/payday-loan.jpg"
-                alt="Payday loan"
+                src="/assets/pretty-young-earner.webp"
+                alt="pretty young earner"
                 width={500}
                 height={300}
                 className="rounded-md"
               />
-              <p className="text-gray-500 dark:text-gray-400">
-                Secure quick financing for urgent needs with our payday and
-                emergency loan options. These loans are designed to help you
-                cover unexpected expenses without the need for collateral.
+              <p className="text-gray-500 dark:text-gray-400 w-full">
+                Quick and easy payday loans available exclusively for Remita
+                salaried employees. Get funds before your next paycheck with
+                zero hassle.
               </p>
               <ul className="space-y-2">
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
                   <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
-                  No collateral
+                  No collateral required
                 </li>
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
                   <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
-                  Easy access to funds
+                  Instant approval
+                </li>
+                <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
+                  <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
+                  Available for Remita-salaried employees only
+                </li>
+              </ul>
+            </div>
+
+            <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
+              <div className="flex items-center gap-4">
+                <Building2Icon className="h-8 w-8 text-[#ec4949] dark:text-emerald-500" />
+                <h3 className="text-xl font-semibold w-full">
+                  Asset Finance Loans for Remita Earners
+                </h3>
+              </div>
+              <Image
+                src="/assets/asset-finance.jpg"
+                alt="Asset finance"
+                width={500}
+                height={300}
+                className="rounded-md"
+              />
+              <p className="text-gray-500 dark:text-gray-400 w-full">
+                Purchase the household appliances you need through easy,
+                flexible loan repayments specifically for Remita earners.
+              </p>
+              <ul className="space-y-2">
+                <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
+                  <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
+                  Flexible payment terms
+                </li>
+                <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
+                  <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
+                  Available only to Remita salaried employees
                 </li>
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
                   <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
@@ -99,42 +135,10 @@ const ServicesPage = () => {
 
             <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
               <div className="flex items-center gap-4">
-                <Building2Icon className="h-8 w-8 text-[#ec4949] dark:text-emerald-500" />
-                <h3 className="text-xl font-semibold">Asset Finance Loans</h3>
-              </div>
-              <Image
-                src="/assets/asset-finance.jpg"
-                alt="Asset finance"
-                width={500}
-                height={300}
-                className="rounded-md"
-              />
-              <p className="text-gray-500 dark:text-gray-400">
-                Designed to provide customers with the ability to own household
-                appliances and equipment by spreading payments over a period.
-                Asset finance loans offer flexible terms to make owning your
-                desired assets more affordable.
-              </p>
-              <ul className="space-y-2">
-                <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
-                  <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
-                  Flexible payment options
-                </li>
-                <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
-                  <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
-                  Quick turnaround time
-                </li>
-                <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
-                  <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
-                  No hidden charges
-                </li>
-              </ul>
-            </div>
-
-            <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
-              <div className="flex items-center gap-4">
                 <BsBank className="h-8 w-8 text-[#ec4949] dark:text-emerald-500" />
-                <h3 className="text-xl font-semibold">SME Loans</h3>
+                <h3 className="text-xl font-semibold w-full">
+                  SME Loans for Remita Employees
+                </h3>
               </div>
               <Image
                 src="/assets/sme-loan.jpg"
@@ -143,24 +147,23 @@ const ServicesPage = () => {
                 height={300}
                 className="rounded-md"
               />
-              <p className="text-gray-500 dark:text-gray-400">
-                Designed to assist small businesses in growing their operations
-                with minimum financial stress. Our SME loans are based on the
-                stability and volume of your transactions, offering competitive
-                pricing and flexible terms.
+              <p className="text-gray-500 dark:text-gray-400 w-full">
+                Boost your small business with flexible loans tailored for
+                Remita salaried employees. Our loans help grow your business
+                with ease.
               </p>
               <ul className="space-y-2">
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
                   <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
-                  Competitive pricing
+                  Tailored for Remita earners
                 </li>
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
                   <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
-                  Easy and convenient
+                  Competitive interest rates
                 </li>
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
                   <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
-                  Tailored to your business needs
+                  Flexible repayment terms
                 </li>
               </ul>
             </div>
