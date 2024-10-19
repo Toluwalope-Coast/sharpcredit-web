@@ -71,6 +71,8 @@ export default function ApprovalComponent({
         <Link
           href="/terms-and-conditions"
           className="text-red-500 dark:text-green-500 font-semibold"
+          target="_blank"
+          rel="noopener noreferrer"
         >
           www.sharpcreditng.com
         </Link>
