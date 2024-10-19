@@ -223,27 +223,54 @@ export const updateApiRequest = async (
   token: string | null,
   data: any
 ): Promise<any> => {
+  // Construct full URL using BASE_URL from environment variables
   const url = `${BASE_URL}${endpoint}`;
 
+  // Check if token is provided
+  if (!token) {
+    throw new Error("Authentication token is missing");
+  }
+
+  // Request configuration
   const requestOptions: RequestInit = {
-    method: "PUT",
+    method: "PUT", // Use PUT for updates, or PATCH if partial updates
     headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`, // Bearer token for authentication
+      "Content-Type": "application/json", // Set JSON content type
     },
-    body: JSON.stringify(data),
+    body: JSON.stringify(data), // Convert data object to JSON
   };
 
   try {
+    // Send request to the server
     const response = await fetch(url, requestOptions);
+
+    // Handle non-OK responses
     if (!response.ok) {
-      const errorData = await response.json();
+      const errorData = await response.json(); // Parse error response
+      const statusCode = response.status;
+
+      // Check for specific error codes
+      if (statusCode === 404) {
+        throw new Error("Resource not found (404). Check the endpoint.");
+      } else if (statusCode === 400) {
+        throw new Error(
+          errorData.message || "Bad request (400). Check the submitted data."
+        );
+      } else if (statusCode === 500) {
+        throw new Error("Server error (500). Please try again later.");
+      }
+
+      // For other status codes, throw a generic error
       throw new Error(errorData.message || "Failed to update data");
     }
+
+    // Parse and return successful JSON response
     return await response.json();
   } catch (error) {
+    // Catch and log any network or parsing errors
     console.error("Update request failed:", error);
-    throw error; // Throw error to handle it in the onSubmit function
+    throw error; // Rethrow the error to be handled in the calling function
   }
 };
 

@@ -17,6 +17,4 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 
 // Initialize Firebase Storage
-const storage = getStorage(app);
-
-export { storage };
+export const storage = getStorage(app);

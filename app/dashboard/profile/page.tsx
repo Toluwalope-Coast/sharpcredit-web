@@ -96,73 +96,92 @@ export default function ProfilePage() {
 
   // Handle form submission
   const onSubmit: SubmitHandler<FormData> = async (formData) => {
-    setLoading(true);
+    setLoading(true); // Start loading
     try {
-      const token = getTokenFromCookies();
-      const endpoint = "/api/borrowers/update-profile/";
+      const token = getTokenFromCookies(); // Get auth token
+      const endpoint = "/api/borrowers/update-profile/"; // API endpoint for updating profile
 
-      // Prepare the data to submit, always include profileImageUrl
-      const dataToSubmit: Partial<FormData> = {
-        profileImageUrl:
-          profileImageUrl || formData.profileImageUrl || undefined,
-        gender: formData.gender, // Include the updated gender
+      // Prepare data to submit
+      const dataToSubmit = {
+        profile_image_url: profileImageUrl || formData.profileImageUrl, // Correct the key for profile image
+        gender: formData.gender, // Always include gender
       };
 
-      // Make the API request to update the profile
+      // Make API request to update profile
       await updateApiRequest(endpoint, token, dataToSubmit);
 
-      // If gender is updated now, save the flag and update the state
-      if (!isGenderUpdated) {
-        saveGenderUpdateFlagToCookies();
-        setIsGenderUpdated(true); // Disable gender field after updating
-      }
-
-      toast.success("Profile updated successfully!");
+      toast.success("Profile updated successfully!"); // Success message
     } catch (error) {
       console.error("Failed to update profile:", error);
-      toast.error("Profile update failed. Please try again.");
+      const errorMessage =
+        error instanceof Error
+          ? error.message
+          : "Failed to update profile. Please try again.";
+      toast.error(errorMessage); // Error message
     } finally {
-      setLoading(false);
+      setLoading(false); // Stop loading
     }
   };
 
-  /// Handle file upload
+  /**
+   * Handles the file change event and uploads the selected file to Firebase Storage.
+   * Then updates the user's profile with the uploaded image URL.
+   * @param {React.ChangeEvent<HTMLInputElement>} event - The file input change event.
+   */
   const handleFileChange = async (
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
     const file = event.target.files?.[0];
-    if (!file) return;
+    if (!file) return; // Return early if no file is selected
 
-    const storageRef = ref(storage, `/${file.name}`);
-    setLoading(true); // Start loading
+    setLoading(true); // Start loading spinner
 
     try {
       // Upload the file to Firebase Storage
-      const snapshot = await uploadBytes(storageRef, file);
-      const downloadURL = await getDownloadURL(snapshot.ref);
+      const downloadURL = await uploadFileToStorage(file);
       setProfileImageUrl(downloadURL); // Set uploaded image URL in state
       toast.success("Image uploaded successfully!");
 
-      // Retrieve the user's token
-      const token = getTokenFromCookies();
-      const endpoint = "/api/borrowers/update-profile/";
-
-      // Prepare data to update the profile, including image URL and current gender
-      const dataToSubmit: Partial<FormData> = {
-        profileImageUrl: downloadURL, // Use the uploaded image URL
-        gender: initialGender, // Use the current gender value
-      };
-
-      // Make API request to update profile with image URL and gender
-      await updateApiRequest(endpoint, token, dataToSubmit);
-
+      // Update the profile with the uploaded image URL and gender
+      await updateUserProfile(downloadURL);
       toast.success("Profile updated successfully with new image!");
     } catch (error) {
       console.error("Image upload or profile update failed:", error);
-      toast.error("Image upload or profile update failed. Please try again.");
+      const errorMessage =
+        error instanceof Error ? error.message : "Something went wrong.";
+      toast.error(errorMessage); // Show error message in toast
     } finally {
-      setLoading(false); // Stop loading
+      setLoading(false); // Stop loading spinner
     }
+  };
+
+  /**
+   * Uploads a file to Firebase Storage and returns the download URL.
+   * @param {File} file - The file to be uploaded.
+   * @returns {Promise<string>} The download URL of the uploaded file.
+   */
+  const uploadFileToStorage = async (file: File): Promise<string> => {
+    const storageRef = ref(storage, `profile_pictures/${file.name}`);
+    const snapshot = await uploadBytes(storageRef, file); // Upload the file
+    return await getDownloadURL(snapshot.ref); // Get the download URL of the uploaded file
+  };
+
+  /**
+   * Updates the user profile with the new image URL and existing gender.
+   * @param {string} imageUrl - The new profile image URL.
+   * @returns {Promise<void>} Resolves when the profile update is successful.
+   */
+  const updateUserProfile = async (imageUrl: string): Promise<void> => {
+    const token = getTokenFromCookies(); // Retrieve the token from cookies
+    const endpoint = "/api/borrowers/update-profile/"; // API endpoint for updating profile
+
+    const dataToSubmit = {
+      profile_image_url: imageUrl, // Use the new profile image URL
+      gender: initialGender || "not-specified", // Keep the current gender or default to 'not-specified'
+    };
+
+    // Make the API request to update the profile with the new data
+    await updateApiRequest(endpoint, token, dataToSubmit);
   };
 
   const fileInputRef = useRef<HTMLInputElement>(null);
