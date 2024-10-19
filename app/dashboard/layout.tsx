@@ -13,7 +13,7 @@ const karla = Karla({
 });
 
 export const metadata: Metadata = {
-  title: "Sharp Credit",
+  title: "Dashboard | Sharpcredit Limited",
   description: "Loan Dashboard",
 };
 

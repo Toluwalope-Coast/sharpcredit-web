@@ -13,7 +13,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Sharp Credit - Get a loan in 24 hours",
+  title: "Sharpcredit Limited - Get a loan in 24 hours",
   description: "A loan lending website application",
 };
 
