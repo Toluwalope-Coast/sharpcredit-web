@@ -306,13 +306,19 @@ export default function Home() {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">
-                <span className="text-[1.35rem]">&#x20A6;</span>
-                {remitaRequest
-                  ? remitaRequest.toLocaleString("en-NG", {
-                      minimumFractionDigits: 2,
-                      maximumFractionDigits: 2,
-                    })
-                  : "0"}
+                {loadingSpin ? (
+                  "Fetching your Max Eligible Offer..."
+                ) : (
+                  <>
+                    <span className="text-[1.35rem]">&#x20A6;</span>
+                    {remitaRequest
+                      ? remitaRequest.toLocaleString("en-NG", {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })
+                      : "0"}
+                  </>
+                )}
               </div>
               <p className="text-xs text-muted-foreground">Amount</p>
             </CardContent>
