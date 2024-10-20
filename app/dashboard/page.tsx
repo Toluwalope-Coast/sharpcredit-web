@@ -307,7 +307,9 @@ export default function Home() {
             <CardContent>
               <div className="text-2xl font-bold">
                 {loadingSpin ? (
-                  "Fetching your Max Eligible Offer..."
+                  <span className="text-[12px]">
+                    Fetching your Max Eligible Offer...
+                  </span>
                 ) : (
                   <>
                     <span className="text-[1.35rem]">&#x20A6;</span>
