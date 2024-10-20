@@ -2,7 +2,6 @@ import { toast } from "react-toastify";
 import { getTokenFromCookies } from "./cookies";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
-// const BASE_URL = "http://127.0.0.1:8000";
 
 /**
  * Makes a POST request to the specified API endpoint with the provided body and optional headers.
