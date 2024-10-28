@@ -174,82 +174,93 @@ export default function Home() {
   const router = useRouter();
 
   useEffect(() => {
-    const fetchData = async () => {
+    const isUserLoggedIn = () => {
+      const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+      const daysUntilExpiry = token ? getTokenExpiryInDays(token) : 0;
+
+      if (!token || !isLoggedIn || daysUntilExpiry === 0) {
+        const errorMessage =
+          !token || !isLoggedIn
+            ? "Please log in."
+            : "Session expired. Please log in again.";
+        toast.error(errorMessage);
+        localStorage.removeItem("isLoggedIn");
+        router.push("/login");
+        return false;
+      }
+      return true;
+    };
+
+    const fetchLoanData = async () => {
+      if (!token) {
+        console.error("Token is required to fetch loan data.");
+        return;
+      }
+
       try {
-        const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
-        const daysUntilExpiry = token ? getTokenExpiryInDays(token) : 0;
-
-        if (!token || !isLoggedIn || daysUntilExpiry === 0) {
-          const errorMessage =
-            !token || !isLoggedIn
-              ? "Please log in."
-              : "Session expired. Please log in again.";
-          toast.error(errorMessage);
-          localStorage.removeItem("isLoggedIn");
-          router.push("/login");
-          return;
-        }
-
         setLoading(true);
-        setError(null);
+        const loanDataResponse = await getAllApiRequest(
+          "/api/loans/me/",
+          token
+        );
+        setLoanData(loanDataResponse.slice(0, 5));
+      } catch (error) {
+        console.error("Error fetching loan data:", error);
+        toast.error("Failed to load loan data.");
+      } finally {
+        setLoading(false);
+      }
+    };
 
-        // Fetch loan data
-        const loanData = await getAllApiRequest("/api/loans/me/", token);
-        setLoanData(loanData.slice(0, 5)); // Default to 5 records
-        console.log(`Loan Data ${loanData}`);
+    const fetchLoanHistory = async () => {
+      try {
+        const loanHistoryResponse = await getSingleApiRequest(
+          "/api/borrower/latest-loan-history/"
+        );
 
-        // // Function to fetch loan history
-        const fetchLoanHistory = async (token: string) => {
-          try {
-            // Make API request to fetch the latest loan history
-            const loanHistoryResponse = await getAllApiRequest(
-              "/api/borrower/latest-loan-history/",
-              token
-            );
+        if (loanHistoryResponse?.data) {
+          setLoanHistory(loanHistoryResponse.data);
+        } else if (loanHistoryResponse?.message === "No loan history found.") {
+          // Set default values if no loan history is found
+          setLoanHistory({
+            principal_amount: 0,
+            disbursement_status: "none",
+          });
+        } else {
+          throw new Error("Unexpected response or unknown error.");
+        }
+      } catch (error: any) {
+        console.error("Error fetching loan history:", error.message);
+        toast.error("Failed to load loan history.");
+      }
+    };
 
-            // Handle response based on status
-            if (loanHistoryResponse?.status === 200) {
-              // Loan history found, set the data
-              setLoanHistory(loanHistoryResponse?.data);
-            } else if (
-              loanHistoryResponse?.status === 404 &&
-              loanHistoryResponse?.message === "No loan history found."
-            ) {
-              // No loan history found, set default values
-              setLoanHistory({
-                principal_amount: 0,
-                disbursement_status: "none",
-              });
-            } else {
-              // Handle unexpected cases (error handling)
-              throw new Error("Unexpected response or unknown error.");
-            }
-
-            // Logging response details for debugging
-            console.log(
-              `Loan History: ${loanHistoryResponse.message} (Status: ${loanHistoryResponse.status})`
-            );
-          } catch (error: any) {
-            // Handle errors
-            console.error("Error fetching loan history:", error.message);
-            toast.error("Failed to load loan history. Please try again later.");
-          }
-        };
-
-        // Fetch latest Remita Request
+    const fetchRemitaRequest = async () => {
+      if (!token) {
+        console.error("Token is required to fetch loan data.");
+        return;
+      }
+      try {
         const remitaRequestResponse = await getAllApiRequest(
           "/api/borrower/latest-maximum-eligible-offer",
           token
         );
         setRemitaRequest(remitaRequestResponse?.data || null);
-        console.log(`Remita Requesta ${remitaRequestResponse}`);
       } catch (error) {
-        console.error("Error fetching data:", error);
-        setError("Failed to load data. Please try again later.");
-        toast.error("Failed to load data.");
-      } finally {
-        setLoading(false);
+        console.error("Error fetching Remita request:", error);
+        toast.error("Failed to load maximum eligible offer.");
       }
+    };
+
+    const fetchData = async () => {
+      if (!isUserLoggedIn()) return;
+
+      setError(null);
+      await Promise.all([
+        fetchLoanData(),
+        fetchLoanHistory(),
+        fetchRemitaRequest(),
+      ]);
     };
 
     fetchData();
@@ -336,7 +347,7 @@ export default function Home() {
             <CardContent>
               <div className="text-2xl font-bold">
                 <span className="text-[1.35rem]">&#x20A6;</span>
-                {loanHistory?.principal_amount
+                {loanHistory.principal_amount
                   ? Number(loanHistory?.principal_amount).toLocaleString(
                       "en-NG",
                       {
@@ -359,7 +370,7 @@ export default function Home() {
             </CardHeader>
             <CardContent>
               <div className="text-xl font-bold">
-                {loanHistory?.disbursement_status || "no status"}
+                {loanHistory.disbursement_status || "no status"}
               </div>
               <p className="text-xs text-muted-foreground">Status</p>
             </CardContent>
@@ -375,7 +386,7 @@ export default function Home() {
             <CardContent>
               <div className="text-2xl font-bold">
                 <span className="text-[1.35rem]">&#x20A6;</span>
-                {loanHistory?.repayment_amount
+                {loanHistory.repayment_amount
                   ? Number(loanHistory.repayment_amount).toLocaleString(
                       "en-NG",
                       {

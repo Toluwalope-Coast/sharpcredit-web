@@ -2,6 +2,7 @@ import { toast } from "react-toastify";
 import { getTokenFromCookies } from "./cookies";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
+// const BASE_URL = "http://127.0.0.1:8000";
 
 /**
  * Makes a POST request to the specified API endpoint with the provided body and optional headers.
@@ -343,7 +344,6 @@ export const emailPasswordResetLink = async (email: string): Promise<any> => {
 // // Define the verifyBorrower function
 // export const verifyBorrower = async (email: string, otp: string) => {
 //   try {
-//     console.log(`This is the otp: ${otp} and email: ${email}`);
 //     const response = await postApiRequest(
 //       "/api/borrowers/password-recovery/verify-otp",
 //       { otp, email }

@@ -47,13 +47,13 @@ export const SIDENAV_ITEMS: SideNavItemGroup[] = [
           },
           {
             id: "2-1-3",
-            title: "Loan Requests",
+            title: "My Loan Attempts",
             path: "/dashboard/loan-requests",
           },
           {
             id: "2-1-4",
-            title: "My Outstanding Loans",
-            path: "/dashboard/my-outstanding-loans",
+            title: "Unpaid Loans",
+            path: "/dashboard/my-unpaid-loans",
           },
         ],
       },

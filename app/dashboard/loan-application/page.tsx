@@ -52,12 +52,16 @@ export default function LoanApplication() {
           "/api/loans/check-recent-active-loan/"
         );
         const { outstanding_repayment_amount, message } = response;
+
         if (outstanding_repayment_amount > 0.0) {
           setOutstandingRepaymentAmount(outstanding_repayment_amount);
           setOutstandingMessage(message);
           setOutstandingAmountModal(true); // Show the outstanding amount modal
-        } else {
-          setShowModal(true); // Show the terms of service modal if no active loan
+        } else if (
+          outstanding_repayment_amount == 0.0 &&
+          message === "No recent active loan found, try again after 24 hours."
+        ) {
+          setShowModal(true); // Show the terms of service modal
         }
       } catch (error) {
         console.error("Error checking active loan:", error);
