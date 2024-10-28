@@ -347,8 +347,8 @@ export default function Home() {
             <CardContent>
               <div className="text-2xl font-bold">
                 <span className="text-[1.35rem]">&#x20A6;</span>
-                {loanHistory.principal_amount
-                  ? Number(loanHistory?.principal_amount).toLocaleString(
+                {loanHistory?.principal_amount
+                  ? Number(loanHistory.principal_amount).toLocaleString(
                       "en-NG",
                       {
                         minimumFractionDigits: 2,
@@ -370,7 +370,7 @@ export default function Home() {
             </CardHeader>
             <CardContent>
               <div className="text-xl font-bold">
-                {loanHistory.disbursement_status || "no status"}
+                {loanHistory?.disbursement_status || "no status"}
               </div>
               <p className="text-xs text-muted-foreground">Status</p>
             </CardContent>
@@ -386,7 +386,7 @@ export default function Home() {
             <CardContent>
               <div className="text-2xl font-bold">
                 <span className="text-[1.35rem]">&#x20A6;</span>
-                {loanHistory.repayment_amount
+                {loanHistory?.repayment_amount
                   ? Number(loanHistory.repayment_amount).toLocaleString(
                       "en-NG",
                       {
