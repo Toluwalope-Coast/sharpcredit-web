@@ -135,7 +135,7 @@ export default function Component() {
 
   return (
     <main>
-      <ToastContainer />
+      {/* <ToastContainer /> */}
       {/* Loan Application Section */}
       <section
         className="container w-full lg:h-[100vh] bg-white gap-16 md:gap-24 xl:gap-32 flex flex-col lg:flex-row text-center lg:text-left items-center justify-center space-y-4 md:pt-16 pt-28"
@@ -180,22 +180,25 @@ export default function Component() {
           />
         </div>
 
-        <div className="md:w-[300px] w-full">
+        <div className="md:w-[400px] w-full h-[250px]">
           {/* Loan Application Form */}
           <form
-            className="m-auto bg-background dark:bg-foreground rounded-lg shadow-lg p-6 space-y-4 w-full h-[40%] md:h-[100%] flex flex-col justify-center"
+            className="m-auto bg-background dark:bg-foreground rounded-lg shadow-lg p-10 space-y-4 w-full h-[60%] md:h-full flex flex-col justify-center"
             onSubmit={handleSubmit(onSubmit)}
           >
             {/* Phone Number Field */}
-            <div className="space-y-2 text-left">
-              <Label htmlFor="phoneNumber" className="dark:text-background">
+            <div className="space-y-6 text-left">
+              <Label
+                htmlFor="phoneNumber"
+                className="dark:text-background text-[1rem]"
+              >
                 Phone Number attached to Remita
               </Label>
               <Input
                 id="phoneNumber"
                 placeholder="Enter your phone number attached to Remita"
                 type="text" // Changed to text
-                className="pl-0 rounded-none dark:bg-foreground"
+                className="pl-0 rounded-none dark:bg-foreground  text-[1rem]"
                 {...register("phone_number")} // Registered as a string
               />
 
@@ -209,7 +212,7 @@ export default function Component() {
 
             {/* Submit Button */}
             <Button
-              className="w-full bg-red-500 hover:bg-red-400 text-background dark:bg-[#68eda4] font-bold"
+              className="w-full bg-red-500 hover:bg-red-400 text-background dark:bg-[#68eda4] font-bold mt-10"
               type="submit"
               disabled={loading} // Disable button while loading
             >

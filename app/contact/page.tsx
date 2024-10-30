@@ -7,11 +7,29 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
 import { LocateIcon, Mail, MailboxIcon, PhoneIcon } from "lucide-react";
-import { useEffect } from "react";
+import { ChangeEvent, FormEvent, useEffect, useState } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import emailjs from "emailjs-com";
+import { toast, ToastContainer } from "react-toastify";
 
 export default function ContactUsPage() {
+  interface IFormData {
+    name: string;
+    email: string;
+    phone: string;
+    message: string;
+  }
+
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone_number: "",
+    message: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [buttonText, setButtonText] = useState("Submit");
+
   useEffect(() => {
     AOS.init({
       offset: 50, // offset (in px) from the original trigger point
@@ -23,8 +41,56 @@ export default function ContactUsPage() {
       anchorPlacement: "top-bottom", // defines which position of the element regarding to window should trigger the animation
     });
   }, []);
+
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setFormData({ ...formData, [e.target.id]: e.target.value });
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    try {
+      const result = await emailjs.send(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
+        formData,
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
+      );
+      console.log("Message sent successfully:", result.text);
+      toast.success("Message sent successfully!");
+      setButtonText("Message Sent✅✅");
+
+      // Show "Email Sent" for 5 seconds, then reset to "Submit"
+      setTimeout(() => {
+        setButtonText("Submit");
+      }, 5000);
+      setFormData({ name: "", email: "", phone_number: "", message: "" }); // Reset form
+
+      sendToWhatsApp();
+    } catch (error) {
+      console.error("Failed to send message:", error);
+      toast.error("Failed to send message. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const sendToWhatsApp = () => {
+    const { name, email, phone_number, message } = formData;
+    const whatsappMessage = `Hello, my name is ${name}.\n\nEmail: ${email}\nPhone: ${phone_number}\n\nMessage Attached:\n${message}`;
+    const whatsappUrl = `https://wa.me/2348072991328?text=${encodeURIComponent(
+      whatsappMessage
+    )}`;
+
+    window.open(whatsappUrl, "_blank");
+  };
+
   return (
     <main className="flex flex-col min-h-[100vh]">
+      <ToastContainer />
       <section
         className="relative w-full h-[60vh] md:h-[80vh] py-12 md:py-24 lg:py-32"
         style={{
@@ -121,13 +187,18 @@ export default function ContactUsPage() {
         </div>
 
         <div className="w-full max-w-[24rem] space-y-2" data-aos="fade-left">
-          <form className="bg-white shadow-lg p-6 space-y-4">
+          <form
+            onSubmit={handleSubmit}
+            className="bg-white shadow-lg p-6 space-y-4"
+          >
             <div className="space-y-2">
               <Label htmlFor="name">Full Name</Label>
               <Input
                 id="name"
                 placeholder="Enter your name"
-                className="border-b-2 pl-0"
+                value={formData.name}
+                onChange={handleChange}
+                required
               />
             </div>
             <div className="space-y-2">
@@ -136,28 +207,34 @@ export default function ContactUsPage() {
                 id="email"
                 placeholder="Enter your email"
                 type="email"
-                className="border-b-2 pl-0"
+                value={formData.email}
+                onChange={handleChange}
+                required
               />
             </div>
             <div className="space-y-2">
               <Label htmlFor="phone">Phone</Label>
               <Input
-                id="phone"
+                id="phone_number"
                 placeholder="Enter your phone number"
-                type="phone"
-                className="border-b-2 pl-0"
+                type="tel"
+                value={formData.phone_number}
+                onChange={handleChange}
+                required
               />
             </div>
             <div className="space-y-2">
               <Label htmlFor="message">Message</Label>
               <Textarea
-                className="min-h-[100px] border-b-2 bg-gray-50"
                 id="message"
-                placeholder="Enter your message"
+                placeholder="Enter your message or complaint"
+                value={formData.message}
+                onChange={handleChange}
+                required
               />
             </div>
-            <Button className="w-full" type="submit">
-              Submit
+            <Button className="w-full" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? "Sending..." : buttonText}
             </Button>
           </form>
         </div>

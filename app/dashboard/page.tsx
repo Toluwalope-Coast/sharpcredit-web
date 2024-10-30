@@ -12,7 +12,7 @@ import { getTokenFromCookies } from "@/lib/cookies";
 import { useEffect, useState } from "react";
 import { getAllApiRequest, getSingleApiRequest } from "@/lib/apiRequest";
 import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.min.css";
+// import "react-toastify/dist/ReactToastify.min.css";
 import LoadingSpinner from "./components/LoadingSpinner";
 import { DataTable } from "./components/ui/custom/data-table";
 import { SlRefresh } from "react-icons/sl";
@@ -183,27 +183,23 @@ export default function Home() {
           !token || !isLoggedIn
             ? "Please log in."
             : "Session expired. Please log in again.";
+
         toast.error(errorMessage);
         localStorage.removeItem("isLoggedIn");
-        router.push("/login");
+
+        // Delay navigation slightly for toast visibility
+        setTimeout(() => router.push("/login"), 500);
         return false;
       }
       return true;
     };
 
     const fetchLoanData = async () => {
-      if (!token) {
-        console.error("Token is required to fetch loan data.");
-        return;
-      }
-
+      if (!token) return;
       try {
         setLoading(true);
-        const loanDataResponse = await getAllApiRequest(
-          "/api/loans/me/",
-          token
-        );
-        setLoanData(loanDataResponse.slice(0, 5));
+        const response = await getAllApiRequest("/api/loans/me/", token);
+        setLoanData(response.slice(0, 5));
       } catch (error) {
         console.error("Error fetching loan data:", error);
         toast.error("Failed to load loan data.");
@@ -214,38 +210,26 @@ export default function Home() {
 
     const fetchLoanHistory = async () => {
       try {
-        const loanHistoryResponse = await getSingleApiRequest(
+        const response = await getSingleApiRequest(
           "/api/borrower/latest-loan-history/"
         );
-
-        if (loanHistoryResponse?.data) {
-          setLoanHistory(loanHistoryResponse.data);
-        } else if (loanHistoryResponse?.message === "No loan history found.") {
-          // Set default values if no loan history is found
-          setLoanHistory({
-            principal_amount: 0,
-            disbursement_status: "none",
-          });
-        } else {
-          throw new Error("Unexpected response or unknown error.");
-        }
-      } catch (error: any) {
-        console.error("Error fetching loan history:", error.message);
+        setLoanHistory(
+          response?.data || { principal_amount: 0, disbursement_status: "none" }
+        );
+      } catch (error) {
+        console.error("Error fetching loan history:", error);
         toast.error("Failed to load loan history.");
       }
     };
 
     const fetchRemitaRequest = async () => {
-      if (!token) {
-        console.error("Token is required to fetch loan data.");
-        return;
-      }
+      if (!token) return;
       try {
-        const remitaRequestResponse = await getAllApiRequest(
+        const response = await getAllApiRequest(
           "/api/borrower/latest-maximum-eligible-offer",
           token
         );
-        setRemitaRequest(remitaRequestResponse?.data || null);
+        setRemitaRequest(response?.data || null);
       } catch (error) {
         console.error("Error fetching Remita request:", error);
         toast.error("Failed to load maximum eligible offer.");
@@ -256,7 +240,7 @@ export default function Home() {
       if (!isUserLoggedIn()) return;
 
       setError(null);
-      await Promise.all([
+      await Promise.allSettled([
         fetchLoanData(),
         fetchLoanHistory(),
         fetchRemitaRequest(),

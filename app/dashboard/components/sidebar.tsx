@@ -9,7 +9,6 @@ import { X } from "lucide-react";
 import Link from "next/link";
 import { IoLogOutOutline } from "react-icons/io5";
 import { useRouter } from "next/navigation";
-import { deleteTokenFromCookies } from "@/lib/cookies";
 import { useHandleLogout } from "@/lib/handleLogout";
 import LogoutModal from "./reusables/LogoutModal";
 
@@ -17,7 +16,6 @@ export const SideBar = () => {
   const [mounted, setMounted] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false); // State to handle logout process
   const { toggleCollapse, invokeToggleCollapse } = useSideBarToggle();
-  const router = useRouter(); // Use the router for redirecting
   const { handleLogout, isModalVisible, confirmLogout, cancelLogout } =
     useHandleLogout();
 
@@ -76,6 +74,7 @@ export const SideBar = () => {
             isVisible={isModalVisible}
             onConfirm={confirmLogout} // Confirm the logout
             onCancel={cancelLogout} // Cancel the logout
+            key={isModalVisible ? "visible" : "hidden"}
           />
         </nav>
       </aside>

@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import Link from "next/link";
 import Image from "next/image";
 import { Eye, EyeOff, Lock, Phone } from "lucide-react";
+import { TbEyeClosed } from "react-icons/tb";
 import "react-toastify/dist/ReactToastify.min.css";
 import { ModeToggle } from "@/utils/modeToggler";
 import { FaArrowCircleLeft } from "react-icons/fa";
@@ -35,58 +36,32 @@ const LoginPage: React.FC = () => {
     setLoading(true);
 
     try {
-      // Make API request to login the user
-      const data = await postApiRequest("/api/login/", {
+      const response = await postApiRequest("/api/login/", {
         phone_number,
         password,
       });
 
-      // Ensure the data and token are valid
-      if (data && data.User && data.User.access_token) {
-        const token = data.User.access_token;
-
-        // Save the token to cookies or localStorage
+      const token = response?.User?.access_token;
+      if (token) {
         saveTokenToCookies(token);
-
-        // Set a flag in localStorage to indicate the user is logged in
         localStorage.setItem("isLoggedIn", "true");
-
-        // Show success toast and redirect to the dashboard after login
         toast.success("Login Successful!");
-
-        setTimeout(() => {
-          router.push("/dashboard"); // Navigate to the dashboard
-        }, 500);
+        router.push("/dashboard"); // Direct navigation to dashboard
       } else {
-        throw new Error("Invalid login response");
+        throw new Error("Invalid login response structure");
       }
     } catch (error: any) {
-      let errorMessage = "Failed to login"; // Default error message
-
-      // Check if error response contains a message
-      if (
-        error.response &&
-        error.response.data &&
-        error.response.data.message
-      ) {
-        errorMessage = error.response.data.message;
-      } else if (error.message) {
-        errorMessage = error.message; // Fallback to generic error message
-      }
-
-      // Set error message for the user
-      setErrors({ general: errorMessage });
-
-      // Show error toast with the parsed message
+      const errorMessage =
+        error.response?.data?.message || error.message || "Login failed";
+      setErrors((prevErrors) => ({ ...prevErrors, general: errorMessage }));
       toast.error(errorMessage);
     } finally {
-      setLoading(false); // Stop loading spinner
+      setLoading(false);
     }
   };
 
   return (
     <main className="flex">
-      <ToastContainer />
       {/* Left Section */}
       <div
         className="hidden lg:flex flex-col pl-14 pr-20 justify-center w-full h-[100vh] gap-8"
@@ -190,7 +165,7 @@ const LoginPage: React.FC = () => {
                 className="border-b-0 border-gray-300 bg-transparent"
               />
               {showPassword ? (
-                <EyeOff
+                <TbEyeClosed
                   size={22}
                   onClick={togglePasswordVisibility}
                   className="cursor-pointer"

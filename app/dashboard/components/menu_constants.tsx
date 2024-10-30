@@ -37,13 +37,13 @@ export const SIDENAV_ITEMS: SideNavItemGroup[] = [
         subMenuItems: [
           {
             id: "2-1-1",
-            title: "Loan History",
-            path: "/dashboard/loan-history",
+            title: "New Loan",
+            path: "/dashboard/loan-application",
           },
           {
             id: "2-1-2",
-            title: "New Loan",
-            path: "/dashboard/loan-application",
+            title: "Loan History",
+            path: "/dashboard/loan-history",
           },
           {
             id: "2-1-3",

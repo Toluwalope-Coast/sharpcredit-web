@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Eye, EyeOff, Lock, Mail, Phone } from "lucide-react";
+import { TbEyeClosed } from "react-icons/tb";
 import { FaArrowCircleLeft } from "react-icons/fa";
 import Link from "next/link";
 import Image from "next/image";
@@ -229,7 +230,7 @@ const SignUpPage: React.FC = () => {
                   onChange={handleInputChange}
                 />
                 {showPassword ? (
-                  <EyeOff
+                  <TbEyeClosed
                     size={22}
                     onClick={() => setShowPassword(!showPassword)}
                     className="cursor-pointer"
@@ -260,7 +261,7 @@ const SignUpPage: React.FC = () => {
                   onChange={handleInputChange}
                 />
                 {showConfirmPassword ? (
-                  <EyeOff
+                  <TbEyeClosed
                     size={22}
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     className="cursor-pointer"
