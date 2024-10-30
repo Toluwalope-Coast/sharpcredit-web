@@ -230,13 +230,13 @@ const SignUpPage: React.FC = () => {
                   onChange={handleInputChange}
                 />
                 {showPassword ? (
-                  <TbEyeClosed
+                  <Eye
                     size={22}
                     onClick={() => setShowPassword(!showPassword)}
                     className="cursor-pointer"
                   />
                 ) : (
-                  <Eye
+                  <TbEyeClosed
                     size={22}
                     onClick={() => setShowPassword(!showPassword)}
                     className="cursor-pointer"
@@ -261,13 +261,13 @@ const SignUpPage: React.FC = () => {
                   onChange={handleInputChange}
                 />
                 {showConfirmPassword ? (
-                  <TbEyeClosed
+                  <Eye
                     size={22}
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     className="cursor-pointer"
                   />
                 ) : (
-                  <Eye
+                  <TbEyeClosed
                     size={22}
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     className="cursor-pointer"

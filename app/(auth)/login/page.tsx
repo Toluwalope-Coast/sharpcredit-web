@@ -165,14 +165,14 @@ const LoginPage: React.FC = () => {
                 className="border-b-0 border-gray-300 bg-transparent"
               />
               {showPassword ? (
-                <TbEyeClosed
+                <Eye
                   size={22}
                   onClick={togglePasswordVisibility}
                   className="cursor-pointer"
                   aria-label="hide password"
                 />
               ) : (
-                <Eye
+                <TbEyeClosed
                   size={22}
                   onClick={togglePasswordVisibility}
                   className="cursor-pointer"
