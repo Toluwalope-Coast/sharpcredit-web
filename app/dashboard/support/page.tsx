@@ -66,7 +66,7 @@ const SupportPage: React.FC = () => {
 
   const sendToWhatsApp = () => {
     const whatsappMessage = `Hello, my name is ${name}.\n\nPhone: ${phoneNumber}\nSelected Option: ${selectionOption}\n\nComments:\n${comments}`;
-    const whatsappUrl = `https://wa.me/15551234567?text=${encodeURIComponent(
+    const whatsappUrl = `https://wa.me/2347014101340?text=${encodeURIComponent(
       whatsappMessage
     )}`;
     window.open(whatsappUrl, "_blank");

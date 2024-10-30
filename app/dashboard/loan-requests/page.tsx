@@ -28,6 +28,10 @@ const columns = [
     header: "Phone Number",
   },
   {
+    accessorKey: "channel",
+    header: "Channel",
+  },
+  {
     accessorKey: "max_eligible_offer",
     header: "Max Eligible Offer",
     cell: (info: any) =>

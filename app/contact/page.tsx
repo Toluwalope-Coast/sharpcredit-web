@@ -81,7 +81,7 @@ export default function ContactUsPage() {
   const sendToWhatsApp = () => {
     const { name, email, phone_number, message } = formData;
     const whatsappMessage = `Hello, my name is ${name}.\n\nEmail: ${email}\nPhone: ${phone_number}\n\nMessage Attached:\n${message}`;
-    const whatsappUrl = `https://wa.me/2348072991328?text=${encodeURIComponent(
+    const whatsappUrl = `https://wa.me/2347014101340?text=${encodeURIComponent(
       whatsappMessage
     )}`;
 
