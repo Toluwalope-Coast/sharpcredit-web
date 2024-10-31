@@ -52,7 +52,7 @@ export const SIDENAV_ITEMS: SideNavItemGroup[] = [
           },
           {
             id: "2-1-4",
-            title: "Unpaid Loans",
+            title: "My Unpaid Loans",
             path: "/dashboard/my-unpaid-loans",
           },
         ],
