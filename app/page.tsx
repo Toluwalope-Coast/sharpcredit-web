@@ -180,7 +180,7 @@ export default function Component() {
           />
         </div>
 
-        <div className="md:w-[400px] w-full h-[250px]">
+        <div className="md:w-[400px] w-full md:h-[250px] mb-12">
           {/* Loan Application Form */}
           <form
             className="m-auto bg-background dark:bg-foreground rounded-lg shadow-lg p-10 space-y-4 w-full h-[60%] md:h-full flex flex-col justify-center"
