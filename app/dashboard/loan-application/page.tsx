@@ -145,7 +145,10 @@ export default function LoanApplication() {
         {outstandingAmountModal && (
           <Modal
             title="Outstanding Repayment"
-            onClose={() => setOutstandingAmountModal(false)}
+            onClose={() => {
+              setOutstandingAmountModal(false);
+              router.push("/dashboard/my-unpaid-loans"); // Redirect after closing modal
+            }}
           >
             <p className="text-black">{outstandingMessage}</p>
             <p className="text-black">
@@ -154,7 +157,10 @@ export default function LoanApplication() {
             <div className="flex justify-end mt-4">
               <button
                 className="bg-red-600 text-white py-2 px-4 rounded"
-                onClick={() => setOutstandingAmountModal(false)}
+                onClick={() => {
+                  setOutstandingAmountModal(false);
+                  router.push("/dashboard/my-unpaid-loans"); // Redirect after clicking close
+                }}
               >
                 Close
               </button>

@@ -67,36 +67,54 @@ export default function Component() {
           "/api/loans/check-recent-active-loan/"
         );
         const { outstanding_repayment_amount, message } = response;
+
         if (outstanding_repayment_amount > 0.0) {
           setOutstandingRepaymentAmount(outstanding_repayment_amount);
           setOutstandingMessage(message);
           setOutstandingAmountModal(true); // Show the outstanding amount modal
         } else {
-          setShowModal(true); // Show the terms of service modal if no active loan
+          setShowModal(true); // Show the terms of service modal only if no outstanding amount
         }
       } catch (error) {
         console.error("Error checking active loan:", error);
-        // Handle error (optional)
+        // Optional error handling
       }
     };
 
     checkActiveLoan();
-  }, []);
+  }, []); // Ensure this runs only once on component mount
 
   const onSubmit: SubmitHandler<FormData> = async (data) => {
     setLoading(true);
     try {
+      // Verify the borrower via API
       const response = await postApiRequest("/api/loans/borrower/verify/", {
         phone_number: data.phone_number,
       });
 
       if (response.message && response.access_token) {
-        // Save token to cookies instead of localStorage
+        // Save the token in cookies
         const tokenSaved = saveTokenToCookies(response.access_token);
 
         if (tokenSaved) {
           toast.success(response.message);
-          setShowModal(true); // Show modal upon successful verification
+
+          // Check for an active loan only if token was saved successfully
+          const loanStatusResponse = await getSingleApiRequest(
+            "/api/loans/check-recent-active-loan/"
+          );
+
+          const { outstanding_repayment_amount, message } = loanStatusResponse;
+
+          if (outstanding_repayment_amount > 0.0) {
+            // If there's an outstanding repayment amount, show outstanding loan modal
+            setOutstandingRepaymentAmount(outstanding_repayment_amount);
+            setOutstandingMessage(message);
+            setOutstandingAmountModal(true);
+          } else {
+            // If no active loan, show the terms of service modal
+            setShowModal(true);
+          }
         } else {
           toast.error("Failed to save access token");
         }
@@ -288,6 +306,7 @@ export default function Component() {
           />
         </div>
       </section>
+
       <section className="w-full py-12 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-800">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
@@ -439,16 +458,22 @@ export default function Component() {
       {outstandingAmountModal && (
         <Modal
           title="Outstanding Repayment"
-          onClose={() => setOutstandingAmountModal(false)}
+          onClose={() => {
+            setOutstandingAmountModal(false);
+            router.push("/");
+          }}
         >
-          <p className="text-black">{outstandingMessage}</p>
-          <p className="text-black">
+          <p className="text-black text-[1.2rem]">{outstandingMessage}</p>
+          <p className="text-black text-[1.2rem]">
             Outstanding Repayment Amount: {outstandingRepaymentAmount}
           </p>
           <div className="flex justify-end mt-4">
             <button
               className="bg-red-600 text-white py-2 px-4 rounded"
-              onClick={() => setOutstandingAmountModal(false)}
+              onClick={() => {
+                setOutstandingAmountModal(false);
+                router.push("/");
+              }}
             >
               Close
             </button>
