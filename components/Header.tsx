@@ -142,7 +142,7 @@ export default function Header() {
             initial={false}
             animate={isOpen ? "open" : "closed"}
             variants={navVariants}
-            className="fixed top-0 left-0 z-[1100] w-[80vw] h-full bg-gray-300 dark:bg-gray-700 dark:bg-opacity-20 dark:backdrop-blur-md bg-opacity-[0.95] backdrop-blur-3xl lg:hidden"
+            className="fixed top-0 left-0 z-[1100] w-[80vw] h-full bg-gray-900 lg:hidden"
           >
             <div className="flex flex-col p-12 pr-32 h-full w-48 space-y-4 text-red-500 dark:text-white">
               {navLinks.map((link, index) => (
