@@ -193,8 +193,10 @@ const SessionTrackingPage = () => {
       {/* Loan Requests DataTable */}
       <Card>
         <CardHeader>
-          <CardTitle>Loan Requests</CardTitle>
-          <CardDescription>View all loan requests received.</CardDescription>
+          <CardTitle>Loans Attempted</CardTitle>
+          <CardDescription>
+            View all loan received and attempted.
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <DataTable data={sessionData} columns={columns} />

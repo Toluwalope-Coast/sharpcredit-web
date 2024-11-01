@@ -4,9 +4,9 @@ import { useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { deleteTokenFromCookies } from "@/lib/cookies"; // Adjust the import path as needed
 
-// Custom hook for handling logout with a confirmation modal
 export const useHandleLogout = () => {
   const [isModalVisible, setIsModalVisible] = useState(false);
+  const [isUnmounted, setIsUnmounted] = useState(false); // Track unmount state
   const router = useRouter();
 
   // Function to confirm and perform logout
@@ -17,16 +17,24 @@ export const useHandleLogout = () => {
     } catch (error) {
       console.error("Failed to logout:", error);
     } finally {
-      setIsModalVisible(false); // Ensure modal is hidden regardless of success/failure
+      setIsModalVisible(false);
     }
   }, [router]);
 
-  // Functions to show or hide the modal
-  const handleLogout = useCallback(() => setIsModalVisible(true), []);
-  const cancelLogout = useCallback(() => setIsModalVisible(false), []);
+  // Function to handle logout and unmount the component immediately
+  const handleLogout = useCallback(() => {
+    setIsUnmounted(true); // Trigger unmount
+    setIsModalVisible(true); // Show modal for confirmation
+  }, []);
+
+  const cancelLogout = useCallback(() => {
+    setIsUnmounted(false); // Re-mount if logout is canceled
+    setIsModalVisible(false);
+  }, []);
 
   return {
     isModalVisible,
+    isUnmounted,
     confirmLogout,
     handleLogout,
     cancelLogout,

@@ -116,9 +116,9 @@ export const getSingleApiRequest = async (endpoint: string): Promise<any> => {
       throw new Error("Unauthorized: Token might be expired or invalid.");
     }
 
-    if (!response.ok) {
-      throw new Error("Failed to fetch data");
-    }
+    // if (!response.ok) {
+    //   throw new Error("Failed to fetch data");
+    // }
 
     const data = await response.json();
     return data;
@@ -369,3 +369,5 @@ export const emailPasswordResetLink = async (email: string): Promise<any> => {
 //     throw error; // Rethrow to handle in the calling function
 //   }
 // };
+
+// Define the API response type

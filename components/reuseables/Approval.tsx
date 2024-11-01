@@ -45,8 +45,7 @@ export default function ApprovalComponent({
   };
 
   const handleCancel = () => {
-    deleteTokenFromCookies();
-    router.push("/"); // Redirects to homepage (or any route you prefer)
+    router.push("/dashboard");
   };
 
   return (

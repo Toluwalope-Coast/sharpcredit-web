@@ -4,16 +4,25 @@
 import { useForm } from "react-hook-form";
 import { postApiRequest } from "@/lib/apiRequest";
 import { toast } from "react-toastify";
-import { getTokenFromCookies } from "@/lib/cookies";
+import { deleteTokenFromCookies, getTokenFromCookies } from "@/lib/cookies";
 import { useState } from "react";
 import GoBack from "./GoBack";
+import {
+  useParams,
+  usePathname,
+  useRouter,
+  useSearchParams,
+} from "next/navigation";
 
 interface TenureFormProps {
   setLoanOffers: (loanOffers: any) => void; // Callback to send loan offers to the parent
   onNext: () => void; // Callback to navigate to the next step
 }
+
 export default function TenureForm({ onNext, setLoanOffers }: TenureFormProps) {
   const [loading, setLoading] = useState(false);
+  const router = useRouter();
+  const pathname = usePathname();
   const {
     register,
     handleSubmit,
@@ -63,6 +72,13 @@ export default function TenureForm({ onNext, setLoanOffers }: TenureFormProps) {
     }
   };
 
+  // Handle go back action with route-based logic
+  const handleGoBack = () => {
+    deleteTokenFromCookies();
+    toast.info("Token deleted.");
+    router.back();
+  };
+
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
@@ -89,7 +105,7 @@ export default function TenureForm({ onNext, setLoanOffers }: TenureFormProps) {
       )}
 
       <div className="flex justify-between items-center">
-        <GoBack />
+        {pathname === "/apply-for-a-loan" && <GoBack onGoBack={handleGoBack} />}
         <button
           type="submit"
           className="bg-red-600 text-white py-2 px-4 rounded mt-2 flex items-center justify-center"

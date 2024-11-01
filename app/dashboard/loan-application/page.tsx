@@ -18,7 +18,7 @@ export default function LoanApplication() {
   const [currentStep, setCurrentStep] = useState(0);
   const [loanNumration, setLoanNumration] = useState<any>({});
   const [loanOffers, setLoanOffers] = useState<any>({});
-  const [showModal, setShowModal] = useState(false);
+  const [showTermsOfServiceModal, setShowTermsOfServiceModal] = useState(false);
   const [outstandingAmountModal, setOutstandingAmountModal] = useState(false);
   const [outstandingRepaymentAmount, setOutstandingRepaymentAmount] =
     useState(0);
@@ -35,13 +35,13 @@ export default function LoanApplication() {
 
   // Function to handle the cancel action (when the user declines the terms)
   const handleTermsDecline = () => {
-    setShowModal(false);
+    setShowTermsOfServiceModal(false);
     router.push("/dashboard"); // Redirect to dashboard if declined
   };
 
   // Function to handle the accept action (when the user accepts the terms)
   const handleAccept = () => {
-    setShowModal(false); // Close the modal
+    setShowTermsOfServiceModal(false); // Close the modal
   };
 
   // Fetch the borrower's loan status
@@ -51,26 +51,57 @@ export default function LoanApplication() {
         const response = await getSingleApiRequest(
           "/api/loans/check-recent-active-loan/"
         );
+
+        // Destructure the response if it's a valid 200 status
         const { outstanding_repayment_amount, message } = response;
 
         if (outstanding_repayment_amount > 0.0) {
           setOutstandingRepaymentAmount(outstanding_repayment_amount);
           setOutstandingMessage(message);
           setOutstandingAmountModal(true); // Show the outstanding amount modal
+          console.log(
+            "Outstanding greater than 0",
+            outstanding_repayment_amount
+          );
         } else if (
-          outstanding_repayment_amount == 0.0 &&
           message === "No recent active loan found, try again after 24 hours."
         ) {
-          setShowModal(true); // Show the terms of service modal
+          console.log("Outstanding less than 0", outstanding_repayment_amount);
+          setShowTermsOfServiceModal(true); // Show the terms of service modal
         }
       } catch (error) {
-        console.error("Error checking active loan:", error);
-        // Handle error (optional)
+        // Check if error is due to a 404 status
+        if (isApiError(error)) {
+          if (
+            error.status === 404 &&
+            error.message ===
+              "No recent active loan found, try again after 24 hours."
+          ) {
+            setShowTermsOfServiceModal(true); // Show the terms of service modal
+            console.log("404 Response: Showing terms of service modal");
+          } else {
+            console.error("Error message:", error.message);
+          }
+        } else {
+          console.error("Unexpected error checking active loan:", error);
+        }
       }
     };
 
     checkActiveLoan();
   }, []);
+
+  // Type guard to check if the error is of the expected shape
+  function isApiError(
+    error: unknown
+  ): error is { status: number; message: string } {
+    return (
+      typeof error === "object" &&
+      error !== null &&
+      "status" in error &&
+      "message" in error
+    );
+  }
 
   return (
     <section className="flex items-center justify-center h-[100vh]">
@@ -118,7 +149,7 @@ export default function LoanApplication() {
         )}
 
         {/* Terms of Service Modal */}
-        {showModal && (
+        {showTermsOfServiceModal && (
           <Modal title="Terms of Service" onClose={handleTermsDecline}>
             <p className="text-black">
               Lender can obtain my data from 3rd parties, deduct my salary at

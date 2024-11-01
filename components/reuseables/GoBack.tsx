@@ -3,12 +3,19 @@
 
 import { useRouter } from "next/navigation";
 
-const GoBack = () => {
+interface GoBackProps {
+  onGoBack?: () => void; // Optional callback for additional behavior
+}
+
+const GoBack: React.FC<GoBackProps> = ({ onGoBack }) => {
   const router = useRouter();
 
   // Function to navigate to the previous page
   const closeAndReturn = () => {
-    router.back(); // Navigates back to the previous page
+    if (onGoBack) {
+      onGoBack(); // Execute the additional callback if provided
+    }
+    router.back(); // Always navigate back to the previous page
   };
 
   return (

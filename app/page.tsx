@@ -16,6 +16,7 @@ import "aos/dist/aos.css";
 import { getSingleApiRequest, postApiRequest } from "@/lib/apiRequest";
 import { ToastContainer, toast } from "react-toastify";
 import Modal from "@/components/TermsOfServiceModal";
+import "react-toastify/dist/ReactToastify.min.css";
 import { deleteTokenFromCookies, saveTokenToCookies } from "@/lib/cookies";
 
 // Zod schema for form validation
@@ -59,33 +60,15 @@ export default function Component() {
     resolver: zodResolver(schema),
   });
 
-  // Fetch the borrower's loan status
-  useEffect(() => {
-    const checkActiveLoan = async () => {
-      try {
-        const response = await getSingleApiRequest(
-          "/api/loans/check-recent-active-loan/"
-        );
-        const { outstanding_repayment_amount, message } = response;
+  interface LoanStatusResponse {
+    outstanding_repayment_amount: number;
+    message: string;
+    status?: number;
+  }
 
-        if (outstanding_repayment_amount > 0.0) {
-          setOutstandingRepaymentAmount(outstanding_repayment_amount);
-          setOutstandingMessage(message);
-          setOutstandingAmountModal(true); // Show the outstanding amount modal
-        } else {
-          setShowModal(true); // Show the terms of service modal only if no outstanding amount
-        }
-      } catch (error) {
-        console.error("Error checking active loan:", error);
-        // Optional error handling
-      }
-    };
-
-    checkActiveLoan();
-  }, []); // Ensure this runs only once on component mount
-
-  const onSubmit: SubmitHandler<FormData> = async (data) => {
+  const onSubmit: SubmitHandler<{ phone_number: string }> = async (data) => {
     setLoading(true);
+
     try {
       // Verify the borrower via API
       const response = await postApiRequest("/api/loans/borrower/verify/", {
@@ -99,21 +82,32 @@ export default function Component() {
         if (tokenSaved) {
           toast.success(response.message);
 
-          // Check for an active loan only if token was saved successfully
-          const loanStatusResponse = await getSingleApiRequest(
-            "/api/loans/check-recent-active-loan/"
-          );
+          // Check for active loan
+          const loanStatusResponse: LoanStatusResponse =
+            await getSingleApiRequest("/api/loans/check-recent-active-loan/");
 
-          const { outstanding_repayment_amount, message } = loanStatusResponse;
+          console.log("Loan Status Response:", loanStatusResponse);
 
-          if (outstanding_repayment_amount > 0.0) {
-            // If there's an outstanding repayment amount, show outstanding loan modal
+          const { outstanding_repayment_amount, message, status } =
+            loanStatusResponse;
+
+          if (status === 200) {
+            // If loan status is found, show outstanding amount modal
             setOutstandingRepaymentAmount(outstanding_repayment_amount);
             setOutstandingMessage(message);
-            setOutstandingAmountModal(true);
-          } else {
-            // If no active loan, show the terms of service modal
-            setShowModal(true);
+            setOutstandingAmountModal(true); // Show modal with outstanding amount details
+            toast.success(message);
+
+            console.log(
+              "Show Outstanding Amount Modal:",
+              outstandingAmountModal
+            );
+          } else if (
+            message === "No recent active loan found, try again after 24 hours."
+          ) {
+            setShowModal(true); // Show Terms of Service modal
+
+            console.log("Show Terms of Service Modal:", showModal);
           }
         } else {
           toast.error("Failed to save access token");
@@ -153,7 +147,7 @@ export default function Component() {
 
   return (
     <main>
-      {/* <ToastContainer /> */}
+      <ToastContainer />
       {/* Loan Application Section */}
       <section
         className="container w-full lg:h-[100vh] bg-white gap-16 md:gap-24 xl:gap-32 flex flex-col lg:flex-row text-center lg:text-left items-center justify-center space-y-4 md:pt-16 pt-28"
@@ -216,7 +210,7 @@ export default function Component() {
                 id="phoneNumber"
                 placeholder="Enter your phone number attached to Remita"
                 type="text" // Changed to text
-                className="pl-0 rounded-none dark:bg-foreground  text-[1rem]"
+                className="pl-0 rounded-none dark:bg-foreground text-black text-[1rem]"
                 {...register("phone_number")} // Registered as a string
               />
 
@@ -460,6 +454,7 @@ export default function Component() {
           title="Outstanding Repayment"
           onClose={() => {
             setOutstandingAmountModal(false);
+            handleTermsDecline();
             router.push("/");
           }}
         >
@@ -472,6 +467,7 @@ export default function Component() {
               className="bg-red-600 text-white py-2 px-4 rounded"
               onClick={() => {
                 setOutstandingAmountModal(false);
+                handleTermsDecline();
                 router.push("/");
               }}
             >

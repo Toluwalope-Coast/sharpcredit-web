@@ -108,7 +108,7 @@ const LoanPage = () => {
     <main className="flex flex-1 flex-col gap-4 p-4 h-full md:gap-8 md:p-6">
       <Card>
         <CardHeader>
-          <CardTitle>All Loans</CardTitle>
+          <CardTitle>All Unpaid Loans</CardTitle>
           <CardDescription>View my complete loan history.</CardDescription>
         </CardHeader>
         <CardContent>

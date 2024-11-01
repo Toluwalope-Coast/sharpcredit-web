@@ -16,8 +16,13 @@ export const SideBar = () => {
   const [mounted, setMounted] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false); // State to handle logout process
   const { toggleCollapse, invokeToggleCollapse } = useSideBarToggle();
-  const { handleLogout, isModalVisible, confirmLogout, cancelLogout } =
-    useHandleLogout();
+  const {
+    handleLogout,
+    isUnmounted,
+    isModalVisible,
+    confirmLogout,
+    cancelLogout,
+  } = useHandleLogout();
 
   const asideStyle = classNames(
     "sidebar rounded-2xl overflow-y-auto m-2 overflow-x-auto fixed bg-gradient-to-r from-orange-500 from-10% via-orange-600 via-20% to-red-700 to-90% dark:from-indigo-500 dark:from-10% dark:via-sky-500 dark:via-30% dark:to-emerald-500 dark:to-90% h-[97vh] shadow-sm shadow-slate-500/40 transition duration-300 ease-in-out z-[99999]",
