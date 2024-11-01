@@ -58,7 +58,6 @@ const CreateNewPasswordPage: React.FC = () => {
   };
 
   // Handle form submission
-  // Handle form submission
   const handleNewPassword = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -122,7 +121,7 @@ const CreateNewPasswordPage: React.FC = () => {
         </div>
         <p className="text-white text-[1rem] font-extralight text-justify w-[33vw]">
           Get instant access to emergency and personal loans within the next
-          24hrs for federal and state civil servants under the Remita payroll.
+          24hrs for federal and state Civil Servants.
         </p>
       </div>
       <section className="w-full h-[100vh] flex items-center justify-center bg-background dark:bg-[#222222]">

@@ -408,7 +408,7 @@ const ServicesPage = () => {
                 <h3 className="text-xl font-semibold">How does it work?</h3>
                 <p className="text-gray-500 dark:text-gray-400">
                   SharpCredit works both on mobile USSD and our Website. Dial
-                  (*347*780*50#) to apply or click here to apply.
+                  (*347*43#) to apply or click here to apply.
                 </p>
               </div>
               <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
@@ -423,7 +423,7 @@ const ServicesPage = () => {
               <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
                 <h3 className="text-xl font-semibold">Who is eligible?</h3>
                 <p className="text-gray-500 dark:text-gray-400">
-                  A federal or state government worker whose salary is being
+                  A Federal or State Government worker whose salary is being
                   paid through Remita payment platform. Any private or corporate
                   employee of any organisations whose salary is being paid
                   through Remita payment platform.

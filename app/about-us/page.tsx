@@ -187,7 +187,7 @@ const AboutUsPage = () => {
         </div>
       </section>
 
-      <section className="w-full py-12 md:py-24 bg-gray-100 dark:bg-gray-800">
+      {/* <section className="w-full py-12 md:py-24 bg-gray-100 dark:bg-gray-800">
         <div className="container px-4 md:px-6" data-aos="fade-up">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">
@@ -206,7 +206,7 @@ const AboutUsPage = () => {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       <section className="w-full py-12 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-800">
         <div className="container grid md:grid-cols-2 items-center md:gap-32 px-4 md:px-6">
@@ -236,7 +236,7 @@ const AboutUsPage = () => {
         </div>
       </section>
 
-      <section className="relative w-full py-12 md:py-24 lg:py-32 bg-white dark:bg-gray-900">
+      {/* <section className="relative w-full py-12 md:py-24 lg:py-32 bg-white dark:bg-gray-900">
         <div
           className="absolute inset-0"
           data-aos="fade-left"
@@ -278,7 +278,7 @@ const AboutUsPage = () => {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
     </main>
   );
 };

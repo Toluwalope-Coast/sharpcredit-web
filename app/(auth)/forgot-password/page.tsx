@@ -113,8 +113,7 @@ const ForgotPasswordPage: React.FC = () => {
         </div>
         <p className="text-white text-[1rem] font-extralight text-justify w-[33vw]">
           Get instant access to cash loans for emergencies and personal needs
-          within the next 24hrs. Available to federal and state civil servants
-          under the remita payroll.
+          within the next 24hrs. Available to Federal and State Civil Servants.
         </p>
       </div>
 
