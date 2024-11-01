@@ -42,7 +42,7 @@ const FaqsPage = () => {
             <AccordionTrigger>How does it work?</AccordionTrigger>
             <AccordionContent>
               SharpCredit works both on mobile USSD and our Website. <br />
-              Dial ( *347*780*50#) to apply or click here to apply.
+              Dial ( *347*43#) to apply or click here to apply.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="item-2">

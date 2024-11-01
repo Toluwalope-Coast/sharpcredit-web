@@ -173,7 +173,7 @@ export default function Component() {
             <p className="max-w-[600px] text-gray-200 font-semibold md:text-[16px] sm:pb-6">
               Get instant access to instant cash loans for emergency and
               personal loan within the next 24hrs. Service is available to
-              federal and state civil servants under the remita payroll.
+              federal and state civil servants.
             </p>
           </div>
           <Image
@@ -301,7 +301,7 @@ export default function Component() {
         </div>
       </section>
 
-      <section className="w-full py-12 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-800">
+      {/* <section className="w-full py-12 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-800">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">
@@ -346,7 +346,7 @@ export default function Component() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       <section className="w-full py-12 md:py-24 lg:py-32 bg-gray-100 dark:bg-gray-800">
         <div className="container px-4 md:px-6">

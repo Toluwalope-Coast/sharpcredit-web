@@ -31,7 +31,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <div className="flex h-full pb-14 md:pb-0">
+          <div className="flex h-full pb-20 md:pb-0">
             <SideBar />
             <div className="flex flex-col h-full w-full">
               <Header />

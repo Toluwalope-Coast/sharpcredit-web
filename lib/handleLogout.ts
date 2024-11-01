@@ -6,29 +6,28 @@ import { deleteTokenFromCookies } from "@/lib/cookies"; // Adjust the import pat
 
 export const useHandleLogout = () => {
   const [isModalVisible, setIsModalVisible] = useState(false);
-  const [isUnmounted, setIsUnmounted] = useState(false); // Track unmount state
+  const [isUnmounted, setIsUnmounted] = useState(false);
   const router = useRouter();
 
-  // Function to confirm and perform logout
+  // Confirm and perform logout
   const confirmLogout = useCallback(async () => {
     try {
       await deleteTokenFromCookies();
-      router.replace("/login"); // Replace history to avoid back navigation
+      router.replace("/login");
     } catch (error) {
       console.error("Failed to logout:", error);
     } finally {
+      setIsUnmounted(true); // Only set unmounted state after logout confirmation
       setIsModalVisible(false);
     }
   }, [router]);
 
-  // Function to handle logout and unmount the component immediately
+  // Trigger logout process and show confirmation modal
   const handleLogout = useCallback(() => {
-    setIsUnmounted(true); // Trigger unmount
-    setIsModalVisible(true); // Show modal for confirmation
+    setIsModalVisible(true);
   }, []);
 
   const cancelLogout = useCallback(() => {
-    setIsUnmounted(false); // Re-mount if logout is canceled
     setIsModalVisible(false);
   }, []);
 

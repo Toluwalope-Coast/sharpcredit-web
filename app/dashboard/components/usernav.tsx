@@ -67,7 +67,7 @@ export function UserNav() {
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-            <Avatar className="h-8 w-8">
+            <Avatar className="border-black dark:border-white border h-8 w-8">
               {/* Check if profile_image exists, otherwise fallback to initials */}
               {userData.profile_image_url ? (
                 <AvatarImage

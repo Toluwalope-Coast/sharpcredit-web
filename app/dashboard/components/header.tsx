@@ -69,7 +69,7 @@ export default function Header() {
               {error}
             </div>
           ) : (
-            <div className="rounded-full bg-sidebar-muted flex items-center justify-center text-center gap-1">
+            <div className="rounded-full border-0 bg-sidebar-muted flex items-center justify-center text-center gap-1">
               <p className="text-[.8rem]">Welcome,</p>
               <p className="text-[.8rem] font-bold">
                 {borrower ? `${borrower.last_name}` : "Unknown Borrower"}

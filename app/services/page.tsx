@@ -38,12 +38,12 @@ const ServicesPage = () => {
           <div className="flex flex-col items-center text-center space-y-4">
             <div className="relative z-50 space-y-2">
               <h1 className="text-4xl font-bold tracking-tighter text-white sm:text-4xl md:text-5xl lg:text-6xl/none">
-                Services for Remita Salaried Earners
+                Our Services
               </h1>
               <p className="mx-auto max-w-[700px] text-gray-200 md:text-xl">
                 Discover our tailored loan offers available exclusively for
-                Remita salaried employees, designed to meet your financial needs
-                quickly and efficiently.
+                Civil Servants, designed to meet your financial needs quickly
+                and efficiently.
               </p>
             </div>
           </div>
@@ -67,9 +67,7 @@ const ServicesPage = () => {
             <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
               <div className="flex items-center gap-4">
                 <HandCoinsIcon className="h-8 w-8 text-[#ec4949] dark:text-emerald-500" />
-                <h3 className="text-xl font-semibold w-full">
-                  Payday Loans for Remita Earners
-                </h3>
+                <h3 className="text-xl font-semibold w-full">Payday Loans</h3>
               </div>
               <Image
                 src="/assets/pretty-young-earner.webp"
@@ -79,9 +77,8 @@ const ServicesPage = () => {
                 className="rounded-md"
               />
               <p className="text-gray-500 dark:text-gray-400 w-full">
-                Quick and easy payday loans available exclusively for Remita
-                salaried employees. Get funds before your next paycheck with
-                zero hassle.
+                Quick and easy payday loans available exclusively for Civil
+                Servants. Get funds before your next paycheck with zero hassle.
               </p>
               <ul className="space-y-2">
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
@@ -94,7 +91,7 @@ const ServicesPage = () => {
                 </li>
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
                   <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
-                  Available for Remita-salaried employees only
+                  Available for Civil Servants only
                 </li>
               </ul>
             </div>
@@ -103,7 +100,7 @@ const ServicesPage = () => {
               <div className="flex items-center gap-4">
                 <Building2Icon className="h-8 w-8 text-[#ec4949] dark:text-emerald-500" />
                 <h3 className="text-xl font-semibold w-full">
-                  Asset Finance Loans for Remita Earners
+                  Asset Finance Loans
                 </h3>
               </div>
               <Image
@@ -115,7 +112,7 @@ const ServicesPage = () => {
               />
               <p className="text-gray-500 dark:text-gray-400 w-full">
                 Purchase the household appliances you need through easy,
-                flexible loan repayments specifically for Remita earners.
+                flexible loan repayments specifically for Civil Servants.
               </p>
               <ul className="space-y-2">
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
@@ -124,7 +121,7 @@ const ServicesPage = () => {
                 </li>
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
                   <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
-                  Available only to Remita salaried employees
+                  Available only to Civil Servants
                 </li>
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
                   <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
@@ -136,9 +133,7 @@ const ServicesPage = () => {
             <div className="bg-white rounded-lg shadow-lg p-6 space-y-4 dark:bg-gray-950">
               <div className="flex items-center gap-4">
                 <BsBank className="h-8 w-8 text-[#ec4949] dark:text-emerald-500" />
-                <h3 className="text-xl font-semibold w-full">
-                  SME Loans for Remita Employees
-                </h3>
+                <h3 className="text-xl font-semibold w-full">SME Loans</h3>
               </div>
               <Image
                 src="/assets/sme-loan.jpg"
@@ -148,14 +143,13 @@ const ServicesPage = () => {
                 className="rounded-md"
               />
               <p className="text-gray-500 dark:text-gray-400 w-full">
-                Boost your small business with flexible loans tailored for
-                Remita salaried employees. Our loans help grow your business
-                with ease.
+                Boost your small business with flexible loans tailored for Civil
+                Servants. Our loans help grow your business with ease.
               </p>
               <ul className="space-y-2">
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
                   <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
-                  Tailored for Remita earners
+                  Tailored for Civil Servants
                 </li>
                 <li className="flex items-center gap-2 font-bold cursor-pointer animate-bounce">
                   <ArrowBigRight className="text-[#ec4949] dark:text-emerald-500" />
